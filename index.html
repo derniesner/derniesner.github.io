@@ -273,6 +273,30 @@
   #pl-play { font-size: 11px; }
   #pl-auto { width: auto; padding: 0 10px; font: 10px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
   #pl-auto[aria-pressed="true"] { color: #000; background: #fff; border-color: #fff; }
+  .loop { display: block; width: 100%; max-width: 520px; margin: 18px auto 0; overflow: visible; }
+  .loop .ring { fill: none; stroke: rgba(255,255,255,.22); stroke-dasharray: 2 5; }
+  .loop .arr path, .loop .exit-h { fill: none; stroke: rgba(255,255,255,.5); stroke-width: 1.2; }
+  .loop .exit { stroke: rgba(255,255,255,.35); stroke-dasharray: 3 4; }
+  .loop .st circle { fill: #000; stroke: rgba(255,255,255,.55); stroke-width: 1.2; transition: fill .3s, stroke .3s; }
+  .loop .st.on circle { fill: #fff; stroke: #fff; }
+  .loop .dot { fill: #fff; filter: drop-shadow(0 0 6px #fff); }
+  .loop text { font-family: var(--mono); }
+  .loop .lbl text { font-size: 11px; letter-spacing: .16em; fill: #fff; }
+  .loop .note text { font-size: 10.5px; fill: var(--dim); }
+  .loop .note .q { fill: #dfe2ea; }
+  .loop .rk { font-size: 9.5px; letter-spacing: .2em; fill: var(--faint); }
+  .loop .rn { font: 200 34px/1 var(--sans); fill: #fff; }
+  .loop .live { font-size: 11px; letter-spacing: .2em; fill: var(--faint); transition: fill .3s; }
+  .loop .live.on { fill: #7fe3a8; filter: drop-shadow(0 0 6px #7fe3a8); }
+  .pbar { display: grid; grid-template-columns: auto 1fr 5ch; align-items: center; column-gap: 12px; row-gap: 8px;
+    margin: 16px 0 0; font: 10.5px/1 var(--mono); letter-spacing: .18em; color: var(--dim); }
+  .pbar .pt { position: relative; height: 12px; border: 1px solid var(--line-hi); padding: 2px; }
+  .pbar .pt i { display: block; height: 100%; width: 0; background: #fff; box-shadow: 0 0 8px rgba(255,255,255,.5);
+    -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); }
+  .pbar .pv { text-align: right; color: #fff; letter-spacing: .05em; }
+  .pbar .ps { grid-column: 1 / -1; letter-spacing: .12em; }
+  .pbar.done .pt i { background: #7fe3a8; box-shadow: 0 0 10px #7fe3a8; }
+  .pbar.done .pv, .pbar.done .ps { color: #7fe3a8; }
   .tracks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; }
   .tracks button { width: 100%; display: grid; grid-template-columns: 26px 1fr auto; column-gap: 12px; align-items: center;
     text-align: left; padding: 10px 12px; border: 1px solid var(--line); background: rgba(255,255,255,.02);
@@ -878,8 +902,41 @@ HRV       ≥ 20 % unter Baseline         <i>Stützsignal</i></pre>
       <article class="card reveal">
         <div class="card-hud"><span>LOG // ARBEITSWEISE</span><span>Mensch + KI</span></div>
         <h3>Wie hier gebaut wird</h3>
-        <p>Im Gespräch mit KI: Ich lege fest, was etwas tun soll, und Claude hilft beim Bauen und Prüfen. Jede Änderung
-          steht in einem fortlaufenden Protokoll, Tests und Hooks halten den Rest zusammen.</p>
+        <p>Im Gespräch mit KI, auch Vibe Coding genannt. Das klingt nach „Wunsch eintippen, fertig“, ist es aber nicht: Die KI
+          schreibt schnell, doch ob das Ergebnis taugt, entscheidet sich in den Runden dazwischen. Ich lege fest, was etwas
+          tun soll, Claude baut und prüft mit, die Verantwortung bleibt bei mir. Jede Änderung steht in einem fortlaufenden
+          Protokoll, Tests und Hooks halten den Rest zusammen.</p>
+        <svg class="loop" viewBox="0 0 440 300" role="img" aria-labelledby="loop-t">
+          <title id="loop-t">Schleife der Arbeitsweise: Idee, Gespräch, Bau, Prüfung, mein Blick, dann zurück zur Idee. Live geht es erst nach meinem Blick, meist nach mehreren Runden.</title>
+          <circle class="ring" cx="220" cy="150" r="78"/>
+          <g class="arr"><path d="M-3.5 -4 L2.5 0 L-3.5 4" transform="translate(265.8 86.9) rotate(36)"/><path d="M-3.5 -4 L2.5 0 L-3.5 4" transform="translate(294.2 174.1) rotate(108)"/><path d="M-3.5 -4 L2.5 0 L-3.5 4" transform="translate(220.0 228.0) rotate(180)"/><path d="M-3.5 -4 L2.5 0 L-3.5 4" transform="translate(145.8 174.1) rotate(252)"/><path d="M-3.5 -4 L2.5 0 L-3.5 4" transform="translate(174.2 86.9) rotate(324)"/></g>
+          <path class="exit" d="M174.2 86.9 L150.6 54.5"/>
+          <path class="exit-h" d="M-4 -5 L3 0 L-4 5" transform="translate(150.6 54.5) rotate(234)"/>
+          <text class="live" id="loop-live" x="140.6" y="60.5" text-anchor="end">LIVE</text>
+          <g class="st" id="st-idee"><circle cx="220.0" cy="72.0" r="5.5"/></g><g class="st" id="st-talk"><circle cx="294.2" cy="125.9" r="5.5"/></g><g class="st" id="st-bau"><circle cx="265.8" cy="213.1" r="5.5"/></g><g class="st" id="st-test"><circle cx="174.2" cy="213.1" r="5.5"/></g><g class="st" id="st-blick"><circle cx="145.8" cy="125.9" r="5.5"/></g>
+          <circle class="dot" id="loop-dot" cx="220.0" cy="72.0" r="4"/>
+          <g class="lbl">
+            <text x="220" y="52" text-anchor="middle">IDEE</text>
+            <text x="306" y="119">GESPRÄCH</text>
+            <text x="278" y="234">BAU</text>
+            <text x="162" y="234" text-anchor="end">PRÜFUNG</text>
+            <text x="134" y="119" text-anchor="end">MEIN BLICK</text>
+          </g>
+          <g class="note">
+            <text x="220" y="36" text-anchor="middle" class="q">„Was wäre, wenn …?“</text>
+            <text x="306" y="134">was es tun soll,</text><text x="306" y="147">nicht wie</text>
+            <text x="278" y="249">Claude schreibt,</text><text x="278" y="262">ich lese mit</text>
+            <text x="162" y="249" text-anchor="end">Tests · Screenshots</text><text x="162" y="262" text-anchor="end">KI hört nicht:</text><text x="162" y="275" text-anchor="end">Spektrogramm statt Ohr</text>
+            <text x="134" y="134" text-anchor="end">passt es? fehlt was?</text><text x="134" y="147" text-anchor="end">meist: noch eine Runde</text>
+          </g>
+          <text class="rk" x="220" y="134" text-anchor="middle">RUNDE</text>
+          <text class="rn" id="loop-n" x="220" y="166" text-anchor="middle">1</text>
+          <text class="rk" x="220" y="184" text-anchor="middle">bis es passt</text>
+        </svg>
+        <div class="pbar" aria-hidden="true">
+          <span class="pk">FERTIG</span><span class="pt"><i id="pb-fill"></i></span><span class="pv" id="pb-v">0 %</span>
+          <span class="ps" id="pb-s">Runde 1 · grob steht es</span>
+        </div>
       </article>
       <article class="card reveal">
         <div class="card-hud"><span>AUDIO // DIESE SEITE</span><span>Web Audio</span></div>
@@ -1326,6 +1383,47 @@ $("pl-auto").addEventListener("click", () => { music.auto = !music.auto; setMusi
   addEventListener("scroll", () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const i = sectionNow();
     if (i !== last) { last = i; music.follow(i); } }); }, { passive: true });
   setInterval(() => { if (music.on) setMusic(true); }, 500); }   // Anzeige folgt dem Wechsel, der erst auf der Taktgrenze passiert
+
+/* --- Arbeitsweise: Schleife ------------------------------------------- */
+/* Ein Lichtpunkt läuft Idee → Gespräch → Bau → Prüfung → mein Blick und hält kurz an jeder Station. Jede dritte Runde
+   nimmt er nach dem Blick den Ausgang „live“, dann beginnt eine neue Idee bei Runde 1. Läuft nur, solange die Grafik
+   sichtbar ist; bei reduzierter Bewegung steht er still. */
+(() => {
+  const dot = $("loop-dot"), num = $("loop-n"), live = $("loop-live"); if (!dot) return;
+  const fill = $("pb-fill"), pv = $("pb-v"), ps = $("pb-s"), bar = fill.closest(".pbar");
+  // Runde 1 bringt 80 %, Runde 2 noch 15, Runde 3 genau einen Prozentpunkt: der Rest hängt bei 99 bis zum Blick
+  const PB = [[0, 80, "Runde 1 · grob steht es"], [80, 95, "Runde 2 · Details"], [95, 99, "Runde 3 · letzter Schliff"]];
+  const prog = (v, txt, done = false) => { fill.style.width = v + "%"; pv.textContent = Math.floor(v) + " %"; ps.textContent = txt; bar.classList.toggle("done", done); };
+  const CX = 220, CY = 150, R = 78, ST = ["idee", "talk", "bau", "test", "blick"].map((k) => $("st-" + k));
+  const LAP = 7.5, EXIT = 1.6, put = (x, y) => { dot.setAttribute("cx", x.toFixed(1)); dot.setAttribute("cy", y.toFixed(1)); };
+  const onSt = (i) => ST.forEach((e, k) => e.classList.toggle("on", k === i));
+  if (reduce) { num.textContent = "3"; onSt(3); prog(99, PB[2][2]); const a = 126 * Math.PI / 180; put(CX + R * Math.cos(a), CY + R * Math.sin(a)); return; }
+  let vis = false, t0 = 0, lap = 1, raf = 0;
+  const ease = (u) => { const seg = u * 5, k = Math.floor(seg), f = seg - k, m = Math.min(1, f / .7); return (k + m * m * (3 - 2 * m)) / 5; };
+  function frame(now) {
+    raf = 0; if (!vis) return;
+    const el = (now - t0) / 1000, exitLap = lap % 3 === 0;
+    if (el < LAP) {
+      const u = el / LAP, a = (-90 + 360 * ease(u)) * Math.PI / 180;
+      put(CX + R * Math.cos(a), CY + R * Math.sin(a));
+      const seg = u * 5, k = Math.floor(seg); onSt(seg - k > .62 ? (k + 1) % 5 : -1);
+      { const [a0, a1, txt] = PB[(lap - 1) % 3], w = Math.min(1, u / .8); prog(a0 + (a1 - a0) * (1 - Math.pow(1 - w, 3)), txt); }
+      if (exitLap && u > .87) {   // nach dem Blick: raus statt weiter
+        t0 = now - LAP * 1000; }
+    } else if (exitLap && el < LAP + EXIT) {
+      const v = (el - LAP) / EXIT, a = 234 * Math.PI / 180, rr = R + 40 * Math.min(1, v * 1.6);
+      put(CX + rr * Math.cos(a), CY + rr * Math.sin(a)); onSt(-1); live.classList.toggle("on", v > .35);
+      if (v > .35) prog(100, "live", true);
+      dot.style.opacity = String(v < .7 ? 1 : 1 - (v - .7) / .3);
+    } else {
+      live.classList.remove("on"); dot.style.opacity = "1";
+      lap = exitLap ? 1 : lap + 1; num.textContent = String(lap); t0 = now;
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  new IntersectionObserver((es) => { vis = es[0].isIntersecting;
+    if (vis && !raf) { t0 = performance.now() - 0; raf = requestAnimationFrame(frame); } }).observe(dot.ownerSVGElement);
+})();
 
 /* --- Daten in Aktion: Trainingslast ---------------------------------- */
 /* Beispieldaten, echte Formeln aus metron (_load_ema_series): ATL = EMA 7 Tage (k = 2/8), CTL = EMA 42 Tage (k = 2/43),
