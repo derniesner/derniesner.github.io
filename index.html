@@ -23,6 +23,7 @@
   Trainingsdaten, keine Medikation, nichts über Diagnosen. Bei metron und ALEX nur die Bauweise. Zahlen aus anderen
   Systemen (Tool-Zahl, CHANGELOG-Nummer, Spielregeln) nicht abschreiben; was die Seite zählt, zählt sie selbst
   (Projekte = Karten mit data-node). Neues Projekt = neue Karte; die Spiele beschreibt der Kopf ihrer eigenen index.html.
+  Sichtschutz (KK 17.12.): alles unscharf bis zum Code, nur Sichtschutz, kein Zugriffsschutz (Abschnitt „Sichtschutz“ im Skript).
 -->
 <style>
   :root {
@@ -261,6 +262,31 @@
   .mbtn.on, .btn.on { color: #fff; }
   .mbtn.on .eq i { animation: eq .9s ease-in-out infinite; }
   .mbtn.on .eq i:nth-child(2) { animation-delay: -.3s; } .mbtn.on .eq i:nth-child(3) { animation-delay: -.6s; }
+  /* Sichtschutz: alles unscharf, bis der Code stimmt */
+  .gate { display: none; }
+  html.locked { overflow: hidden; }
+  html.locked .gate { display: grid; grid-template-columns: minmax(0, 440px); justify-content: center; align-content: center;
+    position: fixed; inset: 0; z-index: 100; padding: 16px;
+    background: rgba(0,0,0,.3); transition: opacity .6s ease; }
+  html.locked body > :not(.gate):not(dialog):not(script) { filter: blur(14px) saturate(.75); transition: filter .6s ease; }
+  html.locked.opening body > :not(.gate):not(dialog):not(script) { filter: none; }
+  html.locked .gate.open { opacity: 0; pointer-events: none; }
+  @media (max-width: 560px) { .gate-box .card-hud span:last-child { display: none; } }
+  .gate-box { min-width: 0; padding: 20px 24px 16px; background: rgba(0,0,0,.84); border: 1px solid var(--line-hi); }
+  .gate-box h2 { margin: 18px 0 6px; font: 300 30px/1.1 var(--sans); letter-spacing: -.01em; }
+  .gate-box p { margin: 0 0 18px; color: var(--dim); font-size: 15px; }
+  .gate-box label { display: block; margin-bottom: 8px; font: 10.5px/1 var(--mono); letter-spacing: .2em; color: var(--dim); }
+  .gate-row { display: flex; gap: 8px; }
+  .gate-row input { flex: 1; min-width: 0; padding: 11px 12px; background: transparent; border: 1px solid var(--line-hi); color: #fff;
+    font: 18px/1 var(--mono); letter-spacing: .4em; outline: none; border-radius: 0; }
+  .gate-row input:focus { border-color: #fff; box-shadow: 0 0 0 1px #fff, 0 0 18px rgba(255,255,255,.15); }
+  .gate-row .btn { padding: 11px 16px; }
+  .gate-err { min-height: 1.4em; margin: 10px 0 4px !important; font: 11px/1.4 var(--mono) !important; letter-spacing: .1em; color: #ff8f7d !important; }
+  .gate-legal { padding: 0; background: none; border: 0; color: var(--faint); font: 10.5px/1 var(--mono); letter-spacing: .14em;
+    text-transform: uppercase; cursor: pointer; }
+  .gate-legal:hover { color: #fff; }
+  .gate.bad .gate-box { animation: shake .36s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
   @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 11px; } }
   .player { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 40;
     display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; background: rgba(0,0,0,.86);
@@ -442,7 +468,7 @@
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add("js");</script>
+<script>document.documentElement.classList.add("js", "locked");</script>
 <canvas id="field" aria-hidden="true"></canvas>
 <div class="vignette" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
@@ -961,6 +987,18 @@ HRV       ≥ 20 % unter Baseline         <i>Stützsignal</i></pre>
   <form method="dialog"><button class="btn" type="submit" autofocus>Schließen</button></form>
 </dialog>
 
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h">
+  <form class="gate-box" id="gate-f" autocomplete="off" novalidate>
+    <div class="card-hud"><span>ARCHIVE_NODE // GESPERRT</span><span>DERNIESNER.DE</span></div>
+    <h2 id="gate-h">Zugang</h2>
+    <p>Der Inhalt ist nur mit Zugangscode sichtbar.</p>
+    <label for="gate-in">ZUGANGSCODE</label>
+    <div class="gate-row"><input id="gate-in" type="password" inputmode="numeric" maxlength="16" autocomplete="off" spellcheck="false" autocapitalize="off"><button class="btn" type="submit">Entsperren</button></div>
+    <p class="gate-err" id="gate-err" aria-live="polite"></p>
+    <button type="button" class="gate-legal" data-legal>Impressum &amp; Datenschutz</button>
+  </form>
+</div>
+
 <div class="player" id="player" role="region" aria-label="Musik-Player" hidden>
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
   <span class="pl-t"><b id="pl-name">Nachtschicht</b><small id="pl-sub">01 / 05</small></span>
@@ -974,6 +1012,30 @@ HRV       ≥ 20 % unter Baseline         <i>Stützsignal</i></pre>
 "use strict";
 const $ = (id) => document.getElementById(id);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* --- Sichtschutz -------------------------------------------------------- */
+/* KK 17.12.: Inhalt erst nach dem Code sichtbar. Nur ein Sichtschutz, kein Zugriffsschutz: Der Inhalt steht im Quelltext,
+   ohne JavaScript ist die Seite offen. Kein Speichern der Eingabe (kein Cookie, kein Storage), also bei jedem Besuch neu.
+   Impressum & Datenschutz bleiben ohne Code erreichbar (Dialog liegt in der obersten Ebene). */
+(() => {
+  const root = document.documentElement, gate = $("gate"), inp = $("gate-in"), err = $("gate-err");
+  if (!root.classList.contains("locked")) { gate.remove(); return; }
+  const behind = [...document.body.children].filter((e) => e !== gate && e.id !== "legal" && e.tagName !== "SCRIPT");
+  behind.forEach((e) => { e.inert = true; });
+  setTimeout(() => inp.focus({ preventScroll: true }), 60);
+  $("gate-f").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    if (inp.value.trim() === "1337") {
+      behind.forEach((e) => { e.inert = false; });
+      gate.classList.add("open"); root.classList.add("opening");
+      setTimeout(() => { root.classList.remove("locked", "opening"); gate.remove(); }, reduce ? 0 : 600);
+    } else {
+      err.textContent = "Falscher Code.";
+      gate.classList.remove("bad"); void gate.offsetWidth; gate.classList.add("bad");
+      inp.select();
+    }
+  });
+})();
 const de = (v, d = 2) => v.toFixed(d).replace(".", ",").replace(/^(?!-)/, " ");
 
 /* --- Zählen statt abschreiben ----------------------------------------- */
