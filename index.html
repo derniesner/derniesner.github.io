@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="derniesner.de: Spiele für den Browser, ein persönlicher KI-Coach und das Datensystem dahinter. Ein kleiner Einblick, ohne Tracking.">
+<meta property="og:title" content="derniesner">
+<meta property="og:description" content="Spiele für den Browser, ein persönlicher KI-Coach und das Datensystem dahinter.">
+<meta property="og:url" content="https://derniesner.de/">
+<title>derniesner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23000'/%3E%3Cpath d='M2 19 8 9l3 5 3-8 8 13M2 19h20M5 14.5h14' fill='none' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<!--
+  derniesner.de (KK 17.12.2026): Startseite, die alle Projekte zeigt. Die Spiele bekommen einen Link, ALEX und metron
+  nur eine Beschreibung, wie sie gebaut sind. Look nach ALEX' Avatar (alex.webp): Drahtgitter-Landschaft in
+  Schwarz-Weiß, Daten-Skyline, Monospace-Einblendungen. Die Landschaft rechnet die Seite selbst (Canvas); der Zeiger
+  hebt das Gitter an wie die Hand im Avatar, Scrollen fliegt darüber.
+  Alles läuft im Browser: keine Cookies, keine Messung, kein Speicher, keine Dateien von fremden Servern; die CSP im
+  Kopf verbietet jedes Nachladen außer Bildern von hier. Öffentlich über GitHub Pages (Domain in CNAME).
+  Regeln für den Inhalt: kein Klarname, keine Anschrift (KK 16.12., wie bei den Spielen), keine Gesundheits- oder
+  Trainingsdaten, keine Medikation, nichts über Diagnosen. Bei metron und ALEX nur die Bauweise. Zahlen aus anderen
+  Systemen (Tool-Zahl, CHANGELOG-Nummer, Spielregeln) nicht abschreiben; was die Seite zählt, zählt sie selbst
+  (Projekte = Karten mit data-node). Neues Projekt = neue Karte; die Spiele beschreibt der Kopf ihrer eigenen index.html.
+-->
+<style>
+  :root {
+    --bg: #000; --ink: #eef0f6; --dim: #9196a3; --faint: #5d616c;
+    --line: rgba(220, 228, 255, .16); --line-hi: rgba(235, 240, 255, .42);
+    --panel: rgba(2, 3, 6, .87);
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --wrap: 1180px;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 16px/1.6 var(--sans); overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 1px solid #fff; outline-offset: 3px; }
+  ::selection { background: #fff; color: #000; }
+
+  /* --- Hintergrund: Landschaft + Vignette ------------------------------- */
+  #field { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+  .vignette { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.75) 100%),
+                linear-gradient(to bottom, rgba(0,0,0,.55), transparent 18%); }
+  .grain { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .5;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,.018) 0 1px, transparent 1px 3px); }
+
+  /* --- Kopfzeile -------------------------------------------------------- */
+  .top { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; gap: 24px;
+    padding: 14px max(20px, env(safe-area-inset-left)) 14px max(20px, env(safe-area-inset-right));
+    font: 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+    background: linear-gradient(to bottom, rgba(0,0,0,.85), rgba(0,0,0,0)); border-bottom: 1px solid transparent;
+    transition: background .3s, border-color .3s; }
+  .top.solid { background: rgba(0,0,0,.9); border-bottom-color: var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand svg { width: 22px; height: 22px; }
+  .top nav { margin-left: auto; display: flex; gap: 22px; }
+  .top nav a, .top nav button { text-decoration: none; color: var(--dim); letter-spacing: .12em; text-transform: uppercase;
+    font: 12px/1 var(--mono); transition: color .2s; }
+  .top nav a:hover, .top nav button:hover { color: #fff; }
+
+  /* --- Hero ------------------------------------------------------------- */
+  .hero { position: relative; z-index: 2; min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
+    padding: 120px 24px 140px; text-align: center; }
+  .hero-inner { position: relative; max-width: 760px; transform: translateY(-6vh); }
+  .hero-inner::before { content: ""; position: absolute; inset: -12% -18% -6%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(0,0,0,.82), rgba(0,0,0,.55) 60%, transparent); }
+  .kicker { font: 12px/1.4 var(--mono); letter-spacing: .28em; color: var(--dim); text-transform: uppercase; }
+  .kicker b { color: var(--ink); font-weight: 500; }
+  h1 { margin: 18px 0 18px; font-weight: 200; font-size: clamp(52px, 11vw, 132px); line-height: .95;
+    letter-spacing: -.035em; text-shadow: 0 0 40px rgba(210, 222, 255, .28); }
+  h1 .cur { display: inline-block; width: .08em; height: .78em; margin-left: .06em; background: #fff;
+    vertical-align: baseline; transform: translateY(.04em); box-shadow: 0 0 18px rgba(255,255,255,.6); }
+  .hero p.lede { margin: 0 auto; max-width: 560px; font-size: clamp(16px, 2vw, 19px); color: #c9ccd6;
+    text-shadow: 0 1px 12px #000, 0 0 2px #000; }
+  .ctas { margin-top: 34px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; text-decoration: none;
+    font: 13px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink);
+    border: 1px solid var(--line-hi); background: rgba(0,0,0,.55); transition: background .2s, color .2s, border-color .2s; }
+  .btn:hover { background: #fff; color: #000; border-color: #fff; }
+  .btn.ghost { border-color: var(--line); color: var(--dim); }
+  .btn.ghost:hover { color: #000; }
+
+  .hud { position: absolute; font: 11px/1.75 var(--mono); letter-spacing: .08em; color: rgba(225, 230, 245, .62);
+    text-transform: uppercase; text-align: left; white-space: pre; pointer-events: none; }
+  .hud .h { color: rgba(240, 243, 255, .9); }
+  .hud .k { display: inline-block; min-width: 10.5ch; color: rgba(200, 206, 225, .45); }
+  .hud::before { content: ""; display: block; width: 26px; height: 2px; margin-bottom: 8px; background: rgba(255,255,255,.7); }
+  .hud.tl { top: 92px; left: max(24px, env(safe-area-inset-left)); }
+  .hud.tr { top: 92px; right: max(24px, env(safe-area-inset-right)); }
+  .hud.bl { bottom: 34px; left: max(24px, env(safe-area-inset-left)); }
+  .hud.br { bottom: 34px; right: max(24px, env(safe-area-inset-right)); }
+  .hud canvas { display: block; width: 200px; height: 40px; margin-top: 6px; }
+  .jp { position: absolute; top: 96px; left: 50%; transform: translateX(-50%); font: 12px/1 var(--mono);
+    letter-spacing: .3em; color: rgba(230, 235, 255, .5); pointer-events: none; white-space: nowrap; }
+  .scrollcue { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); text-decoration: none;
+    font: 11px/1 var(--mono); letter-spacing: .3em; color: var(--dim); text-transform: uppercase; display: grid;
+    justify-items: center; gap: 10px; }
+  .scrollcue i { width: 1px; height: 34px; background: linear-gradient(#fff, transparent); }
+
+  /* --- Abschnitte ------------------------------------------------------- */
+  main { position: relative; z-index: 2; }
+  .block { max-width: var(--wrap); margin: 0 auto; padding: 120px 24px 40px; }
+  .block-head { position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: 22px; align-items: end;
+    margin-bottom: 40px; }
+  .block-head::before { content: ""; position: absolute; inset: -30px -40px -20px -40px; z-index: -1; pointer-events: none;
+    background: radial-gradient(farthest-corner at 45% 50%, rgba(0,0,0,.88), rgba(0,0,0,.78) 55%, transparent); }
+  .block-head .idx { grid-row: span 3; align-self: start; font: 200 clamp(56px, 8vw, 92px)/.85 var(--sans);
+    color: transparent; -webkit-text-stroke: 1px rgba(235, 240, 255, .55); letter-spacing: -.04em; }
+  .tag { font: 11px/1.4 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--dim); }
+  .tag b { color: var(--ink); font-weight: 500; }
+  h2 { margin: 8px 0 6px; font-weight: 300; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; letter-spacing: -.02em; }
+  .block-head p { margin: 4px 0 0; max-width: 640px; color: #b7bbc6; }
+
+  .grid { display: grid; gap: 18px; }
+  .games { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .engine { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Karte mit HUD-Ecken */
+  .card { --c: rgba(240, 244, 255, .75); position: relative; padding: 22px 22px 24px; background:
+      linear-gradient(var(--c), var(--c)) top left / 12px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) top left / 1px 12px no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / 12px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / 1px 12px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / 12px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / 1px 12px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / 12px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / 1px 12px no-repeat,
+      var(--panel);
+    outline: 1px solid var(--line); outline-offset: -1px; transition: outline-color .25s, transform .25s; }
+  .card h3 { margin: 14px 0 8px; font-weight: 400; font-size: 23px; letter-spacing: -.01em; }
+  .card p { margin: 0 0 12px; color: #babec9; font-size: 15px; }
+  .card-hud { display: flex; justify-content: space-between; gap: 12px; font: 10.5px/1.3 var(--mono); letter-spacing: .16em;
+    text-transform: uppercase; color: var(--faint); }
+  .card-hud span:first-child { color: var(--dim); }
+
+  .game { display: flex; flex-direction: column; }
+  .game:hover { outline-color: var(--line-hi); transform: translateY(-3px); }
+  .game .emblem { width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 14px; display: block;
+    border-bottom: 1px solid var(--line); }
+  .game .emblem .acc { stroke: var(--acc); }
+  .game .emblem .accf { fill: var(--acc); }
+  .game .emblem { filter: drop-shadow(0 0 0 transparent); transition: filter .3s; }
+  .game:hover .emblem { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--acc) 55%, transparent)); }
+  .game .meta { margin: auto 0 16px; font: 11px/1.7 var(--mono); letter-spacing: .06em; color: var(--dim); }
+  .game .meta b { color: var(--acc); font-weight: 400; }
+  .go { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; text-decoration: none;
+    font: 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--ink);
+    padding-bottom: 4px; border-bottom: 1px solid var(--acc, #fff); }
+  .go::after { content: ""; position: absolute; inset: 0; }   /* ganze Karte klickbar */
+  .go span { transition: transform .2s; }
+  .game:hover .go span { transform: translateX(4px); }
+
+  /* Systeme */
+  .sys { display: grid; gap: 18px; }
+  .alex { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: 30px; align-items: center; }
+  .avatar { position: relative; margin: 0; }
+  .avatar img { display: block; width: 100%; height: auto; aspect-ratio: 1; filter: grayscale(1) contrast(1.05);
+    outline: 1px solid var(--line); }
+  .avatar figcaption { position: absolute; left: 10px; bottom: 8px; font: 10px/1.5 var(--mono); letter-spacing: .14em;
+    color: rgba(235, 240, 255, .7); text-transform: uppercase; text-shadow: 0 0 6px #000; white-space: pre; }
+  .chips { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { font: 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #cfd3dd;
+    padding: 8px 10px; border: 1px solid var(--line); background: rgba(255,255,255,.02); }
+
+  .flow { list-style: none; margin: 22px 0 8px; padding: 0; display: flex; flex-wrap: wrap; align-items: stretch;
+    gap: 0; counter-reset: f; }
+  .flow li { position: relative; display: grid; align-content: center; padding: 12px 14px; min-width: 128px; flex: 1;
+    border: 1px solid var(--line); background: rgba(255,255,255,.025); font: 12px/1.35 var(--mono); color: #dfe2ea; }
+  .flow li small { display: block; color: var(--faint); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+  .flow li + li { margin-left: 26px; }
+  .flow li + li::before { content: ""; position: absolute; left: -26px; top: 50%; width: 26px; height: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,.15), rgba(255,255,255,.8)); }
+  .flow li + li::after { content: ""; position: absolute; left: -6px; top: calc(50% - 3px); border: 3px solid transparent;
+    border-left: 5px solid rgba(255,255,255,.85); }
+  .flow li.hot { border-color: var(--line-hi); background: rgba(255,255,255,.06); }
+  .flow-side { margin: 0 0 6px; font: 11px/1.6 var(--mono); color: var(--dim); letter-spacing: .06em; }
+
+  .feat { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px; margin: 22px 0 0;
+    background: var(--line); border: 1px solid var(--line); }
+  .feat div { background: #030406; padding: 16px 16px 18px; }
+  .feat dt { font: 11px/1 var(--mono); letter-spacing: .2em; color: #fff; margin-bottom: 10px; }
+  .feat dt::before { content: "▸ "; color: var(--faint); }
+  .feat dd { margin: 0; color: #b5b9c4; font-size: 14.5px; line-height: 1.55; }
+
+  .privacy-note { margin-top: 18px; display: flex; gap: 14px; align-items: baseline; font: 12px/1.6 var(--mono);
+    color: var(--dim); letter-spacing: .04em; }
+  .privacy-note b { color: #fff; font-weight: 500; letter-spacing: .2em; white-space: nowrap; }
+
+  /* Fußzeile */
+  footer { position: relative; z-index: 2; margin-top: 90px; border-top: 1px solid var(--line);
+    background: linear-gradient(to bottom, rgba(0,0,0,.6), #000 60%); }
+  .foot { max-width: var(--wrap); margin: 0 auto; padding: 36px 24px 46px; display: grid; gap: 18px;
+    grid-template-columns: 1fr auto; align-items: end; font: 12px/1.7 var(--mono); color: var(--dim); }
+  .foot .links { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: flex-end; }
+  .foot a, .foot button { color: var(--dim); text-decoration: none; letter-spacing: .1em; text-transform: uppercase;
+    font: 12px/1.7 var(--mono); transition: color .2s; }
+  .foot a:hover, .foot button:hover { color: #fff; }
+  .foot .jp2 { letter-spacing: .3em; color: var(--faint); }
+
+  /* Impressum */
+  dialog { max-width: 560px; width: calc(100% - 32px); color: var(--ink); background: #050608; border: 1px solid var(--line-hi);
+    padding: 26px 26px 22px; font-size: 15px; }
+  dialog::backdrop { background: rgba(0,0,0,.7); }
+  dialog h2 { font-size: 26px; margin: 0 0 12px; }
+  dialog h3 { font: 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; margin: 22px 0 10px; color: #fff; }
+  dialog p { color: #c3c7d1; margin: 0 0 12px; }
+  dialog a { color: #fff; }
+  dialog form { margin-top: 18px; text-align: right; }
+
+  /* Einblenden beim Scrollen (nur mit JS und Bewegung) */
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    h1 .cur { animation: blink 1.1s steps(1) infinite; }
+    .scrollcue i { animation: drop 2.2s ease-in-out infinite; transform-origin: top; }
+    .game .emblem .dash { stroke-dasharray: 4 5; animation: dash 3s linear infinite; }
+    .game .emblem .play { animation: play 4s linear infinite; }
+    .game .emblem .spin { animation: spin 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .game .emblem .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes drop { 0% { transform: scaleY(0); opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+  @keyframes dash { to { stroke-dashoffset: -36; } }
+  @keyframes play { from { transform: translateX(0); } to { transform: translateX(128px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 50% { transform: scale(1.18); opacity: .55; } }
+
+  @media (max-width: 860px) {
+    .alex { grid-template-columns: 1fr; }
+    .avatar { max-width: 360px; }
+    .hud.tr, .hud.bl, .jp { display: none; }
+    .top nav { gap: 16px; }
+    .foot { grid-template-columns: 1fr; }
+    .foot .links { justify-content: flex-start; }
+  }
+  @media (max-width: 560px) {
+    .top nav a { display: none; }
+    .engine { grid-template-columns: 1fr; }
+    .hud { font-size: 10px; }
+    .hud.tl { display: none; }
+    .hud.br { bottom: 26px; left: max(20px, env(safe-area-inset-left)); right: auto; }
+    .scrollcue { display: none; }
+    .block { padding-top: 90px; }
+    .block-head { grid-template-columns: 1fr; }
+    .block-head .idx { grid-row: auto; margin-bottom: 8px; }
+    .flow { flex-direction: column; }
+    .flow li + li { margin: 22px 0 0; }
+    .flow li + li::before { left: 50%; top: -22px; width: 1px; height: 22px;
+      background: linear-gradient(rgba(255,255,255,.15), rgba(255,255,255,.8)); }
+    .flow li + li::after { left: calc(50% - 3px); top: -6px; border: 3px solid transparent; border-top: 5px solid rgba(255,255,255,.85); }
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="derniesner.de, nach oben">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19 8 9l3 5 3-8 8 13M2 19h20M5 14.5h14" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    <span>derniesner</span>
+  </a>
+  <nav aria-label="Abschnitte">
+    <a href="#spiele">Spiele</a>
+    <a href="#systeme">Systeme</a>
+    <a href="#maschinenraum">Maschinenraum</a>
+    <button type="button" data-legal>Impressum</button>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="jp" aria-hidden="true">未来はデジタルである</div>
+  <div class="hud tl" aria-hidden="true"><span class="h">DATA_STREAM // DN</span>
+<span class="k">SYS_ID:</span>derniesner.de
+<span class="k">ZEIT:</span><span id="clock">--:--:--</span>
+<span class="k">ZONE:</span>Europe/Berlin
+<span class="k">UPLINK:</span>aktiv</div>
+  <div class="hud tr" aria-hidden="true"><span class="h">ARCHIVE_NODE // WERKE</span>
+<span class="k">PROJEKTE:</span><span id="nodes">–</span>
+<span class="k">TRACKER:</span>0
+<span class="k">COOKIES:</span>0
+<span class="k">EXTERN:</span>0</div>
+  <div class="hud bl" aria-hidden="true"><span class="h">LAYER_DEP. / 07</span><canvas id="histo" width="400" height="80"></canvas></div>
+  <div class="hud br" aria-hidden="true"><span class="h">VECTOR_FIELD // ZEIGER</span>
+<span class="k">X:</span><span id="vx">0,00</span>
+<span class="k">Z:</span><span id="vz">0,00</span>
+<span class="k">HÖHE:</span><span id="vh">0,00</span>
+<span class="k">STRECKE:</span><span id="vd">0000</span> m</div>
+
+  <div class="hero-inner">
+    <div class="kicker">ARCHIVE_NODE · <b>derniesner.de</b></div>
+    <h1>derniesner<span class="cur" aria-hidden="true"></span></h1>
+    <p class="lede">Was ich baue: Spiele für den Browser, einen persönlichen KI-Coach und das Datensystem, das ihn trägt.
+      Ein kleiner Einblick, ohne Tracking und ohne private Daten.</p>
+    <div class="ctas">
+      <a class="btn" href="#spiele">Spiele <span aria-hidden="true">↓</span></a>
+      <a class="btn ghost" href="#systeme">Systeme <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <a class="scrollcue" href="#spiele" aria-label="Weiter zu den Spielen"><span>Scroll</span><i></i></a>
+</section>
+
+<main>
+  <!-- 01 Spiele ------------------------------------------------------- -->
+  <section class="block" id="spiele" aria-labelledby="spiele-h">
+    <div class="block-head reveal">
+      <span class="idx" aria-hidden="true">01</span>
+      <span class="tag"><b>SPIELE</b> // öffentlich</span>
+      <h2 id="spiele-h">Spiele im Browser</h2>
+      <p>Ohne Anmeldung, ohne Werbung, ohne Tracking. Der Spielstand bleibt auf deinem Gerät, Grafik und Klang erzeugt jede
+        Seite selbst.</p>
+    </div>
+    <div class="grid games">
+      <article class="card game reveal" data-node style="--acc:#8dff5a">
+        <div class="card-hud"><span>NODE_XG</span><span>Tagesrätsel</span></div>
+        <svg class="emblem" viewBox="0 0 160 90" aria-hidden="true" fill="none" stroke-linecap="round">
+          <g stroke="rgba(235,240,255,.38)" stroke-width=".7">
+            <circle cx="80" cy="45" r="30"/>
+            <g class="spin"><ellipse cx="80" cy="45" rx="30" ry="11"/><ellipse cx="80" cy="45" rx="30" ry="22"/>
+              <ellipse cx="80" cy="45" rx="11" ry="30"/><ellipse cx="80" cy="45" rx="22" ry="30"/></g>
+            <path d="M118 30a22 22 0 0 1 0 30M126 24a32 32 0 0 1 0 42M134 18a42 42 0 0 1 0 54"/>
+            <path d="M42 30a22 22 0 0 0 0 30M34 24a32 32 0 0 0 0 42M26 18a42 42 0 0 0 0 54" opacity=".5"/>
+          </g>
+          <path class="acc" stroke-width="1.6" transform="translate(80 45) scale(2.5) translate(-12 -11.1)"
+            d="M12 11.1A1.75 1.75 0 0 1 15.5 11.1 3.5 3.5 0 0 1 8.5 11.1 5.25 5.25 0 0 1 19 11.1 7 7 0 0 1 5 11.1"/>
+        </svg>
+        <h3>Xenoglyph</h3>
+        <p>Eine fremde Sonde funkt eine Folge aus Glyphen, und du knackst den Code. Jeden Tag kommt ein neues Signal, für alle
+          gleich. Wer es knackt, entschlüsselt einen Funkspruch der Geschichte.</p>
+        <div class="meta"><b>›</b> Tagessignal · Blitz · Koop · Rangliste</div>
+        <a class="go" href="https://xenoglyph.derniesner.de/">Spielen <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card game reveal" data-node style="--acc:#6de8ff">
+        <div class="card-hud"><span>NODE_XG-7</span><span>Schleuderbahn</span></div>
+        <svg class="emblem" viewBox="0 0 160 90" aria-hidden="true" fill="none" stroke-linecap="round">
+          <g stroke="rgba(235,240,255,.38)" stroke-width=".7">
+            <circle cx="58" cy="50" r="17"/><ellipse cx="58" cy="50" rx="17" ry="6"/><ellipse cx="58" cy="50" rx="7" ry="17"/>
+            <path d="M41 50h34"/>
+          </g>
+          <g stroke="#b48cff" stroke-width=".9">
+            <ellipse class="pulse" cx="134" cy="26" rx="10" ry="4"/><ellipse cx="134" cy="26" rx="6" ry="2.3"/><ellipse cx="134" cy="26" rx="14" ry="5.6" opacity=".45"/>
+          </g>
+          <path class="acc dash" stroke-width="1.3" d="M8 80C30 78 40 74 50 70 74 60 82 40 72 32 60 22 44 40 70 38 96 36 114 30 128 27"/>
+          <circle class="accf" cx="8" cy="80" r="2.2" stroke="none"/>
+        </svg>
+        <h3>Heimbahn</h3>
+        <p>Die Sonde XG-7 will nach Hause. Du stellst Winkel und Schub ein, die Schwerkraft der Planeten lenkt sie zum Wurmloch.
+          Das Bordbuch erzählt die Geschichte von Xenoglyph weiter.</p>
+        <div class="meta"><b>›</b> System des Tages · Freiflug</div>
+        <a class="go" href="https://xenoglyph.derniesner.de/heimbahn/">Spielen <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card game reveal" data-node style="--acc:#ff6b5a">
+        <div class="card-hud"><span>NODE_STUDIO</span><span>Beatmaker</span></div>
+        <svg class="emblem" viewBox="0 0 160 90" aria-hidden="true" fill="none">
+          <g id="steps" stroke="rgba(235,240,255,.3)" stroke-width=".6"></g>
+          <path stroke="rgba(235,240,255,.45)" stroke-width=".8" d="M16 78c4-8 8-8 12 0s8 8 12 0 8-8 12 0 8 8 12 0 8-8 12 0 8 8 12 0 8-8 12 0 8 8 12 0 8-8 12 0 8 8 12 0"/>
+          <line class="acc play" x1="16" y1="10" x2="16" y2="64" stroke-width="1.2"/>
+        </svg>
+        <h3>Xenoglyph Studio</h3>
+        <p>Bau Beats aus den Glyphen der Sonde. Die Harmonien kommen aus dem Xenoglyph-Thema, darum klingt jedes Muster stimmig.
+          Fertige Beats teilst du als Link.</p>
+        <div class="meta"><b>›</b> Step-Sequencer · als Link teilbar</div>
+        <a class="go" href="https://xenoglyph.derniesner.de/studio/">Öffnen <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card game reveal" data-node style="--acc:#e8c46a">
+        <div class="card-hud"><span>NODE_MYZEL</span><span>Idle-Spiel</span></div>
+        <svg class="emblem" viewBox="0 0 160 90" aria-hidden="true" fill="none" stroke-linecap="round">
+          <path stroke="rgba(235,240,255,.4)" stroke-width=".7" d="M4 30h152"/>
+          <g stroke="rgba(235,240,255,.4)" stroke-width=".8">
+            <path d="M34 30V12M30 16l4-4 4 4M28 21l6-5 6 5"/><path d="M122 30V8M118 13l4-5 4 5M115 19l7-6 7 6M117 24l5-4 5 4"/>
+          </g>
+          <g class="acc" stroke-width="1">
+            <path d="M34 30c4 10 14 16 26 20s24 8 30 20M60 50c-8 6-12 14-12 26M90 70c10-6 20-10 26-24 3-7 5-11 6-16"/>
+            <path d="M74 56c8-2 14-8 18-16M106 60c8 4 16 6 26 6M48 76h-10" opacity=".6"/>
+          </g>
+          <g class="accf"><circle cx="60" cy="50" r="1.8"/><circle cx="90" cy="70" r="1.8"/><circle cx="116" cy="46" r="1.8"/></g>
+          <g fill="#6fd6c2"><circle cx="132" cy="66" r="1.4"/><circle cx="38" cy="76" r="1.4"/><circle class="pulse" cx="92" cy="40" r="1.4"/></g>
+        </svg>
+        <h3>Myzel</h3>
+        <p>Du bist ein Pilzgeflecht im Waldboden. Wachse, verbinde Bäume und tausche Mineralien gegen Zucker. Das Netz wächst
+          weiter, während du weg bist.</p>
+        <div class="meta"><b>›</b> Idle · wächst auch offline</div>
+        <a class="go" href="https://myzel.derniesner.de/">Spielen <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 02 Systeme ------------------------------------------------------ -->
+  <section class="block" id="systeme" aria-labelledby="systeme-h">
+    <div class="block-head reveal">
+      <span class="idx" aria-hidden="true">02</span>
+      <span class="tag"><b>SYSTEME</b> // privat</span>
+      <h2 id="systeme-h">ALEX, metron und Dexter</h2>
+      <p>Systeme, die nur für mich laufen. Darum gibt es hier keinen Link und keine Zahlen, nur die Bauweise.</p>
+    </div>
+
+    <div class="sys">
+      <article class="card alex reveal" data-node>
+        <figure class="avatar">
+          <img src="alex.webp" width="560" height="560" loading="lazy" decoding="async"
+            alt="ALEX' Avatar: eine Drahtgitter-Hand greift aus einer Datenlandschaft nach oben">
+          <figcaption>AGENT // ALEX
+KANAL: TELEGRAM</figcaption>
+        </figure>
+        <div>
+          <div class="card-hud"><span>AGENT_ALEX</span><span>Zugang: privat</span></div>
+          <h3>ALEX, mein persönlicher KI-Coach</h3>
+          <p>ALEX wohnt in Telegram und ist Coach und Assistent in einem. Er bucht Training und Mahlzeiten aus Text- und
+            Sprachnachrichten, plant den nächsten Trainingstag, sieht Muster über mehrere Tage und meldet sich morgens und
+            abends von selbst. Sein Ton ist analytisch und direkt, kein Ja-Sager.</p>
+          <p>Unter der Haube läuft das Open-Source-Framework Hermes Agent, erweitert um eigene Plugins, Skills und
+            Zeitpläne. Seine Daten holt ALEX aus metron.</p>
+          <ul class="chips" aria-label="Fähigkeiten">
+            <li>Sprachnachrichten</li><li>Barcode-Scan</li><li>Trainingspläne</li><li>Check-ins</li>
+            <li>Wochenbericht</li><li>Mini-App in Telegram</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card reveal" data-node>
+        <div class="card-hud"><span>MCP_METRON</span><span>Speicher: lokal</span></div>
+        <h3>metron, das Gedächtnis dahinter</h3>
+        <p>Ein eigener Server für Trainings-, Ernährungs- und Gesundheitsdaten. Uhr und iPhone liefern Schlaf, Herzwerte und
+          Aktivität, ALEX bucht Sätze und Mahlzeiten. Alles landet in einer SQLite-Datenbank auf meinem Rechner, nicht in
+          einer Cloud. ALEX greift über das Model Context Protocol (MCP) darauf zu: Jede Frage ist ein Werkzeug mit festem
+          Vertrag.</p>
+        <ol class="flow" aria-label="Datenfluss">
+          <li><small>Quelle</small>Uhr &amp; iPhone</li>
+          <li><small>Eingang</small>Import-Server</li>
+          <li class="hot"><small>Speicher</small>SQLite</li>
+          <li class="hot"><small>Werkzeuge</small>MCP-Server</li>
+          <li><small>Agent</small>ALEX</li>
+        </ol>
+        <p class="flow-side">↳ Grafana liest mit und zeichnet Dashboards, schreibt aber nie.</p>
+        <dl class="feat">
+          <div><dt>TRAINING</dt><dd>Sätze, Progression und Bestwerte. Die Trainingslast vergleicht akute mit chronischer
+            Belastung.</dd></div>
+          <div><dt>ERNÄHRUNG</dt><dd>Lebensmittel-Register mit Aliasen und Barcode-Suche, Rezepte mit Portionen, eine
+            Tagesbilanz.</dd></div>
+          <div><dt>ERHOLUNG</dt><dd>HRV, Ruhepuls und Schlaf gegen die eigene Baseline, dazu Frühzeichen, wenn sich ein
+            Infekt anbahnt.</dd></div>
+          <div><dt>ANTWORTEN</dt><dd>Der Server formuliert die Nachricht selbst, ALEX überbringt sie. So bleiben Zahlen und
+            Form verlässlich, egal welches Sprachmodell gerade antwortet.</dd></div>
+          <div><dt>QUALITÄT</dt><dd>Tests vor jedem Commit, eingefrorene Verträge für jede Tool-Antwort. Die Doku wird aus
+            dem Code erzeugt.</dd></div>
+        </dl>
+        <div class="privacy-note"><b>PRIVAT //</b><span>Die Daten bleiben, wo sie sind. Diese Seite zeigt nur, wie es
+          gebaut ist.</span></div>
+      </article>
+
+      <article class="card reveal" data-node>
+        <div class="card-hud"><span>BOT_DEXTER</span><span>Archiv · Anfang 2026</span></div>
+        <h3>Dexter, der erste KI-Bot</h3>
+        <p>Mein erster KI-Assistent in Telegram: ruhig, trocken-humorvoll und mit eigener Persönlichkeit, als Backend diente
+          Googles Gemini. Dexter redete auch in Gruppenchats mit und hielt den Gesprächsverlauf in SQLite, damit er wusste,
+          worum es gerade ging. Geschrieben in Python, komplett asynchron.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 Maschinenraum ------------------------------------------------ -->
+  <section class="block" id="maschinenraum" aria-labelledby="mr-h">
+    <div class="block-head reveal">
+      <span class="idx" aria-hidden="true">03</span>
+      <span class="tag"><b>MASCHINENRAUM</b> // infrastruktur &amp; hardware</span>
+      <h2 id="mr-h">Worauf alles läuft</h2>
+      <p>Kein Rechenzentrum, sondern ein alter Bürorechner, der rund um die Uhr läuft, und was sonst auf dem Basteltisch
+        liegt.</p>
+    </div>
+    <div class="grid engine">
+      <article class="card reveal" data-node>
+        <div class="card-hud"><span>HOST // HEIMSERVER</span><span>24/7</span></div>
+        <h3>Homelab</h3>
+        <p>Windows 11 als Wirt, Linux in WSL2, jeder Dienst als eigene systemd-Einheit. Prometheus und Grafana in Docker
+          behalten alles im Blick. Von unterwegs erreiche ich den Rechner über ein privates Tailnet, die Spiele liegen bei
+          GitHub Pages.</p>
+      </article>
+      <article class="card reveal" data-node>
+        <div class="card-hud"><span>BOT // DISCORD</span><span>Eigenbau</span></div>
+        <h3>Musicbot</h3>
+        <p>Ein Musicbot für Discord, in Python geschrieben, als Ersatz für einen alten Java-Bot. Mit Slash-Befehlen,
+          Warteschlange, Abstimmung zum Überspringen und Suche auf YouTube und SoundCloud.</p>
+      </article>
+      <article class="card reveal" data-node>
+        <div class="card-hud"><span>HW // ESP32</span><span>Eigenbau</span></div>
+        <h3>EvenGrow</h3>
+        <p>„Keep it even. Plants hate chaos.“ Eine Klimasteuerung für einen Pflanzenschrank, gebaut mit ESPHome auf einem
+          ESP32. Sensoren in zwei Zonen, PID-Regelung kombiniert mit einer Entfeuchtung nach Dampfdruckdefizit (VPD),
+          Lichtplan über Zeitserver und Alarme, wenn ein Lüfter ausfällt oder in der Dunkelphase Licht brennt. Alter und
+          Phase der Pflanzen überstehen jeden Neustart.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-hud"><span>LOG // ARBEITSWEISE</span><span>Mensch + KI</span></div>
+        <h3>Wie hier gebaut wird</h3>
+        <p>Im Gespräch mit KI: Ich lege fest, was etwas tun soll, und Claude hilft beim Bauen und Prüfen. Jede Änderung
+          steht in einem fortlaufenden Protokoll, Tests und Hooks halten den Rest zusammen.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <div class="jp2" aria-hidden="true">未来はデジタルである</div>
+      <div>derniesner.de · keine Cookies · kein Tracking · keine fremden Quellen</div>
+    </div>
+    <div class="links">
+      <a href="mailto:mail@derniesner.de">E-Mail</a>
+      <a href="https://github.com/derniesner" rel="noopener noreferrer">GitHub</a>
+      <a href="https://ko-fi.com/derniesner" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
+      <button type="button" data-legal>Impressum &amp; Datenschutz</button>
+    </div>
+  </div>
+</footer>
+
+<dialog id="legal" aria-labelledby="legal-h">
+  <h2 id="legal-h">Impressum</h2>
+  <p>Angaben gemäß § 5 DDG<br>
+    <!-- Name und Anschrift bewusst weggelassen (KK 16.12., wie bei den Spielen); nur von KK, nie raten -->
+    E-Mail: <a href="mailto:mail@derniesner.de">mail@derniesner.de</a></p>
+  <h3>Datenschutz</h3>
+  <p>Diese Seite setzt keine Cookies, misst nichts, speichert nichts und lädt nichts von fremden Servern nach. Die Landschaft
+    im Hintergrund rechnet nur dein Browser. Die Seite liegt bei GitHub Pages; GitHub speichert beim Abruf technische
+    Zugriffsdaten wie die IP-Adresse
+    (<a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>).</p>
+  <p>Die Links zu den Spielen, zu GitHub und zu Ko-fi sind einfache Links. Erst wenn du einen anklickst, verbindet sich dein
+    Browser mit der jeweiligen Seite; dort gilt deren Datenschutzerklärung.</p>
+  <form method="dialog"><button class="btn" type="submit" autofocus>Schließen</button></form>
+</dialog>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const de = (v, d = 2) => v.toFixed(d).replace(".", ",").replace(/^(?!-)/, " ");
+
+/* --- Zählen statt abschreiben ----------------------------------------- */
+$("nodes").textContent = String(document.querySelectorAll("[data-node]").length).padStart(2, "0");
+
+/* --- Uhr ------------------------------------------------------------- */
+const clockFmt = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+const tick = () => { $("clock").textContent = clockFmt.format(new Date()); };
+tick(); setInterval(tick, 1000);
+
+/* --- Studio-Emblem: Schrittraster ------------------------------------ */
+(() => {
+  const g = $("steps"), on = [0, 4, 6, 8, 12, 14, 17, 21, 26, 29, 34, 38, 41, 44, 51, 55, 58, 62];
+  let s = "";
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 16; c++) {
+    const i = r * 16 + c, x = 16 + c * 8, y = 14 + r * 12;
+    s += `<rect x="${x}" y="${y}" width="6" height="8"${on.includes(i) ? ' class="accf" stroke="none"' : ""}/>`;
+  }
+  g.innerHTML = s;
+})();
+
+/* --- Impressum ------------------------------------------------------- */
+document.querySelectorAll("[data-legal]").forEach((b) => b.addEventListener("click", () => $("legal").showModal()));
+if (location.hash === "#impressum") $("legal").showModal();
+
+/* --- Einblenden ------------------------------------------------------ */
+if ("IntersectionObserver" in window && !reduce) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+} else document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+
+/* --- Landschaft ------------------------------------------------------ */
+/* Drahtgitter über einer Höhenfunktion: weiche Wellen + verstreute Spitzen (wie die Kegel im Avatar). Die Kamera
+   fliegt langsam vorwärts, Scrollen fliegt weiter. Der Zeiger hebt das Gitter unter sich an; ohne Zeiger sitzt die
+   Erhebung mittig vor dem Titel. Zeilen liegen fest in der Welt (kein Schwimmen), sichtbar ist nur, was im Bild liegt. */
+const cv = $("field"), ctx = cv.getContext("2d");
+const sky = document.createElement("canvas"), sctx = sky.getContext("2d");
+const histo = $("histo"), hctx = histo.getContext("2d");
+let W = 0, H = 0, DPR = 1, F = 1, HOR = 0;
+const CAM_H = 5;
+let STEP = innerWidth < 700 ? 0.5 : 0.42;   // Gitterweite in Welt-Einheiten, steigt bei langsamen Geräten
+let zNear = 8, zFar = 52;
+
+const hash = (x, y) => { let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const fade = (t) => t * t * (3 - 2 * t);
+function vnoise(x, y) {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = fade(xf), v = fade(yf);
+  const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+const CELL = 16;
+function peaks(x, z) {
+  const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
+  let h = 0;
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+    const gx = cx + i, gz = cz + j, r = hash(gx * 7 + 3, gz * 13 + 1);
+    if (r > .42) continue;
+    const px = (gx + .2 + .6 * hash(gx, gz * 3 + 5)) * CELL, pz = (gz + .2 + .6 * hash(gx * 5 + 1, gz)) * CELL;
+    const d = Math.hypot(x - px, z - pz), rad = 2.2 + 2.6 * hash(gx + 9, gz + 4), amp = 2.4 + 5.2 * hash(gx + 2, gz + 8);
+    h += amp * Math.exp(-d / rad);
+  }
+  return h;
+}
+let bump = { sx: 0, sy: 0, amp: 0, target: 2.8, user: false, x: 0, z: 0 };
+let t0 = performance.now(), camZ = 0, scrollZ = 0, camX = 0, camXT = 0;
+function height(x, z, t) {
+  let h = 1.6 * (vnoise(x * .09, z * .09) - .5) + .8 * (vnoise(x * .21 + 40, z * .21) - .5);
+  h += .38 * Math.sin(x * .33 + t * .7) * Math.sin(z * .27 - t * .45);
+  h += peaks(x, z);
+  if (bump.amp > .01) {
+    const dx = x - bump.x, dz = z - bump.z, d2 = dx * dx + dz * dz;
+    h += bump.amp * Math.exp(-d2 / 7);
+  }
+  return h;
+}
+
+function seeded(n) { let s = n >>> 0; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9 >>> 0) / 4294967296); }
+function drawSky() {
+  sky.width = W * DPR; sky.height = H * DPR;
+  sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  sctx.clearRect(0, 0, W, H);
+  const rnd = seeded(20261217), base = HOR + 6;
+  // Daten-Skyline: Türme aus Umrissen und Fensterpunkten
+  for (let x = -10; x < W + 10;) {
+    const w = 8 + rnd() * 30, tall = rnd() < .14, h = (tall ? .22 + rnd() * .22 : .03 + rnd() * .14) * H;
+    const a = .05 + rnd() * .08;
+    sctx.strokeStyle = `rgba(225,232,255,${a})`; sctx.lineWidth = 1;
+    sctx.strokeRect(Math.round(x) + .5, Math.round(base - h) + .5, Math.round(w), Math.round(h));
+    sctx.fillStyle = `rgba(230,236,255,${a * 1.6})`;
+    const gx = 3 + Math.floor(rnd() * 2), gy = 4 + Math.floor(rnd() * 3);
+    for (let yy = base - h + 4; yy < base - 2; yy += gy) for (let xx = x + 2; xx < x + w - 2; xx += gx)
+      if (rnd() < .3) sctx.fillRect(Math.round(xx), Math.round(yy), 1, 1);
+    if (tall && rnd() < .5) { sctx.fillRect(Math.round(x + w / 2), Math.round(base - h - 30 - rnd() * 40), 1, 30); }
+    x += w + (rnd() < .3 ? rnd() * 24 : 1);
+  }
+  // senkrechte Datenfäden von oben
+  for (let i = 0; i < 46; i++) {
+    const x = Math.round(rnd() * W) + .5, len = 40 + rnd() * HOR * .8, y0 = rnd() * HOR * .5;
+    const g = sctx.createLinearGradient(0, y0, 0, y0 + len);
+    g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(1, `rgba(255,255,255,${.04 + rnd() * .08})`);
+    sctx.strokeStyle = g; sctx.beginPath(); sctx.moveTo(x, y0); sctx.lineTo(x, y0 + len); sctx.stroke();
+  }
+  // Horizont-Leuchten
+  const glow = sctx.createLinearGradient(0, HOR - 60, 0, HOR + 30);
+  glow.addColorStop(0, "rgba(200,210,255,0)"); glow.addColorStop(.7, "rgba(200,210,255,.07)"); glow.addColorStop(1, "rgba(200,210,255,0)");
+  sctx.fillStyle = glow; sctx.fillRect(0, HOR - 60, W, 90);
+}
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  F = Math.max(W, H * 1.15) * .78;
+  HOR = H * (W < 700 ? .42 : .38);
+  zNear = Math.max(3, CAM_H * F / (H - HOR) * .82);
+  zFar = zNear * (W < 700 ? 5.2 : 6.2);
+  if (!bump.user) { bump.sx = W / 2; bump.sy = HOR + (H - HOR) * .34; }
+  drawSky();
+  if (reduce) render(performance.now());
+}
+
+const rowsX = [], rowsY = [], rowsH = [], rowsJ = [], rowsZ = [];
+function render(now) {
+  const t = reduce ? 0 : (now - t0) / 1000;
+  ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = 1; ctx.drawImage(sky, 0, 0, W, H);
+
+  // Zeiger → Punkt auf dem Boden (Strahl gegen y = 0)
+  if (bump.sy > HOR + 8) {
+    const z = CAM_H * F / (bump.sy - HOR);
+    bump.z = camZ + z; bump.x = camX + (bump.sx - W / 2) * z / F;
+  }
+  const idle = !bump.user;
+  const tgt = idle ? 2.6 + .9 * Math.sin(t * 1.3) : 4.2;
+  bump.amp += (tgt - bump.amp) * (reduce ? 1 : .06);
+
+  const k0 = Math.ceil((camZ + zNear) / STEP), k1 = Math.floor((camZ + zFar) / STEP);
+  let n = 0;
+  for (let k = k1; k >= k0; k--, n++) {
+    const wz = k * STEP, z = wz - camZ, half = (W / 2 + 60) * z / F;
+    const j0 = Math.floor((camX - half) / STEP), j1 = Math.ceil((camX + half) / STEP), m = j1 - j0 + 1;
+    let X = rowsX[n], Y = rowsY[n], Hh = rowsH[n];
+    if (!X || X.length < m) { X = rowsX[n] = new Float32Array(m + 64); Y = rowsY[n] = new Float32Array(m + 64); Hh = rowsH[n] = new Float32Array(m + 64); }
+    for (let i = 0; i < m; i++) {
+      const wx = (j0 + i) * STEP, h = height(wx, wz, t);
+      X[i] = W / 2 + (wx - camX) * F / z; Y[i] = HOR + (CAM_H - h) * F / z; Hh[i] = h;
+    }
+    rowsJ[n] = j0; rowsZ[n] = z; rowsX[n].m = m;
+  }
+
+  // von hinten nach vorn zeichnen; jede Zeile + die Verbindungen zur Zeile dahinter
+  ctx.lineWidth = DPR > 1 ? .8 : 1; ctx.lineJoin = "round";
+  for (let r = 0; r < n; r++) {
+    const z = rowsZ[r], X = rowsX[r], Y = rowsY[r], Hh = rowsH[r], m = X.m, j0 = rowsJ[r];
+    const far = 1 - fade(Math.min(1, Math.max(0, (z - zFar * .38) / (zFar * .62))));
+    const near = fade(Math.min(1, Math.max(0, (z - zNear) / (zNear * .5))));
+    const a = far * (.25 + .75 * near);
+    if (a < .015) continue;
+    ctx.strokeStyle = `rgba(222,230,255,${(.3 * a).toFixed(3)})`;
+    ctx.beginPath();
+    ctx.moveTo(X[0], Y[0]);
+    for (let i = 1; i < m; i++) ctx.lineTo(X[i], Y[i]);
+    if (r > 0) {
+      const PX = rowsX[r - 1], PY = rowsY[r - 1], pj = rowsJ[r - 1], pm = PX.m;
+      for (let i = 0; i < m; i++) { const pi = j0 + i - pj; if (pi < 0 || pi >= pm) continue; ctx.moveTo(X[i], Y[i]); ctx.lineTo(PX[pi], PY[pi]); }
+    }
+    ctx.stroke();
+    // Grate: hohe Stellen heller nachziehen
+    ctx.strokeStyle = `rgba(240,244,255,${(.72 * a).toFixed(3)})`;
+    ctx.beginPath();
+    let any = false;
+    for (let i = 1; i < m; i++) if (Hh[i] > 2.2 && Hh[i - 1] > 2.2) { ctx.moveTo(X[i - 1], Y[i - 1]); ctx.lineTo(X[i], Y[i]); any = true; }
+    if (r > 0) {
+      const PX = rowsX[r - 1], PY = rowsY[r - 1], PH = rowsH[r - 1], pj = rowsJ[r - 1], pm = PX.m;
+      for (let i = 0; i < m; i++) { const pi = j0 + i - pj; if (pi < 0 || pi >= pm || Hh[i] < 2.2 || PH[pi] < 2.2) continue; ctx.moveTo(X[i], Y[i]); ctx.lineTo(PX[pi], PY[pi]); any = true; }
+    }
+    if (any) ctx.stroke();
+    // Gipfelpunkte
+    ctx.fillStyle = `rgba(255,255,255,${(.9 * a).toFixed(3)})`;
+    for (let i = 0; i < m; i++) if (Hh[i] > 3.4) { const s = Math.min(2.2, .6 + (Hh[i] - 3.4) * .25) * Math.min(1.6, 22 / z + .5); ctx.fillRect(X[i] - s / 2, Y[i] - s / 2, s, s); }
+  }
+
+  // HUD
+  if (!reduce && (frame++ % 4 === 0)) {
+    $("vx").textContent = de(bump.x); $("vz").textContent = de(bump.z); $("vh").textContent = de(height(bump.x, bump.z, t));
+    $("vd").textContent = String(Math.round(camZ * 10)).padStart(4, "0");
+    drawHisto(t);
+  }
+}
+let frame = 0;
+function drawHisto(t) {
+  const w = histo.width, h = histo.height, bars = 50, bw = w / bars;
+  hctx.clearRect(0, 0, w, h);
+  hctx.fillStyle = "rgba(230,236,255,.75)";
+  const z = camZ + zNear * 2.2;
+  for (let i = 0; i < bars; i++) {
+    const v = Math.max(0, Math.min(1, (height(camX + (i - bars / 2) * .9, z, t) + 1.5) / 8));
+    const bh = Math.max(2, v * (h - 4));
+    hctx.fillRect(Math.round(i * bw), h - bh, Math.max(1, Math.round(bw * .45)), bh);
+  }
+  hctx.fillRect(0, h - 1, w, 1);
+}
+
+// Taktung: misst die Zeichenzeit und vergröbert das Gitter, wenn ein Gerät nicht hinterherkommt
+let last = performance.now(), cost = 0, costN = 0, running = true;
+function loop(now) {
+  if (!running) return;
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  scrollZ += ((scrollY * .02) - scrollZ) * .08;
+  camZ += dt * .55;
+  camXT = bump.user ? (bump.sx / W - .5) * 1.6 : Math.sin((now - t0) / 9000) * .8;
+  camX += (camXT - camX) * .03;
+  const zSave = camZ; camZ = zSave + scrollZ;
+  const s = performance.now(); render(now); cost += performance.now() - s; costN++;
+  camZ = zSave;
+  if (costN === 45) { if (cost / costN > 11 && STEP < 1.05) STEP = +(STEP * 1.25).toFixed(3); cost = 0; costN = 0; }
+  requestAnimationFrame(loop);
+}
+
+addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || e.buttons) { bump.sx = e.clientX; bump.sy = e.clientY; bump.user = true; } }, { passive: true });
+addEventListener("pointerdown", (e) => { bump.sx = e.clientX; bump.sy = e.clientY; bump.user = true; }, { passive: true });
+addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") { bump.user = false; bump.sx = W / 2; bump.sy = HOR + (H - HOR) * .34; } }, { passive: true });
+document.addEventListener("pointerout", (e) => { if (!e.relatedTarget) { bump.user = false; bump.sx = W / 2; bump.sy = HOR + (H - HOR) * .34; } });
+const topbar = document.querySelector(".top");
+const solid = () => topbar.classList.toggle("solid", scrollY > 40);
+addEventListener("scroll", solid, { passive: true }); solid();
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 120); });
+document.addEventListener("visibilitychange", () => {
+  if (reduce) return;
+  running = !document.hidden;
+  if (running) { last = performance.now(); requestAnimationFrame(loop); }
+});
+
+resize();
+if (reduce) { render(performance.now()); drawHisto(0); }
+else requestAnimationFrame(loop);
+</script>
+</body>
+</html>
