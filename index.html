@@ -226,7 +226,7 @@
   .arch .lbl text.t { fill: #fff; letter-spacing: .14em; font-size: 12.5px; }
   .arch .lbl text.s { fill: var(--dim); font-size: 11px; letter-spacing: .06em; }
   .feat.tech { margin-top: 0; grid-template-columns: repeat(5, 1fr); }
-  .timeline { list-style: none; margin: 18px 0 0; padding: 22px 22px 24px; display: grid; grid-template-columns: repeat(4, 1fr);
+  .timeline { list-style: none; margin: 18px 0 0; padding: 22px 22px 24px; display: grid; grid-template-columns: repeat(3, 1fr);
     position: relative; background: var(--panel); outline: 1px solid var(--line); outline-offset: -1px; }
   .timeline::before { content: ""; position: absolute; left: 22px; right: 22px; top: 29px; height: 1px;
     background: linear-gradient(90deg, rgba(255,255,255,.1), rgba(255,255,255,.7), rgba(255,255,255,.1)); }
@@ -485,7 +485,7 @@
     <div class="block-head reveal">
       <span class="idx" aria-hidden="true">02</span>
       <span class="tag"><b>SYSTEME</b> // privat</span>
-      <h2 id="systeme-h">ALEX, metron und Dexter</h2>
+      <h2 id="systeme-h">ALEX und metron</h2>
       <p>Systeme, die nur für mich laufen. Darum führt kein Link zu ihnen und es gibt keine Zahlen, nur die Bauweise.</p>
     </div>
 
@@ -569,15 +569,6 @@ KANAL: TELEGRAM</figcaption>
             </dl>
           </div>
         </div>
-      </article>
-
-      <article class="card reveal" data-node>
-        <div class="card-hud"><span>BOT_DEXTER</span><span>Archiv · Februar 2026</span></div>
-        <h3>Dexter, der Vorgänger von ALEX</h3>
-        <p>Mein erster Testbot in Telegram, und mit ihm fing alles an: ruhig, trocken-humorvoll und mit eigener Persönlichkeit,
-          als Backend diente Googles Gemini. Dexter redete auch in Gruppenchats mit und hielt den Gesprächsverlauf in SQLite,
-          damit er wusste, worum es gerade ging. Geschrieben in Python, komplett asynchron. Was mit Dexter als Experiment
-          begann, wurde wenige Monate später ALEX.</p>
       </article>
     </div>
   </section>
@@ -678,7 +669,6 @@ KANAL: TELEGRAM</figcaption>
 
     <ol class="timeline reveal" aria-label="Chronik">
       <li><time>01/2026</time><b>EvenGrow</b><span>Klimacontroller auf dem ESP32</span></li>
-      <li><time>02/2026</time><b>Dexter</b><span>erster KI-Testbot in Telegram</span></li>
       <li><time>06/2026</time><b>ALEX &amp; metron</b><span>Coach und Datenserver gehen in Betrieb</span></li>
       <li><time>12/2026</time><b>Spiele · lokales Modell</b><span>Browser-Spiele, Qwen im privaten Netz, diese Seite</span></li>
     </ol>
@@ -736,14 +726,18 @@ KANAL: TELEGRAM</figcaption>
             <g class="fan"><circle cx="150" cy="215" r="14"/><path d="M150 201v28M136 215h28" class="spin"/></g>
             <g class="fan"><circle cx="318" cy="52" r="12"/><path d="M318 40v24M306 52h24" class="spin"/></g>
             <path d="M330 52h24M346 46l8 6-8 6" />
+            <path d="M336 247v14M332 247v14" opacity=".6"/>
+            <path d="M360 254h-22M346 248l-8 6 8 6"/>
           </g>
-          <g class="accf"><circle class="pulse" cx="300" cy="120" r="4"/><circle cx="270" cy="128" r="3"/>
+          <path d="M162 281q6-3 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" stroke="rgba(111,214,194,.6)" stroke-width=".9"/>
+          <path d="M284 262v15" stroke="rgba(235,240,255,.7)" stroke-width="1"/>
+          <g class="accf"><circle class="pulse" cx="284" cy="280" r="3.2"/><circle class="pulse" cx="300" cy="120" r="4"/><circle cx="270" cy="128" r="3"/>
             <circle class="pulse" cx="300" cy="215" r="4"/><circle cx="270" cy="223" r="3"/><circle cx="240" cy="92" r="3"/></g>
           <g class="slbl">
             <text x="28" y="152">ESP32</text><text x="28" y="168">ESPHome</text><text x="28" y="184">PID · VPD</text>
             <text x="248" y="146">OBEN · T rF p</text><text x="248" y="242">UNTEN · T rF p</text>
-            <text x="186" y="289">Wassertank</text><text x="244" y="90">lux</text>
-            <text x="300" y="80">Abluft</text><text x="172" y="124">Umluft</text><text x="172" y="219">Umluft</text>
+            <text x="166" y="294">Wassertank</text><text x="296" y="294" text-anchor="end">Füllstand</text><text x="244" y="90">lux</text>
+            <text x="300" y="80">Abluft</text><text x="330" y="262" text-anchor="end">Zuluft</text><text x="172" y="124">Umluft</text><text x="172" y="219">Umluft</text>
           </g>
         </svg>
       </div>
