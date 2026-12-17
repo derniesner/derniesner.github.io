@@ -164,6 +164,7 @@
   .avatar figcaption { position: absolute; left: 10px; bottom: 8px; font: 10px/1.5 var(--mono); letter-spacing: .14em;
     color: rgba(235, 240, 255, .7); text-transform: uppercase; text-shadow: 0 0 6px #000; white-space: pre; }
   .chips { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .card p a { color: #fff; text-decoration-color: var(--line-hi); text-underline-offset: 3px; }
   .chips li { font: 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #cfd3dd;
     padding: 8px 10px; border: 1px solid var(--line); background: rgba(255,255,255,.02); }
 
@@ -190,6 +191,72 @@
   .privacy-note { margin-top: 18px; display: flex; gap: 14px; align-items: baseline; font: 12px/1.6 var(--mono);
     color: var(--dim); letter-spacing: .04em; }
   .privacy-note b { color: #fff; font-weight: 500; letter-spacing: .2em; white-space: nowrap; }
+
+  /* Lokales Modell */
+  .local { outline-color: var(--line-hi); }
+  .local-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; align-items: center; }
+  .switch { border: 1px solid var(--line); padding: 18px; background: rgba(255,255,255,.02); }
+  .sw-row { display: flex; align-items: center; gap: 14px; font: 12px/1 var(--mono); letter-spacing: .2em; color: var(--faint); }
+  .sw-row .hi { color: #fff; }
+  .sw { position: relative; width: 52px; height: 24px; border: 1px solid var(--line-hi); border-radius: 12px; }
+  .sw b { position: absolute; top: 3px; right: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff;
+    box-shadow: 0 0 12px rgba(255,255,255,.8); }
+  .spec { margin: 16px 0 0; display: grid; gap: 0; font: 12px/1.4 var(--mono); }
+  .spec div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); }
+  .spec dt { color: var(--faint); letter-spacing: .08em; text-transform: uppercase; }
+  .spec dd { margin: 0; color: #dfe2ea; text-align: right; }
+  .spec dd.hi { color: #fff; font-weight: 600; }
+
+  /* Technik */
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .stats div { background: #030406; padding: 22px 18px 18px; }
+  .stats b { display: block; font: 200 clamp(30px, 4vw, 46px)/1 var(--sans); letter-spacing: -.03em; color: #fff;
+    text-shadow: 0 0 22px rgba(210,222,255,.3); }
+  .stats span { display: block; margin-top: 10px; font: 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+  .stand { margin: 8px 0 22px; font: 10.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); text-align: right; }
+  .arch { margin-bottom: 18px; }
+  .arch-scroll { overflow-x: auto; margin-top: 12px; }
+  .arch-hint { display: none; margin: 10px 0 0; font: 10.5px/1 var(--mono); letter-spacing: .16em; color: var(--faint); text-transform: uppercase; }
+  .arch svg { display: block; width: 100%; min-width: 680px; height: auto; }
+  .arch .nodes rect { fill: rgba(255,255,255,.025); stroke: rgba(235,240,255,.3); }
+  .arch .nodes rect.big { stroke: rgba(235,240,255,.55); }
+  .arch .nodes rect.hot { stroke: #fff; fill: rgba(255,255,255,.07); }
+  .arch .wires .hot { stroke: #fff; stroke-width: 1.8; }
+  .arch .lbl text { font: 13px var(--mono); fill: #dfe2ea; }
+  .arch .lbl text.t { fill: #fff; letter-spacing: .14em; font-size: 12.5px; }
+  .arch .lbl text.s { fill: var(--dim); font-size: 11px; letter-spacing: .06em; }
+  .feat.tech { margin-top: 0; grid-template-columns: repeat(5, 1fr); }
+  .timeline { list-style: none; margin: 18px 0 0; padding: 22px 22px 24px; display: grid; grid-template-columns: repeat(4, 1fr);
+    position: relative; background: var(--panel); outline: 1px solid var(--line); outline-offset: -1px; }
+  .timeline::before { content: ""; position: absolute; left: 22px; right: 22px; top: 29px; height: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,.1), rgba(255,255,255,.7), rgba(255,255,255,.1)); }
+  .timeline li { position: relative; padding: 26px 16px 0 0; }
+  .timeline li::before { content: ""; position: absolute; top: 3px; left: 0; width: 9px; height: 9px; background: #000;
+    border: 1px solid #fff; transform: rotate(45deg); }
+  .timeline li:last-child::before { background: #fff; box-shadow: 0 0 12px #fff; }
+  .timeline time { display: block; font: 11px/1 var(--mono); letter-spacing: .18em; color: var(--dim); }
+  .timeline b { display: block; margin: 8px 0 4px; font-weight: 400; font-size: 17px; }
+  .timeline span { display: block; color: #a9adb8; font-size: 14px; line-height: 1.45; }
+
+  /* EvenGrow */
+  .grow { margin-bottom: 18px; outline-color: rgba(127,227,168,.28); }
+  .grow-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; align-items: start; }
+  .grow .motto { font: 14px/1.4 var(--mono); color: var(--acc); letter-spacing: .04em; margin-top: -2px; }
+  .grow .feat { grid-template-columns: repeat(2, 1fr); }
+  .schem { width: 100%; height: auto; margin-top: 18px; }
+  .schem .acc { stroke: var(--acc); }
+  .schem .accf { fill: var(--acc); }
+  .schem .slbl text { font: 9.5px var(--mono); fill: var(--dim); letter-spacing: .06em; }
+
+  /* Musik-Knopf */
+  .mbtn { display: inline-flex; align-items: center; gap: 8px; }
+  .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+  .eq i { width: 2px; height: 3px; background: currentColor; }
+  .mbtn.on, .btn.on { color: #fff; }
+  .mbtn.on .eq i { animation: eq .9s ease-in-out infinite; }
+  .mbtn.on .eq i:nth-child(2) { animation-delay: -.3s; } .mbtn.on .eq i:nth-child(3) { animation-delay: -.6s; }
+  @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 11px; } }
+  .card .go[data-music] { margin-top: 4px; }
 
   /* Fußzeile */
   footer { position: relative; z-index: 2; margin-top: 90px; border-top: 1px solid var(--line);
@@ -221,6 +288,8 @@
     .scrollcue i { animation: drop 2.2s ease-in-out infinite; transform-origin: top; }
     .game .emblem .dash { stroke-dasharray: 4 5; animation: dash 3s linear infinite; }
     .game .emblem .play { animation: play 4s linear infinite; }
+    .schem .spin { animation: spin 3s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .schem .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     .game .emblem .spin { animation: spin 24s linear infinite; transform-box: fill-box; transform-origin: center; }
     .game .emblem .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   }
@@ -231,8 +300,15 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes pulse { 50% { transform: scale(1.18); opacity: .55; } }
 
+  @media (max-width: 1100px) { .feat.tech { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 860px) {
-    .alex { grid-template-columns: 1fr; }
+    .alex, .local-grid, .grow-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .feat.tech { grid-template-columns: repeat(2, 1fr); }
+    .stats div:last-child { grid-column: 1 / -1; }
+    .timeline { grid-template-columns: 1fr 1fr; row-gap: 26px; }
+    .timeline::before { display: none; }
+    .schem { max-width: 380px; }
     .avatar { max-width: 360px; }
     .hud.tr, .hud.bl, .jp { display: none; }
     .top nav { gap: 16px; }
@@ -242,6 +318,10 @@
   @media (max-width: 560px) {
     .top nav a { display: none; }
     .engine { grid-template-columns: 1fr; }
+    .grow .feat, .feat.tech { grid-template-columns: 1fr; }
+    .arch-hint { display: block; }
+    .timeline { grid-template-columns: 1fr; }
+    .top nav { gap: 14px; }
     .hud { font-size: 10px; }
     .hud.tl { display: none; }
     .hud.br { bottom: 26px; left: max(20px, env(safe-area-inset-left)); right: auto; }
@@ -271,7 +351,9 @@
   <nav aria-label="Abschnitte">
     <a href="#spiele">Spiele</a>
     <a href="#systeme">Systeme</a>
+    <a href="#technik">Technik</a>
     <a href="#maschinenraum">Maschinenraum</a>
+    <button type="button" class="mbtn" data-music aria-pressed="false" aria-label="Musik an oder aus"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Musik</button>
     <button type="button" data-legal>Impressum</button>
   </nav>
 </header>
@@ -282,7 +364,8 @@
 <span class="k">SYS_ID:</span>derniesner.de
 <span class="k">ZEIT:</span><span id="clock">--:--:--</span>
 <span class="k">ZONE:</span>Europe/Berlin
-<span class="k">UPLINK:</span>aktiv</div>
+<span class="k">UPLINK:</span>aktiv
+<span class="k">AUDIO:</span><span id="audio">aus</span></div>
   <div class="hud tr" aria-hidden="true"><span class="h">ARCHIVE_NODE // WERKE</span>
 <span class="k">PROJEKTE:</span><span id="nodes">–</span>
 <span class="k">TRACKER:</span>0
@@ -302,7 +385,8 @@
       Ein kleiner Einblick, ohne Tracking und ohne private Daten.</p>
     <div class="ctas">
       <a class="btn" href="#spiele">Spiele <span aria-hidden="true">↓</span></a>
-      <a class="btn ghost" href="#systeme">Systeme <span aria-hidden="true">↓</span></a>
+      <a class="btn ghost" href="#technik">Technik <span aria-hidden="true">↓</span></a>
+      <button class="btn ghost" type="button" data-music aria-pressed="false"><span aria-hidden="true">♪</span> <span class="ml">Sound an</span></button>
     </div>
   </div>
   <a class="scrollcue" href="#spiele" aria-label="Weiter zu den Spielen"><span>Scroll</span><i></i></a>
@@ -402,7 +486,7 @@
       <span class="idx" aria-hidden="true">02</span>
       <span class="tag"><b>SYSTEME</b> // privat</span>
       <h2 id="systeme-h">ALEX, metron und Dexter</h2>
-      <p>Systeme, die nur für mich laufen. Darum gibt es hier keinen Link und keine Zahlen, nur die Bauweise.</p>
+      <p>Systeme, die nur für mich laufen. Darum führt kein Link zu ihnen und es gibt keine Zahlen, nur die Bauweise.</p>
     </div>
 
     <div class="sys">
@@ -419,11 +503,13 @@ KANAL: TELEGRAM</figcaption>
           <p>ALEX wohnt in Telegram und ist Coach und Assistent in einem. Er bucht Training und Mahlzeiten aus Text- und
             Sprachnachrichten, plant den nächsten Trainingstag, sieht Muster über mehrere Tage und meldet sich morgens und
             abends von selbst. Sein Ton ist analytisch und direkt, kein Ja-Sager.</p>
-          <p>Unter der Haube läuft das Open-Source-Framework Hermes Agent, erweitert um eigene Plugins, Skills und
-            Zeitpläne. Seine Daten holt ALEX aus metron.</p>
+          <p>Das Fundament ist <a href="https://github.com/NousResearch/hermes-agent" rel="noopener noreferrer">Hermes Agent</a>,
+            ein Open-Source-Agent von Nous Research. Den Kern lasse ich unangetastet, damit Updates sauber durchlaufen.
+            Alles Eigene hängt daneben: Plugins, die jede Antwort und jede Gruppenaktion prüfen, eigene Skills, Zeitpläne
+            und eine Persona. Seine Daten holt ALEX aus metron.</p>
           <ul class="chips" aria-label="Fähigkeiten">
             <li>Sprachnachrichten</li><li>Barcode-Scan</li><li>Trainingspläne</li><li>Check-ins</li>
-            <li>Wochenbericht</li><li>Mini-App in Telegram</li>
+            <li>Wochenbericht</li><li>Mini-App in Telegram</li><li>Hermes Agent + eigene Plugins</li>
           </ul>
         </div>
       </article>
@@ -459,25 +545,210 @@ KANAL: TELEGRAM</figcaption>
           gebaut ist.</span></div>
       </article>
 
+      <article class="card local reveal" data-node>
+        <div class="card-hud"><span>LLM // LOKAL</span><span>Open Weights</span></div>
+        <div class="local-grid">
+          <div>
+            <h3>Lokal statt Cloud</h3>
+            <p>ALEX hängt an keinem Anbieter. Statt eines Cloud-Modells kann er ein offenes Modell nutzen, das auf
+              selbst gehosteter Hardware läuft: Qwen als Mixture-of-Experts mit 35 Milliarden Parametern, von denen pro Token
+              nur rund 3 Milliarden arbeiten, quantisiert und über llama.cpp ausgeliefert. Erreichbar ist es nur durch ein
+              verschlüsseltes privates Netz.</p>
+            <p>Dann landen Gespräche, Trainings- und Gesundheitsdaten bei keinem KI-Anbieter mehr. Umschalten geht je Chat,
+              eine Gruppe läuft schon fest lokal. Ist der Rechner aus, springt ein Cloud-Modell ein, und der Chat sagt das an.</p>
+          </div>
+          <div class="switch" aria-hidden="true">
+            <div class="sw-row"><span>CLOUD</span><i class="sw"><b></b></i><span class="hi">LOKAL</span></div>
+            <dl class="spec">
+              <div><dt>Modell</dt><dd>Qwen · MoE</dd></div>
+              <div><dt>Parameter</dt><dd>35 Mrd. · 3 Mrd. aktiv</dd></div>
+              <div><dt>Quantisierung</dt><dd>IQ4_XS</dd></div>
+              <div><dt>Server</dt><dd>llama.cpp · OpenAI-API</dd></div>
+              <div><dt>Transport</dt><dd>WireGuard (Tailscale)</dd></div>
+              <div><dt>Daten an Anbieter</dt><dd class="hi">0</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+
       <article class="card reveal" data-node>
-        <div class="card-hud"><span>BOT_DEXTER</span><span>Archiv · Anfang 2026</span></div>
-        <h3>Dexter, der erste KI-Bot</h3>
-        <p>Mein erster KI-Assistent in Telegram: ruhig, trocken-humorvoll und mit eigener Persönlichkeit, als Backend diente
-          Googles Gemini. Dexter redete auch in Gruppenchats mit und hielt den Gesprächsverlauf in SQLite, damit er wusste,
-          worum es gerade ging. Geschrieben in Python, komplett asynchron.</p>
+        <div class="card-hud"><span>BOT_DEXTER</span><span>Archiv · Februar 2026</span></div>
+        <h3>Dexter, der Vorgänger von ALEX</h3>
+        <p>Mein erster Testbot in Telegram, und mit ihm fing alles an: ruhig, trocken-humorvoll und mit eigener Persönlichkeit,
+          als Backend diente Googles Gemini. Dexter redete auch in Gruppenchats mit und hielt den Gesprächsverlauf in SQLite,
+          damit er wusste, worum es gerade ging. Geschrieben in Python, komplett asynchron. Was mit Dexter als Experiment
+          begann, wurde wenige Monate später ALEX.</p>
       </article>
     </div>
   </section>
 
-  <!-- 03 Maschinenraum ------------------------------------------------ -->
-  <section class="block" id="maschinenraum" aria-labelledby="mr-h">
+  <!-- 03 Unter der Haube --------------------------------------------- -->
+  <section class="block" id="technik" aria-labelledby="tech-h">
     <div class="block-head reveal">
       <span class="idx" aria-hidden="true">03</span>
+      <span class="tag"><b>UNTER DER HAUBE</b> // technik</span>
+      <h2 id="tech-h">Wie das alles zusammenhängt</h2>
+      <p>Ein Agent, ein Datenserver, eine Handvoll Wächter und Spiele, die ohne Server auskommen. Hier ist der Schaltplan.</p>
+    </div>
+
+    <div class="stats reveal" aria-label="Kennzahlen, Stand Dezember 2026">
+      <div><b>1.000+</b><span>automatische Tests</span></div>
+      <div><b>29.000+</b><span>Zeilen Python</span></div>
+      <div><b>1.700+</b><span>Commits</span></div>
+      <div><b>900+</b><span>Einträge im Änderungsprotokoll</span></div>
+      <div><b>0</b><span>Tracker</span></div>
+    </div>
+    <p class="stand">Stand: Dezember 2026</p>
+
+    <article class="card arch reveal">
+      <div class="card-hud"><span>SCHALTPLAN // ALEX</span><span>Datenfluss</span></div>
+      <p class="arch-hint" aria-hidden="true">← zur Seite wischen →</p>
+      <div class="arch-scroll">
+        <svg viewBox="0 0 960 400" role="img" aria-label="Schaltplan: Telegram, Scan, Mini-App und Uhr führen zu Hermes Agent und metron; Hermes nutzt ein Cloud- oder ein lokales Modell; metron schreibt in SQLite, Grafana liest mit.">
+          <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#eef0f6"/></marker></defs>
+          <g class="wires" fill="none" stroke="rgba(235,240,255,.55)" stroke-width="1.2" marker-end="url(#ar)">
+            <path d="M220 62H298"/>
+            <path class="flow-dash" d="M220 152H270V304H298"/>
+            <path d="M220 242H240V326H298"/>
+            <path d="M220 352H298"/>
+            <path d="M435 194V288"/>
+            <path d="M570 54H658"/>
+            <path class="hot" d="M570 145H658"/>
+            <path d="M570 302H658"/>
+            <path d="M800 324V340"/>
+          </g>
+          <g class="nodes">
+            <rect x="20" y="40" width="200" height="44"/><rect x="20" y="130" width="200" height="44"/>
+            <rect x="20" y="220" width="200" height="44"/><rect x="20" y="330" width="200" height="44"/>
+            <rect class="big" x="300" y="24" width="270" height="170"/><rect class="big" x="300" y="290" width="270" height="84"/>
+            <rect x="660" y="24" width="280" height="60"/><rect class="hot" x="660" y="110" width="280" height="70"/>
+            <rect x="660" y="280" width="280" height="44"/><rect x="660" y="342" width="280" height="44"/>
+          </g>
+          <g class="lbl">
+            <text x="34" y="67">Telegram · Chat</text>
+            <text x="34" y="157">Barcode-Scan</text>
+            <text x="34" y="247">Mini-App · nur lesen</text>
+            <text x="34" y="357">Uhr &amp; iPhone</text>
+            <text class="t" x="318" y="52">HERMES AGENT</text><text class="s" x="452" y="52">+ eigene Plugins</text>
+            <text x="318" y="82">› Wächter-Plugins</text>
+            <text x="318" y="106">› Skills · Gedächtnis</text>
+            <text x="318" y="130">› Zeitpläne (Cron)</text>
+            <text x="318" y="154">› Freigaben per Knopf</text>
+            <text x="318" y="178">› Sprache → Text</text>
+            <text class="t" x="318" y="318">METRON · MCP</text>
+            <text x="318" y="342">› Werkzeuge mit Vertrag</text>
+            <text x="318" y="364">› fertige Nachrichten</text>
+            <text x="674" y="50">Cloud-Modell</text>
+            <text class="s" x="674" y="70">Standard, mit Ersatz</text>
+            <text class="t" x="674" y="138">Lokales Modell</text>
+            <text class="s" x="674" y="160">llama.cpp · privates Netz</text>
+            <text x="674" y="307">SQLite · WAL</text>
+            <text x="674" y="369">Grafana · Prometheus</text>
+            <text class="s" x="442" y="246">MCP</text>
+            <text class="s" x="584" y="100">oder</text>
+            <text class="s" x="808" y="337">liest</text>
+            <text class="s" x="258" y="232" text-anchor="middle" transform="rotate(-90 258 232)">ohne Modell</text>
+          </g>
+        </svg>
+      </div>
+    </article>
+
+    <dl class="feat tech reveal">
+      <div><dt>BITGLEICHE PHYSIK</dt><dd>Heimbahn rechnet den Flug nur mit + − × ÷ und Wurzel und bringt seinen eigenen Sinus
+        mit. So rechnen Chrome und Safari bis aufs letzte Bit gleich, und alle bekommen dasselbe Tagessystem.</dd></div>
+      <div><dt>RÄTSEL OHNE SERVER</dt><dd>Das Tagessignal von Xenoglyph entsteht im Browser aus Datum und Stufe. Ganz ohne
+        Backend knacken alle am selben Tag denselben Code.</dd></div>
+      <div><dt>KOOP IN ECHTZEIT</dt><dd>Koop-Räume und Ranglisten laufen über WebSockets auf Cloudflare Durable Objects mit
+        SQLite. Die Logs sind abgeschaltet, denn die Seite verspricht, nichts zu messen.</dd></div>
+      <div><dt>KLANG AUS CODE</dt><dd>Musik und Effekte sind per Web Audio synthetisiert, es gibt keine einzige Audiodatei. Die
+        Musik in Xenoglyph wächst mit der Spannung, im Blitz-Modus als Techno-Fassung.</dd></div>
+      <div><dt>ZEIT NACHRECHNEN</dt><dd>Myzel rechnet beim Wiederkommen nach, was in der Abwesenheit gewachsen ist. Das Tempo ist
+        per Zeitraffer-Simulation abgestimmt, nicht nach Gefühl.</dd></div>
+      <div><dt>VERTRÄGE STATT HOFFNUNG</dt><dd>Jede Tool-Antwort von metron hat einen eingefrorenen Vertrag. Ändert sich ein
+        Feld, schlagen die Tests an. Die Doku entsteht aus dem Code, ein Hook blockt jede Abweichung.</dd></div>
+      <div><dt>SCAN OHNE KI</dt><dd>Barcode rein, Open Food Facts abfragen, fertige Nachricht mit Knöpfen raus. Das geht schneller
+        und billiger als jeder Modellaufruf.</dd></div>
+      <div><dt>HERMES, ERWEITERT</dt><dd>ALEX läuft auf Hermes Agent, der Kern bleibt original. Eigene Plugins prüfen jede
+        Antwort vor dem Versand und jede Aktion aus Gruppenchats, Riskantes geht erst nach einem Knopfdruck durch.</dd></div>
+      <div><dt>SIGNIERT &amp; PRIVAT</dt><dd>Die Mini-App prüft die HMAC-Signatur von Telegram, ist nur im privaten Netz erreichbar
+        und kann nur lesen.</dd></div>
+      <div><dt>HYGIENE</dt><dd>Ein Secret-Scan läuft vor jedem Commit, ein Doku-Audit jeden Sonntag per Cron. Jede Änderung
+        bekommt einen nummerierten Eintrag im Protokoll.</dd></div>
+    </dl>
+
+    <ol class="timeline reveal" aria-label="Chronik">
+      <li><time>01/2026</time><b>EvenGrow</b><span>Klimacontroller auf dem ESP32</span></li>
+      <li><time>02/2026</time><b>Dexter</b><span>erster KI-Testbot in Telegram</span></li>
+      <li><time>06/2026</time><b>ALEX &amp; metron</b><span>Coach und Datenserver gehen in Betrieb</span></li>
+      <li><time>12/2026</time><b>Spiele · lokales Modell</b><span>Browser-Spiele, Qwen im privaten Netz, diese Seite</span></li>
+    </ol>
+  </section>
+
+  <!-- 04 Maschinenraum ------------------------------------------------ -->
+  <section class="block" id="maschinenraum" aria-labelledby="mr-h">
+    <div class="block-head reveal">
+      <span class="idx" aria-hidden="true">04</span>
       <span class="tag"><b>MASCHINENRAUM</b> // infrastruktur &amp; hardware</span>
       <h2 id="mr-h">Worauf alles läuft</h2>
       <p>Kein Rechenzentrum, sondern ein alter Bürorechner, der rund um die Uhr läuft, und was sonst auf dem Basteltisch
         liegt.</p>
     </div>
+
+    <article class="card grow reveal" data-node style="--acc:#7fe3a8">
+      <div class="card-hud"><span>HW // ESP32 · ESPHOME</span><span>Eigenbau · Klimacontroller</span></div>
+      <div class="grow-grid">
+        <div>
+          <h3>EvenGrow</h3>
+          <p class="motto">„Keep it even. Plants hate chaos.“</p>
+          <p>Ein selbst gebauter Controller für einen Pflanzenschrank. Ein ESP32 mit ESPHome misst Temperatur, Luftfeuchte,
+            Luftdruck und Licht in zwei Zonen und regelt danach Abluft, Umluft und Licht. Alles hängt im WLAN und lässt sich
+            live im Browser verfolgen.</p>
+          <dl class="feat">
+            <div><dt>REGELUNG</dt><dd>PID auf die Temperatur, kombiniert mit einer zweistufigen Entfeuchtung nach
+              Dampfdruckdefizit (VPD). Beide Anteile laufen in einem Ausgang zusammen.</dd></div>
+            <div><dt>SENSORIK</dt><dd>Vier Klimasensoren auf zwei I²C-Bussen, gemittelt über alle, die gerade antworten. Fällt
+              einer aus, regelt der Rest weiter.</dd></div>
+            <div><dt>LICHT</dt><dd>Lichtplan über Zeitserver, auch über Mitternacht hinweg. Nach einem Stromausfall stellt er den
+              richtigen Zustand selbst wieder her, Licht in der Dunkelphase löst Alarm aus.</dd></div>
+            <div><dt>ÜBERWACHUNG</dt><dd>Drehzahl jedes Lüfters, Wasserstand im Tank und Alarme bei Ausfall. Die Werte kommen
+              live per Server-Sent Events.</dd></div>
+            <div><dt>LEISTUNG</dt><dd>EC-Abluft über einen 0–10-V-Wandler, PWM-Lüfter mit Tacho. 230 V schaltet nur ein Relais,
+              sauber getrennt von der Kleinspannung.</dd></div>
+            <div><dt>GEDÄCHTNIS</dt><dd>Alter und Phase der Pflanzen liegen im Flash und überstehen jeden Neustart.</dd></div>
+          </dl>
+        </div>
+        <svg class="schem" viewBox="0 0 360 330" aria-hidden="true" fill="none">
+          <g stroke="rgba(235,240,255,.55)" stroke-width="1">
+            <rect x="120" y="20" width="220" height="290"/>
+            <path d="M120 165H340" stroke-dasharray="4 5" opacity=".6"/>
+            <rect x="20" y="130" width="70" height="70"/>
+            <path d="M90 150H120M90 165H120M90 180H120" stroke-dasharray="2 3"/>
+            <rect x="160" y="270" width="140" height="30"/>
+          </g>
+          <g class="acc" stroke-width="1.4">
+            <rect x="150" y="30" width="160" height="10"/>
+          </g>
+          <g stroke="rgba(127,227,168,.35)" stroke-width=".8" class="rays">
+            <path d="M170 42l-14 40M200 42l-6 44M230 42v46M260 42l6 44M290 42l14 40"/>
+          </g>
+          <g stroke="rgba(235,240,255,.7)" stroke-width="1">
+            <g class="fan"><circle cx="150" cy="120" r="14"/><path d="M150 106v28M136 120h28" class="spin"/></g>
+            <g class="fan"><circle cx="150" cy="215" r="14"/><path d="M150 201v28M136 215h28" class="spin"/></g>
+            <g class="fan"><circle cx="318" cy="52" r="12"/><path d="M318 40v24M306 52h24" class="spin"/></g>
+            <path d="M330 52h24M346 46l8 6-8 6" />
+          </g>
+          <g class="accf"><circle class="pulse" cx="300" cy="120" r="4"/><circle cx="270" cy="128" r="3"/>
+            <circle class="pulse" cx="300" cy="215" r="4"/><circle cx="270" cy="223" r="3"/><circle cx="240" cy="92" r="3"/></g>
+          <g class="slbl">
+            <text x="28" y="152">ESP32</text><text x="28" y="168">ESPHome</text><text x="28" y="184">PID · VPD</text>
+            <text x="248" y="146">OBEN · T rF p</text><text x="248" y="242">UNTEN · T rF p</text>
+            <text x="186" y="289">Wassertank</text><text x="244" y="90">lux</text>
+            <text x="300" y="80">Abluft</text><text x="172" y="124">Umluft</text><text x="172" y="219">Umluft</text>
+          </g>
+        </svg>
+      </div>
+    </article>
+
     <div class="grid engine">
       <article class="card reveal" data-node>
         <div class="card-hud"><span>HOST // HEIMSERVER</span><span>24/7</span></div>
@@ -492,19 +763,19 @@ KANAL: TELEGRAM</figcaption>
         <p>Ein Musicbot für Discord, in Python geschrieben, als Ersatz für einen alten Java-Bot. Mit Slash-Befehlen,
           Warteschlange, Abstimmung zum Überspringen und Suche auf YouTube und SoundCloud.</p>
       </article>
-      <article class="card reveal" data-node>
-        <div class="card-hud"><span>HW // ESP32</span><span>Eigenbau</span></div>
-        <h3>EvenGrow</h3>
-        <p>„Keep it even. Plants hate chaos.“ Eine Klimasteuerung für einen Pflanzenschrank, gebaut mit ESPHome auf einem
-          ESP32. Sensoren in zwei Zonen, PID-Regelung kombiniert mit einer Entfeuchtung nach Dampfdruckdefizit (VPD),
-          Lichtplan über Zeitserver und Alarme, wenn ein Lüfter ausfällt oder in der Dunkelphase Licht brennt. Alter und
-          Phase der Pflanzen überstehen jeden Neustart.</p>
-      </article>
       <article class="card reveal">
         <div class="card-hud"><span>LOG // ARBEITSWEISE</span><span>Mensch + KI</span></div>
         <h3>Wie hier gebaut wird</h3>
         <p>Im Gespräch mit KI: Ich lege fest, was etwas tun soll, und Claude hilft beim Bauen und Prüfen. Jede Änderung
           steht in einem fortlaufenden Protokoll, Tests und Hooks halten den Rest zusammen.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-hud"><span>AUDIO // DIESE SEITE</span><span>Web Audio</span></div>
+        <h3>Die Musik hier</h3>
+        <p>Der Soundtrack dieser Seite entsteht live in deinem Browser: warme Flächen, ein tiefer Sub, ein gebrochener Beat
+          und eine Melodie mit Echo. Es gibt keine Audiodatei, nur Oszillatoren, Rauschen und einen Hall aus Code. Die
+          Landschaft pulsiert im Takt der Bassdrum.</p>
+        <button type="button" class="go" data-music style="--acc:#fff"><span class="ml">Sound an</span> <span aria-hidden="true">♪</span></button>
       </article>
     </div>
   </section>
@@ -532,7 +803,7 @@ KANAL: TELEGRAM</figcaption>
     E-Mail: <a href="mailto:mail@derniesner.de">mail@derniesner.de</a></p>
   <h3>Datenschutz</h3>
   <p>Diese Seite setzt keine Cookies, misst nichts, speichert nichts und lädt nichts von fremden Servern nach. Die Landschaft
-    im Hintergrund rechnet nur dein Browser. Die Seite liegt bei GitHub Pages; GitHub speichert beim Abruf technische
+    im Hintergrund und die Musik erzeugt nur dein Browser; die Musik startet erst auf Klick. Die Seite liegt bei GitHub Pages; GitHub speichert beim Abruf technische
     Zugriffsdaten wie die IP-Adresse
     (<a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>).</p>
   <p>Die Links zu den Spielen, zu GitHub und zu Ko-fi sind einfache Links. Erst wenn du einen anklickst, verbindet sich dein
@@ -576,6 +847,141 @@ if ("IntersectionObserver" in window && !reduce) {
   }), { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
 } else document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+
+/* --- Musik ----------------------------------------------------------- */
+/* Eigenes Stück, angelehnt an melancholische Berliner Elektronik: warme Flächen mit langsam atmendem Filter, tiefer Sub,
+   gebrochener Beat mit Swing, Melodie mit punktiertem Echo, alles in einen langen Hall. Nur synthetisiert (Web Audio),
+   keine Dateien; startet nur auf Klick. 32 Takte (Intro, Aufbau, Melodie, Break), dann von vorn. Die Bassdrum setzt
+   `beat`, die Landschaft pulsiert damit. */
+let beat = 0;
+const music = (() => {
+  let ac = null, out, duck, verb, padF, dlyIn, wetS, wetL, noiseBuf, timer = 0, on = false, next = 0, step = 0;
+  const BPM = 118, S = 60 / BPM / 4, SWING = .14;
+  const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  const CH = [
+    { b: 38, p: [53, 57, 60, 64] },   // Dm9
+    { b: 34, p: [53, 57, 60, 62] },   // Bbmaj9
+    { b: 31, p: [53, 57, 58, 62] },   // Gm9
+    { b: 33, p: [52, 55, 60, 64] },   // Am7
+  ];
+  const MEL = [   // je Akkord: [16tel ab Akkordbeginn (2 Takte), Note]
+    [[0, 69], [3, 72], [6, 74], [10, 72], [14, 69], [19, 67], [22, 65], [26, 67]],
+    [[0, 65], [3, 69], [6, 72], [10, 74], [14, 72], [19, 69], [24, 67]],
+    [[0, 67], [3, 70], [6, 74], [10, 77], [14, 74], [19, 72], [22, 70], [26, 69]],
+    [[0, 64], [3, 67], [6, 72], [10, 76], [14, 74], [18, 72], [22, 69], [28, 67]],
+  ];
+  const send = (l) => { const g = ac.createGain(); g.gain.value = l; g.connect(verb); return g; };
+  function impulse(sec) {
+    const len = Math.floor(ac.sampleRate * sec), b = ac.createBuffer(2, len, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    return b;
+  }
+  function init() {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    out = ac.createGain(); out.gain.value = 0;
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = .01; comp.release.value = .25;
+    out.connect(comp); comp.connect(ac.destination);
+    verb = ac.createConvolver(); verb.buffer = impulse(3.6);
+    const vg = ac.createGain(); vg.gain.value = .5; verb.connect(vg); vg.connect(out);
+    wetS = send(.55); wetL = send(.22);
+    const dly = ac.createDelay(1), fb = ac.createGain(), dlp = ac.createBiquadFilter();
+    dly.delayTime.value = S * 3; fb.gain.value = .38; dlp.type = "lowpass"; dlp.frequency.value = 2400;
+    dlyIn = ac.createGain(); dlyIn.gain.value = .45; dlyIn.connect(dly);
+    dly.connect(dlp); dlp.connect(fb); fb.connect(dly); dlp.connect(out); dlp.connect(wetL);
+    duck = ac.createGain(); duck.connect(out);
+    padF = ac.createBiquadFilter(); padF.type = "lowpass"; padF.frequency.value = 950; padF.Q.value = .8;
+    const lfo = ac.createOscillator(), lg = ac.createGain();
+    lfo.frequency.value = .045; lg.gain.value = 520; lfo.connect(lg); lg.connect(padF.frequency); lfo.start();
+    padF.connect(duck); padF.connect(wetS);
+    noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const nd = noiseBuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  }
+  function pad(notes, t, dur) {
+    for (const n of notes) for (const det of [-8, 8]) {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sawtooth"; o.frequency.value = mtof(n); o.detune.value = det + (Math.random() * 4 - 2);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.032, t + 1.4);
+      g.gain.setValueAtTime(.032, t + dur - .2); g.gain.linearRampToValueAtTime(0, t + dur + 1.6);
+      o.connect(g); g.connect(padF); o.start(t); o.stop(t + dur + 1.7);
+    }
+  }
+  function bass(n, t, dur) {
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), g2 = ac.createGain();
+    o.type = "sine"; o.frequency.value = mtof(n); o2.type = "triangle"; o2.frequency.value = mtof(n + 12); g2.gain.value = .12;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.5, t + .02); g.gain.setTargetAtTime(.32, t + .05, .2);
+    g.gain.setTargetAtTime(0, t + dur - .05, .08);
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(duck);
+    o.start(t); o2.start(t); o.stop(t + dur + .6); o2.stop(t + dur + .6);
+  }
+  function kick(t) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + .14);
+    g.gain.setValueAtTime(.95, t); g.gain.exponentialRampToValueAtTime(.001, t + .5);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + .55);
+    duck.gain.cancelScheduledValues(t); duck.gain.setValueAtTime(.3, t); duck.gain.linearRampToValueAtTime(1, t + S * 2.6);
+    setTimeout(() => { beat = 1; }, Math.max(0, (t - ac.currentTime) * 1000));
+  }
+  function hit(t, type, f, q, a, d, lvl, wet) {
+    const s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noiseBuf; fl.type = type; fl.frequency.value = f; fl.Q.value = q;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lvl, t + a); g.gain.exponentialRampToValueAtTime(.001, t + a + d);
+    s.connect(fl); fl.connect(g); g.connect(out); if (wet) g.connect(wet);
+    s.start(t, Math.random() * .5); s.stop(t + a + d + .05);
+  }
+  const clap = (t) => { for (let i = 0; i < 3; i++) hit(t + i * .011, "bandpass", 1500, 1.1, .002, i < 2 ? .03 : .2, .32, wetS); };
+  const hat = (t, open, v) => hit(t, "highpass", 8000, .7, .001, open ? .22 : .045, .15 * v, open ? wetL : null);
+  function lead(n, t) {
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(), g2 = ac.createGain();
+    o.type = "triangle"; o.frequency.value = mtof(n); o2.type = "sine"; o2.frequency.value = mtof(n + 12); g2.gain.value = .3;
+    f.type = "lowpass"; f.frequency.setValueAtTime(3200, t); f.frequency.exponentialRampToValueAtTime(700, t + .5);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + 1.1);
+    o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(duck); g.connect(dlyIn); g.connect(wetS);
+    o.start(t); o2.start(t); o.stop(t + 1.2); o2.stop(t + 1.2);
+  }
+  function play(st, t) {
+    const bar = Math.floor(st / 16) % 32, s = st % 16, ci = Math.floor(bar / 2) % 4, c = CH[ci], half = bar % 2;
+    const tt = t + (s % 2 ? S * SWING : 0);
+    if (s === 0 && !half) pad(c.p, t, S * 32);
+    if (bar >= 2) {
+      if (s === 0) bass(c.b, t, S * 6);
+      if (s === 7) bass(c.b, tt, S * 2);
+      if (s === 10) bass(c.b, t, S * (half ? 3 : 5));
+      if (half && s === 14) bass(c.b + 12, t, S * 2);
+    }
+    const drums = bar >= 4 && bar < 28, full = bar >= 8 && bar < 28;
+    if (drums && (s === 0 || s === 10 || (half && s === 7))) kick(t);
+    if (full) {
+      if (s === 4 || s === 12) clap(t);
+      if (s % 4 === 2) hat(tt, half && s === 14, 1);
+      else if (s % 2 && Math.random() < .45) hat(tt, false, .4);
+    }
+    if (bar >= 28 && s % 4 === 2) hat(tt, false, .55);
+    if ((bar >= 12 && bar < 28) || bar >= 30) for (const [ms, n] of MEL[ci]) if (ms === half * 16 + s) lead(n, tt);
+  }
+  function sched() {
+    const ahead = document.hidden ? 1.6 : .15;   // im Hintergrund drosselt der Browser den Takt
+    while (next < ac.currentTime + ahead) { play(step, next); next += S; step++; }
+  }
+  function start() {
+    if (!ac) init();
+    ac.resume();
+    if (!timer) { next = ac.currentTime + .1; step = 0; timer = setInterval(sched, 25); }
+    out.gain.cancelScheduledValues(ac.currentTime); out.gain.setTargetAtTime(.6, ac.currentTime, .6);
+    on = true;
+  }
+  function stop() {
+    on = false; out.gain.cancelScheduledValues(ac.currentTime); out.gain.setTargetAtTime(0, ac.currentTime, .25);
+    setTimeout(() => { if (!on) { clearInterval(timer); timer = 0; ac.suspend(); } }, 1200);
+  }
+  return { toggle() { if (on) stop(); else start(); return on; } };
+})();
+const setMusic = (on) => {
+  document.querySelectorAll("[data-music]").forEach((b) => { b.setAttribute("aria-pressed", String(on)); b.classList.toggle("on", on); });
+  document.querySelectorAll(".ml").forEach((e) => { e.textContent = on ? "Sound aus" : "Sound an"; });
+  $("audio").textContent = on ? "an · 118 bpm" : "aus";
+};
+document.querySelectorAll("[data-music]").forEach((b) => b.addEventListener("click", () => setMusic(music.toggle())));
 
 /* --- Landschaft ------------------------------------------------------ */
 /* Drahtgitter über einer Höhenfunktion: weiche Wellen + verstreute Spitzen (wie die Kegel im Avatar). Die Kamera
@@ -682,6 +1088,7 @@ function render(now) {
   const idle = !bump.user;
   const tgt = idle ? 2.6 + .9 * Math.sin(t * 1.3) : 4.2;
   bump.amp += (tgt - bump.amp) * (reduce ? 1 : .06);
+  const bAmp = bump.amp; bump.amp += beat * 1.1;
 
   const k0 = Math.ceil((camZ + zNear) / STEP), k1 = Math.floor((camZ + zFar) / STEP);
   let n = 0;
@@ -705,7 +1112,7 @@ function render(now) {
     const near = fade(Math.min(1, Math.max(0, (z - zNear) / (zNear * .5))));
     const a = far * (.25 + .75 * near);
     if (a < .015) continue;
-    ctx.strokeStyle = `rgba(222,230,255,${(.3 * a).toFixed(3)})`;
+    ctx.strokeStyle = `rgba(222,230,255,${(.3 * a * (1 + .6 * beat)).toFixed(3)})`;
     ctx.beginPath();
     ctx.moveTo(X[0], Y[0]);
     for (let i = 1; i < m; i++) ctx.lineTo(X[i], Y[i]);
@@ -729,6 +1136,7 @@ function render(now) {
     for (let i = 0; i < m; i++) if (Hh[i] > 3.4) { const s = Math.min(2.2, .6 + (Hh[i] - 3.4) * .25) * Math.min(1.6, 22 / z + .5); ctx.fillRect(X[i] - s / 2, Y[i] - s / 2, s, s); }
   }
 
+  bump.amp = bAmp;
   // HUD
   if (!reduce && (frame++ % 4 === 0)) {
     $("vx").textContent = de(bump.x); $("vz").textContent = de(bump.z); $("vh").textContent = de(height(bump.x, bump.z, t));
@@ -756,7 +1164,7 @@ function loop(now) {
   if (!running) return;
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   scrollZ += ((scrollY * .02) - scrollZ) * .08;
-  camZ += dt * .55;
+  camZ += dt * .55; beat *= .9;
   camXT = bump.user ? (bump.sx / W - .5) * 1.6 : Math.sin((now - t0) / 9000) * .8;
   camX += (camXT - camX) * .03;
   const zSave = camZ; camZ = zSave + scrollZ;
