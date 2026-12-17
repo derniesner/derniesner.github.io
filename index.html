@@ -256,7 +256,72 @@
   .mbtn.on .eq i { animation: eq .9s ease-in-out infinite; }
   .mbtn.on .eq i:nth-child(2) { animation-delay: -.3s; } .mbtn.on .eq i:nth-child(3) { animation-delay: -.6s; }
   @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 11px; } }
-  .card .go[data-music] { margin-top: 4px; }
+  .player { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 40;
+    display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; background: rgba(0,0,0,.86);
+    border: 1px solid var(--line-hi); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; }
+  .player[hidden] { display: none; }
+  .player .eq { margin-right: 4px; opacity: .35; }
+  .player.on .eq { opacity: 1; }
+  .player.on .eq i { animation: eq .9s ease-in-out infinite; }
+  .player.on .eq i:nth-child(2) { animation-delay: -.3s; } .player.on .eq i:nth-child(3) { animation-delay: -.6s; }
+  .pl-t { display: grid; gap: 3px; min-width: 168px; margin-right: 6px; }
+  .pl-t b { font-weight: 500; font-size: 14px; line-height: 1.1; }
+  .pl-t small { font: 10px/1 var(--mono); letter-spacing: .1em; color: var(--dim); text-transform: uppercase; }
+  .player button { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line); background: none;
+    color: #fff; font: 15px/1 var(--sans); cursor: pointer; transition: border-color .2s; }
+  .player button:hover { border-color: #fff; }
+  #pl-play { font-size: 11px; }
+  #pl-auto { width: auto; padding: 0 10px; font: 10px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+  #pl-auto[aria-pressed="true"] { color: #000; background: #fff; border-color: #fff; }
+  .tracks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; }
+  .tracks button { width: 100%; display: grid; grid-template-columns: 26px 1fr auto; column-gap: 12px; align-items: center;
+    text-align: left; padding: 10px 12px; border: 1px solid var(--line); background: rgba(255,255,255,.02);
+    transition: border-color .2s, background .2s; }
+  .tracks button:hover { border-color: var(--line-hi); }
+  .tracks button.on { border-color: #fff; background: rgba(255,255,255,.07); }
+  .tracks .no { grid-row: span 2; font: 11px/1 var(--mono); color: var(--faint); }
+  .tracks .tn { font-size: 15.5px; color: #fff; }
+  .tracks .td { grid-column: 2; font: 11px/1.5 var(--mono); color: var(--dim); }
+  .tracks .eq { grid-column: 3; grid-row: 1 / span 2; color: #fff; opacity: .25; }
+  .tracks .on .eq { opacity: 1; }
+  .tracks .on .eq i { animation: eq .9s ease-in-out infinite; }
+  .tracks .on .eq i:nth-child(2) { animation-delay: -.3s; } .tracks .on .eq i:nth-child(3) { animation-delay: -.6s; }
+
+  /* Daten in Aktion */
+  .lab { margin-bottom: 18px; }
+  .lab-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .lab-head p { max-width: 720px; margin-bottom: 0; }
+  .lab-head p b { color: #fff; font-weight: 500; }
+  .lab-head .btn { flex: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 20px 0 8px; font: 11px/1 var(--mono); letter-spacing: .1em;
+    color: var(--dim); text-transform: uppercase; }
+  .legend span::before { content: ""; display: inline-block; width: 16px; height: 2px; margin-right: 8px; vertical-align: middle;
+    background: var(--c); box-shadow: 0 0 6px var(--c); }
+  .legend .bar::before { width: 6px; height: 10px; background: rgba(255,255,255,.25); box-shadow: none; }
+  .chart { position: relative; height: 320px; }
+  .chart.small { height: 150px; }
+  .chart canvas { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y; }
+  .tip { position: absolute; top: 8px; pointer-events: none; opacity: 0; transition: opacity .15s; min-width: 150px;
+    padding: 10px 12px; background: rgba(0,0,0,.88); border: 1px solid var(--line-hi); font: 11.5px/1.65 var(--mono);
+    color: #dfe2ea; white-space: pre; }
+  .tip.on { opacity: 1; }
+  .tip b { font-weight: 400; }
+  .facts { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); counter-reset: f; }
+  .facts li { background: #030406; padding: 12px 14px; font-size: 14px; color: #b9bdc8; counter-increment: f; }
+  .facts li::before { content: counter(f); display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 10px;
+    border: 1px solid currentColor; border-radius: 50%; font: 10px/1 var(--mono); color: #fff; }
+  .facts li b { color: #fff; font-weight: 500; }
+  .lab-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; margin-top: 22px; }
+  .lab-grid > * { min-width: 0; }
+  .f-h { font: 10.5px/1 var(--mono); letter-spacing: .2em; color: var(--dim); margin: 0 0 10px; }
+  .formula pre { margin: 0 0 22px; padding: 14px 16px; overflow-x: auto; background: rgba(255,255,255,.025);
+    border: 1px solid var(--line); font: 12.5px/1.8 var(--mono); color: #dfe2ea; }
+  .formula pre i { font-style: normal; color: var(--faint); }
+  .formula pre b { color: #fff; font-weight: 500; }
+  .formula .v { color: #fff; } .formula .a { color: #ff6b5a; } .formula .c { color: #7fe3a8; } .formula .t { color: #6de8ff; }
+  .hrvnote { margin: 10px 0 8px; font: 12px/1.6 var(--mono); color: #dfe2ea; }
+  .small-print { font-size: 13.5px; color: var(--dim); margin: 0; }
 
   /* Fußzeile */
   footer { position: relative; z-index: 2; margin-top: 90px; border-top: 1px solid var(--line);
@@ -305,6 +370,10 @@
     .alex, .local-grid, .grow-grid { grid-template-columns: 1fr; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .feat.tech { grid-template-columns: repeat(2, 1fr); }
+    .lab-grid { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr; }
+    .lab-head { flex-direction: column; align-items: flex-start; }
+    .chart { height: 260px; }
     .stats div:last-child { grid-column: 1 / -1; }
     .timeline { grid-template-columns: 1fr 1fr; row-gap: 26px; }
     .timeline::before { display: none; }
@@ -325,6 +394,9 @@
     .hud { font-size: 10px; }
     .hud.tl { display: none; }
     .hud.br { bottom: 26px; left: max(20px, env(safe-area-inset-left)); right: auto; }
+    .playing .hud.br { display: none; }
+    .player { left: 10px; right: 10px; transform: none; bottom: max(10px, env(safe-area-inset-bottom)); }
+    .pl-t { min-width: 0; flex: 1; }
     .scrollcue { display: none; }
     .block { padding-top: 90px; }
     .block-head { grid-template-columns: 1fr; }
@@ -644,6 +716,52 @@ KANAL: TELEGRAM</figcaption>
       </div>
     </article>
 
+    <article class="card lab reveal">
+      <div class="card-hud"><span>METRON // TRAININGSLAST</span><span>Beispieldaten · echte Formeln</span></div>
+      <div class="lab-head">
+        <div>
+          <h3>Daten in Aktion</h3>
+          <p>So sieht metron ein Training: 90 Tage Last, daraus Belastung, Fitness und Form. Die Daten hier sind erfunden, die
+            Formeln sind dieselben, die metron jeden Tag rechnet. <b>Klick in die Kurve</b>, um den Infekt zu verschieben.</p>
+        </div>
+        <button type="button" class="btn ghost" id="sickbtn" aria-pressed="true">Infekt aus</button>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span style="--c:#ff6b5a">ATL · akut, 7 Tage</span><span style="--c:#7fe3a8">CTL · chronisch, 42 Tage</span>
+        <span style="--c:#6de8ff">TSB · Form</span><span class="bar">Tageslast</span>
+      </div>
+      <div class="chart" id="loadwrap">
+        <canvas id="loadcv" role="img" aria-label="Diagramm Trainingslast mit Beispieldaten: akute Last, chronische Last und Form über 90 Tage, mit einer Deload-Woche und einem Infekt."></canvas>
+        <div class="tip" id="tip" aria-hidden="true"></div>
+      </div>
+      <ol class="facts" id="facts" aria-live="polite"></ol>
+      <div class="lab-grid">
+        <div class="formula" aria-label="Formeln">
+          <div class="f-h">FORMELN // TRAININGSLAST</div>
+<pre><span class="v">Last(t)</span> = Cardio: Dauer × Puls / 150   <i>Gehen × 0,5</i>
+        + Kraft: Volumen / Norm × 100   <i>gedeckelt auf 150</i>
+<span class="a">ATL(t)</span>  = ATL(t−1) + <b>2/8</b>  · (Last(t) − ATL(t−1))
+<span class="c">CTL(t)</span>  = CTL(t−1) + <b>2/43</b> · (Last(t) − CTL(t−1))
+<span class="t">TSB(t)</span>  = CTL(t) − ATL(t)</pre>
+          <div class="f-h">FORMELN // INFEKT-FRÜHWARNUNG</div>
+<pre><span class="v">Baseline</span>  = Median der eigenen letzten Wochen
+<span class="v">Schwelle</span>  = max(Δmin, 3 · 1,4826 · MAD)   <i>robust</i>
+Ruhepuls  ≥ Baseline + 5/min
+SpO₂      ≥ 2 Punkte darunter oder ≤ 94 %
+HRV       ≥ 20 % unter Baseline         <i>Stützsignal</i></pre>
+        </div>
+        <div class="hrvbox">
+          <div class="f-h">HRV // GEGEN DIE EIGENE BASELINE</div>
+          <div class="chart small" id="hrvwrap"><canvas id="hrvcv" role="img" aria-label="Diagramm HRV mit Beispieldaten gegen den gleitenden Median der letzten 14 Tage und die Schwelle 20 Prozent darunter."></canvas></div>
+          <p class="hrvnote" id="hrvnote"></p>
+          <p class="small-print">Atemfrequenz und Handgelenk-Temperatur bekommen keine feste Schwelle, sondern eine aus ihrer
+            eigenen Streuung. Der MAD (mittlere absolute Abweichung vom Median) lässt sich von einzelnen Ausreißern nicht
+            verbiegen, die Standardabweichung schon.</p>
+        </div>
+      </div>
+    </article>
+
+
     <dl class="feat tech reveal">
       <div><dt>BITGLEICHE PHYSIK</dt><dd>Heimbahn rechnet den Flug nur mit + − × ÷ und Wurzel und bringt seinen eigenen Sinus
         mit. So rechnen Chrome und Safari bis aufs letzte Bit gleich, und alle bekommen dasselbe Tagessystem.</dd></div>
@@ -766,10 +884,10 @@ KANAL: TELEGRAM</figcaption>
       <article class="card reveal">
         <div class="card-hud"><span>AUDIO // DIESE SEITE</span><span>Web Audio</span></div>
         <h3>Die Musik hier</h3>
-        <p>Der Soundtrack dieser Seite entsteht live in deinem Browser: warme Flächen, ein tiefer Sub, ein gebrochener Beat
-          und eine Melodie mit Echo. Es gibt keine Audiodatei, nur Oszillatoren, Rauschen und einen Hall aus Code. Die
-          Landschaft pulsiert im Takt der Bassdrum.</p>
-        <button type="button" class="go" data-music style="--acc:#fff"><span class="ml">Sound an</span> <span aria-hidden="true">♪</span></button>
+        <p>Der Soundtrack entsteht live in deinem Browser, jeder Abschnitt hat seinen eigenen Teil. Beim Scrollen gehen sie
+          taktgenau ineinander über. Es gibt keine Audiodatei, nur Oszillatoren, Rauschen, Verzerrer und Hall aus Code, und
+          die Landschaft pulsiert mit der Bassdrum.</p>
+        <ol class="tracks" id="tracks" aria-label="Teile des Soundtracks"></ol>
       </article>
     </div>
   </section>
@@ -804,6 +922,15 @@ KANAL: TELEGRAM</figcaption>
     Browser mit der jeweiligen Seite; dort gilt deren Datenschutzerklärung.</p>
   <form method="dialog"><button class="btn" type="submit" autofocus>Schließen</button></form>
 </dialog>
+
+<div class="player" id="player" role="region" aria-label="Musik-Player" hidden>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="pl-t"><b id="pl-name">Nachtschicht</b><small id="pl-sub">01 / 05</small></span>
+  <button type="button" id="pl-prev" aria-label="Vorheriger Track">‹</button>
+  <button type="button" id="pl-play" aria-label="Abspielen">▶</button>
+  <button type="button" id="pl-next" aria-label="Nächster Track">›</button>
+  <button type="button" id="pl-auto" aria-pressed="true" title="Folgt dem Abschnitt, in dem du gerade bist">Auto</button>
+</div>
 
 <script>
 "use strict";
@@ -843,139 +970,535 @@ if ("IntersectionObserver" in window && !reduce) {
 } else document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
 
 /* --- Musik ----------------------------------------------------------- */
-/* Eigenes Stück, angelehnt an melancholische Berliner Elektronik: warme Flächen mit langsam atmendem Filter, tiefer Sub,
-   gebrochener Beat mit Swing, Melodie mit punktiertem Echo, alles in einen langen Hall. Nur synthetisiert (Web Audio),
-   keine Dateien; startet nur auf Klick. 32 Takte (Intro, Aufbau, Melodie, Break), dann von vorn. Die Bassdrum setzt
-   `beat`, die Landschaft pulsiert damit. */
+/* Ein Soundtrack aus fünf Szenen, eine je Abschnitt, nur synthetisiert (Web Audio), keine Dateien; startet erst auf Klick.
+   KK wollte „inspiriert von Moderat“, dann je Abschnitt einen eigenen Teil, die ineinander übergehen, ernst statt verspielt
+   und mit dreckigem Bass; „Nachtschicht“ (das erste Stück) bleibt der Landing-Track (KK). „Auto“ folgt dem Abschnitt, eine
+   Wahl im Player hält den Track fest. Alle Szenen teilen Tempo und Tonart (d-Moll), darum wechselt der Player nur auf Taktgrenzen:
+   die neue Szene öffnet ihren Tiefpass, die alte verliert zuerst den Bass (Hochpass) und blendet über zwei Takte aus.
+   Die Bassdrum der aktiven Szene setzt `beat`, die Landschaft pulsiert damit. Zufall nur aus seeded(), darum liefert
+   music.render() reproduzierbare Hörproben (OfflineAudioContext, ohne Lautsprecher). */
 let beat = 0;
-const music = (() => {
-  let ac = null, out, duck, verb, padF, dlyIn, wetS, wetL, noiseBuf, timer = 0, on = false, next = 0, step = 0;
-  const BPM = 118, S = 60 / BPM / 4, SWING = .14;
-  const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
-  const CH = [
-    { b: 38, p: [53, 57, 60, 64] },   // Dm9
-    { b: 34, p: [53, 57, 60, 62] },   // Bbmaj9
-    { b: 31, p: [53, 57, 58, 62] },   // Gm9
-    { b: 33, p: [52, 55, 60, 64] },   // Am7
-  ];
-  const MEL = [   // je Akkord: [16tel ab Akkordbeginn (2 Takte), Note]
-    [[0, 69], [3, 72], [6, 74], [10, 72], [14, 69], [19, 67], [22, 65], [26, 67]],
-    [[0, 65], [3, 69], [6, 72], [10, 74], [14, 72], [19, 69], [24, 67]],
-    [[0, 67], [3, 70], [6, 74], [10, 77], [14, 74], [19, 72], [22, 70], [26, 69]],
-    [[0, 64], [3, 67], [6, 72], [10, 76], [14, 74], [18, 72], [22, 69], [28, 67]],
-  ];
-  const send = (l) => { const g = ac.createGain(); g.gain.value = l; g.connect(verb); return g; };
-  function impulse(sec) {
-    const len = Math.floor(ac.sampleRate * sec), b = ac.createBuffer(2, len, ac.sampleRate);
-    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
-    return b;
-  }
-  function init() {
-    ac = new (window.AudioContext || window.webkitAudioContext)();
-    out = ac.createGain(); out.gain.value = 0;
-    const comp = ac.createDynamicsCompressor();
-    comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = .01; comp.release.value = .25;
-    out.connect(comp); comp.connect(ac.destination);
-    verb = ac.createConvolver(); verb.buffer = impulse(3.6);
-    const vg = ac.createGain(); vg.gain.value = .5; verb.connect(vg); vg.connect(out);
-    wetS = send(.55); wetL = send(.22);
-    const dly = ac.createDelay(1), fb = ac.createGain(), dlp = ac.createBiquadFilter();
-    dly.delayTime.value = S * 3; fb.gain.value = .38; dlp.type = "lowpass"; dlp.frequency.value = 2400;
-    dlyIn = ac.createGain(); dlyIn.gain.value = .45; dlyIn.connect(dly);
-    dly.connect(dlp); dlp.connect(fb); fb.connect(dly); dlp.connect(out); dlp.connect(wetL);
-    duck = ac.createGain(); duck.connect(out);
-    padF = ac.createBiquadFilter(); padF.type = "lowpass"; padF.frequency.value = 950; padF.Q.value = .8;
-    const lfo = ac.createOscillator(), lg = ac.createGain();
-    lfo.frequency.value = .045; lg.gain.value = 520; lfo.connect(lg); lg.connect(padF.frequency); lfo.start();
-    padF.connect(duck); padF.connect(wetS);
-    noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
-    const nd = noiseBuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-  }
-  function pad(notes, t, dur) {
-    for (const n of notes) for (const det of [-8, 8]) {
+const BPM = 118;
+const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+function makeEngine(ac, live) {
+  const E = { ac, live, rnd: seeded(31337) };
+  const out = E.out = ac.createGain(); out.gain.value = live ? 0 : .6;
+  const comp = ac.createDynamicsCompressor();
+  comp.threshold.value = -14; comp.ratio.value = 4; comp.attack.value = .005; comp.release.value = .2;
+  const lim = ac.createDynamicsCompressor();   // Limiter gegen Spitzen aus den Verzerrern
+  lim.threshold.value = -4; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .001; lim.release.value = .1;
+  out.connect(comp); comp.connect(lim); lim.connect(ac.destination);
+  E.verb = ac.createConvolver();
+  { const len = Math.floor(ac.sampleRate * 4.2), b = ac.createBuffer(2, len, ac.sampleRate), r = seeded(7);
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (r() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    E.verb.buffer = b; }
+  const vg = ac.createGain(); vg.gain.value = .5; E.verb.connect(vg); vg.connect(out);
+  const fb = ac.createGain(), dlp = ac.createBiquadFilter();
+  E.dly = ac.createDelay(1); E.dly.delayTime.value = 60 / BPM * .75; fb.gain.value = .42; dlp.type = "lowpass"; dlp.frequency.value = 2000;
+  E.dly.connect(dlp); dlp.connect(fb); fb.connect(E.dly); dlp.connect(out); dlp.connect(E.verb);
+  E.lfo = ac.createGain(); E.lfo.gain.value = 420;
+  { const o = ac.createOscillator(); o.frequency.value = .04; o.connect(E.lfo); o.start(); }
+  E.noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+  { const d = E.noise.getChannelData(0), r = seeded(11); for (let i = 0; i < d.length; i++) d[i] = r() * 2 - 1; }
+  const curves = {};
+  E.curve = (k) => curves[k] || (curves[k] = (() => {
+    const n = 2048, c = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; c[i] = Math.tanh(k * x) / Math.tanh(k); }
+    return c; })());
+  return E;
+}
+function makeScene(E, depth) {   // eigener Bus je Szene: Ducking, Hoch- und Tiefpass für den Übergang, eigene Hall-/Echo-Sends
+  const ac = E.ac, X = Object.create(E);
+  X.depth = depth;
+  X.hp = ac.createBiquadFilter(); X.hp.type = "highpass"; X.hp.frequency.value = 10;
+  X.lp = ac.createBiquadFilter(); X.lp.type = "lowpass"; X.lp.frequency.value = 18000;
+  X.fade = ac.createGain(); X.fade.gain.value = 0;
+  X.out = ac.createGain(); X.out.connect(X.hp); X.hp.connect(X.lp); X.lp.connect(X.fade); X.fade.connect(E.out);
+  X.duck = ac.createGain(); X.duck.connect(X.out);
+  const sendF = ac.createGain(); sendF.gain.value = 0; sendF.connect(E.verb);
+  const dlyF = ac.createGain(); dlyF.gain.value = 0; dlyF.connect(E.dly);
+  X.fades = [X.fade, sendF, dlyF];
+  X.wetS = ac.createGain(); X.wetS.gain.value = .6; X.wetS.connect(sendF);
+  X.wetL = ac.createGain(); X.wetL.gain.value = .22; X.wetL.connect(sendF);
+  X.dlyIn = ac.createGain(); X.dlyIn.gain.value = .5; X.dlyIn.connect(dlyF);
+  X.padF = ac.createBiquadFilter(); X.padF.type = "lowpass"; X.padF.frequency.value = 900; X.padF.Q.value = .7;
+  E.lfo.connect(X.padF.frequency); X.padF.connect(X.duck); X.padF.connect(X.wetS);
+  return X;
+}
+const I = {   // Instrumente; X ist der Bus einer Szene
+  pad(X, notes, t, dur, lvl = .03) {
+    const ac = X.ac;
+    for (const n of notes) for (const det of [-9, 9]) {
       const o = ac.createOscillator(), g = ac.createGain();
-      o.type = "sawtooth"; o.frequency.value = mtof(n); o.detune.value = det + (Math.random() * 4 - 2);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.032, t + 1.4);
-      g.gain.setValueAtTime(.032, t + dur - .2); g.gain.linearRampToValueAtTime(0, t + dur + 1.6);
-      o.connect(g); g.connect(padF); o.start(t); o.stop(t + dur + 1.7);
+      o.type = "sawtooth"; o.frequency.value = mtof(n); o.detune.value = det + (X.rnd() * 4 - 2);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lvl, t + 1.6);
+      g.gain.setValueAtTime(lvl, t + dur - .2); g.gain.linearRampToValueAtTime(0, t + dur + 1.8);
+      o.connect(g); g.connect(X.padF); o.start(t); o.stop(t + dur + 1.9);
     }
-  }
-  function bass(n, t, dur) {
-    const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), g2 = ac.createGain();
-    o.type = "sine"; o.frequency.value = mtof(n); o2.type = "triangle"; o2.frequency.value = mtof(n + 12); g2.gain.value = .12;
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.5, t + .02); g.gain.setTargetAtTime(.32, t + .05, .2);
-    g.gain.setTargetAtTime(0, t + dur - .05, .08);
-    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(duck);
-    o.start(t); o2.start(t); o.stop(t + dur + .6); o2.stop(t + dur + .6);
-  }
-  function kick(t) {
-    const o = ac.createOscillator(), g = ac.createGain();
-    o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + .14);
-    g.gain.setValueAtTime(.95, t); g.gain.exponentialRampToValueAtTime(.001, t + .5);
-    o.connect(g); g.connect(out); o.start(t); o.stop(t + .55);
-    duck.gain.cancelScheduledValues(t); duck.gain.setValueAtTime(.3, t); duck.gain.linearRampToValueAtTime(1, t + S * 2.6);
-    setTimeout(() => { beat = 1; }, Math.max(0, (t - ac.currentTime) * 1000));
-  }
-  function hit(t, type, f, q, a, d, lvl, wet) {
-    const s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain();
-    s.buffer = noiseBuf; fl.type = type; fl.frequency.value = f; fl.Q.value = q;
+  },
+  sub(X, n, t, dur, lvl = .45) {
+    const ac = X.ac, o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; o.frequency.value = mtof(n);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lvl, t + .015); g.gain.setTargetAtTime(lvl * .75, t + .05, .25);
+    g.gain.setTargetAtTime(0, t + dur - .04, .06);
+    o.connect(g); g.connect(X.duck); o.start(t); o.stop(t + dur + .5);
+  },
+  grit(X, n, t, dur, o) {   // angezerrter Bass: Sägezähne (verstimmt = Reese), Rechteck eine Oktave tiefer, Verzerrer, Sub
+    const ac = X.ac, f = ac.createBiquadFilter(), sh = ac.createWaveShaper(), f2 = ac.createBiquadFilter(), g = ac.createGain();
+    const cut = o.cut, det = o.det || 6, lvl = o.lvl || .16;
+    f.type = "lowpass"; f.Q.value = o.q || 2;
+    f.frequency.setValueAtTime(cut * (o.env || 1.8), t); f.frequency.exponentialRampToValueAtTime(cut, t + Math.min(dur, .35));
+    sh.curve = X.curve(o.drive || 3); f2.type = "lowpass"; f2.frequency.value = o.top || 2600;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lvl, t + (o.att || .01));
+    g.gain.setValueAtTime(lvl, t + dur - .05); g.gain.linearRampToValueAtTime(0, t + dur + .04);
+    for (const [type, semi, cents] of [["sawtooth", 0, -det], ["sawtooth", 0, det], ["square", -12, 0]]) {
+      const osc = ac.createOscillator(); osc.type = type; osc.frequency.value = mtof(n + semi); osc.detune.value = cents;
+      osc.connect(f); osc.start(t); osc.stop(t + dur + .06);
+    }
+    f.connect(sh); sh.connect(f2); f2.connect(g); g.connect(X.duck);
+    if (o.sub !== 0) I.sub(X, n - 12, t, dur, o.sub || .38);
+  },
+  pump(X, notes, t, dur, lvl = .022) {   // Akkord durch den Verzerrer, pumpt mit der Bassdrum
+    const ac = X.ac, f = ac.createBiquadFilter(), sh = ac.createWaveShaper(), g = ac.createGain();
+    f.type = "lowpass"; f.frequency.value = 1300; f.Q.value = 1; sh.curve = X.curve(2.2);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lvl, t + .3); g.gain.setValueAtTime(lvl, t + dur - .1); g.gain.linearRampToValueAtTime(0, t + dur + .3);
+    for (const n of notes) for (const det of [-12, 12]) { const o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.value = mtof(n); o.detune.value = det; o.connect(f); o.start(t); o.stop(t + dur + .35); }
+    f.connect(sh); sh.connect(g); g.connect(X.duck); g.connect(X.wetL);
+  },
+  kick(X, t, o = {}) {
+    const ac = X.ac, osc = ac.createOscillator(), g = ac.createGain(), lvl = o.lvl || .95;
+    osc.frequency.setValueAtTime(o.hard ? 170 : 135, t); osc.frequency.exponentialRampToValueAtTime(o.hard ? 37 : 41, t + (o.hard ? .17 : .14));
+    g.gain.setValueAtTime(lvl, t); g.gain.exponentialRampToValueAtTime(.001, t + (o.hard ? .6 : .5));
+    if (o.hard) { const sh = ac.createWaveShaper(); sh.curve = X.curve(2.4); osc.connect(sh); sh.connect(g); }
+    else osc.connect(g);
+    g.connect(X.out); osc.start(t); osc.stop(t + .7);
+    X.duck.gain.cancelScheduledValues(t); X.duck.gain.setValueAtTime(X.depth, t); X.duck.gain.linearRampToValueAtTime(1, t + .24);
+    if (X.live && X.isActive()) setTimeout(() => { beat = 1; }, Math.max(0, (t - ac.currentTime) * 1000));
+  },
+  hit(X, t, type, f, q, a, d, lvl, wet) {
+    const ac = X.ac, s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = X.noise; fl.type = type; fl.frequency.value = f; fl.Q.value = q;
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lvl, t + a); g.gain.exponentialRampToValueAtTime(.001, t + a + d);
-    s.connect(fl); fl.connect(g); g.connect(out); if (wet) g.connect(wet);
-    s.start(t, Math.random() * .5); s.stop(t + a + d + .05);
-  }
-  const clap = (t) => { for (let i = 0; i < 3; i++) hit(t + i * .011, "bandpass", 1500, 1.1, .002, i < 2 ? .03 : .2, .32, wetS); };
-  const hat = (t, open, v) => hit(t, "highpass", 8000, .7, .001, open ? .22 : .045, .15 * v, open ? wetL : null);
-  function lead(n, t) {
-    const o = ac.createOscillator(), o2 = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(), g2 = ac.createGain();
+    s.connect(fl); fl.connect(g); g.connect(X.out); if (wet) g.connect(wet);
+    s.start(t, X.rnd() * 1.5); s.stop(t + a + d + .05);
+  },
+  clap(X, t, lvl = .3) { for (let i = 0; i < 3; i++) I.hit(X, t + i * .012, "bandpass", 1400, 1.1, .002, i < 2 ? .03 : .26, lvl, X.wetS); },
+  hat(X, t, open, v) { I.hit(X, t, "highpass", 8200, .7, .001, open ? .2 : .04, .14 * v, open ? X.wetL : null); },
+  rim(X, t, lvl = .22) { I.hit(X, t, "bandpass", 2400, 7, .001, .06, lvl, X.wetS); },
+  snare(X, t) {
+    I.hit(X, t, "bandpass", 1700, .8, .002, .3, .38, X.wetS);
+    const ac = X.ac, o = ac.createOscillator(), g = ac.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(140, t + .1);
+    g.gain.setValueAtTime(.3, t); g.gain.exponentialRampToValueAtTime(.001, t + .18); o.connect(g); g.connect(X.out); o.start(t); o.stop(t + .2);
+  },
+  breath(X, t, dur, lvl = .05) {   // Rauschen, das langsam an- und abschwillt
+    const ac = X.ac, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = X.noise; s.loop = true; f.type = "bandpass"; f.Q.value = .9;
+    f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(2600, t + dur * .6); f.frequency.exponentialRampToValueAtTime(700, t + dur);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lvl, t + dur * .6); g.gain.linearRampToValueAtTime(0, t + dur);
+    s.connect(f); f.connect(g); g.connect(X.out); g.connect(X.wetS); s.start(t, X.rnd()); s.stop(t + dur + .05);
+  },
+  bell(X, n, t, lvl = .05) {   // tiefe Glocke, fast nur Echo und Hall
+    const ac = X.ac, g = ac.createGain();
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lvl, t + .004); g.gain.exponentialRampToValueAtTime(.001, t + 2.6);
+    for (const [m, l] of [[1, 1], [2.76, .25], [5.4, .08]]) { const o = ac.createOscillator(), og = ac.createGain(); o.frequency.value = mtof(n) * m; og.gain.value = l; o.connect(og); og.connect(g); o.start(t); o.stop(t + 2.7); }
+    g.connect(X.out); g.connect(X.dlyIn); g.connect(X.wetS);
+  },
+  lead(X, n, t, lvl = .12) {   // Nachtschicht: Dreieck mit Oktave, Filter fällt, ins Echo
+    const ac = X.ac, o = ac.createOscillator(), o2 = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(), g2 = ac.createGain();
     o.type = "triangle"; o.frequency.value = mtof(n); o2.type = "sine"; o2.frequency.value = mtof(n + 12); g2.gain.value = .3;
     f.type = "lowpass"; f.frequency.setValueAtTime(3200, t); f.frequency.exponentialRampToValueAtTime(700, t + .5);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + 1.1);
-    o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(duck); g.connect(dlyIn); g.connect(wetS);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lvl, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + 1.1);
+    o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(X.duck); g.connect(X.dlyIn); g.connect(X.wetS);
     o.start(t); o2.start(t); o.stop(t + 1.2); o2.stop(t + 1.2);
-  }
-  function play(st, t) {
-    const bar = Math.floor(st / 16) % 32, s = st % 16, ci = Math.floor(bar / 2) % 4, c = CH[ci], half = bar % 2;
-    const tt = t + (s % 2 ? S * SWING : 0);
-    if (s === 0 && !half) pad(c.p, t, S * 32);
-    if (bar >= 2) {
-      if (s === 0) bass(c.b, t, S * 6);
-      if (s === 7) bass(c.b, tt, S * 2);
-      if (s === 10) bass(c.b, t, S * (half ? 3 : 5));
-      if (half && s === 14) bass(c.b + 12, t, S * 2);
+  },
+  voice(X, n, t, dur, lvl = .075) {   // langsame Melodie, wie eine Stimme: weicher Einsatz, spätes Vibrato
+    const ac = X.ac, f = ac.createBiquadFilter(), g = ac.createGain(), vib = ac.createOscillator(), vg = ac.createGain();
+    f.type = "lowpass"; f.frequency.value = 1700; f.Q.value = .5;
+    vib.frequency.value = 5; vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(9, t + Math.min(dur, .9)); vib.connect(vg);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lvl, t + .09); g.gain.setValueAtTime(lvl, t + dur); g.gain.linearRampToValueAtTime(0, t + dur + .7);
+    for (const [type, semi, det] of [["triangle", 0, -6], ["triangle", 0, 6], ["sine", -12, 0]]) {
+      const o = ac.createOscillator(); o.type = type; o.frequency.value = mtof(n + semi); o.detune.value = det; vg.connect(o.detune);
+      o.connect(f); o.start(t); o.stop(t + dur + .8);
     }
-    const drums = bar >= 4 && bar < 28, full = bar >= 8 && bar < 28;
-    if (drums && (s === 0 || s === 10 || (half && s === 7))) kick(t);
-    if (full) {
-      if (s === 4 || s === 12) clap(t);
-      if (s % 4 === 2) hat(tt, half && s === 14, 1);
-      else if (s % 2 && Math.random() < .45) hat(tt, false, .4);
-    }
-    if (bar >= 28 && s % 4 === 2) hat(tt, false, .55);
-    if ((bar >= 12 && bar < 28) || bar >= 30) for (const [ms, n] of MEL[ci]) if (ms === half * 16 + s) lead(n, tt);
+    vib.start(t); vib.stop(t + dur + .8);
+    f.connect(g); g.connect(X.out); g.connect(X.dlyIn); g.connect(X.wetS);
+  },
+};
+// Akkorde in d-Moll: b = Bass (MIDI), p = Flächenstimmen
+const K = {
+  Dm: { b: 38, p: [53, 57, 60, 64] }, Bb: { b: 34, p: [50, 53, 57, 60] }, Gm: { b: 31, p: [53, 57, 58, 62] },
+  Asus: { b: 33, p: [50, 55, 57, 64] }, C: { b: 36, p: [52, 55, 60, 62] }, Am: { b: 33, p: [52, 55, 57, 60] },
+  F: { b: 41, p: [53, 57, 60, 64] },
+};
+const SCENES = [
+  (() => {   // Landing-Track, unverändert seit dem ersten Stand; 32 Takte ab Eintritt, beim Wiederkommen ohne Intro
+    const CH = [{ b: 38, p: [53, 57, 60, 64] }, { b: 34, p: [53, 57, 60, 62] }, { b: 31, p: [53, 57, 58, 62] }, { b: 33, p: [52, 55, 60, 64] }];
+    const MEL = [
+      [[0, 69], [3, 72], [6, 74], [10, 72], [14, 69], [19, 67], [22, 65], [26, 67]],
+      [[0, 65], [3, 69], [6, 72], [10, 74], [14, 72], [19, 69], [24, 67]],
+      [[0, 67], [3, 70], [6, 74], [10, 77], [14, 74], [19, 72], [22, 70], [26, 69]],
+      [[0, 64], [3, 67], [6, 72], [10, 76], [14, 74], [18, 72], [22, 69], [28, 67]],
+    ];
+    return { name: "Nachtschicht", sec: "top", desc: "warme Flächen, Sub, Echo-Melodie", depth: .3, swing: .14, reentry: 8,
+      play(X, st, t, S, lb, tt) {
+        const bar = lb % 32, s = st % 16, ci = Math.floor(bar / 2) % 4, c = CH[ci], half = bar % 2;
+        if (s === 0 && !half) I.pad(X, c.p, t, S * 32, .032);
+        if (bar >= 2) {
+          if (s === 0) I.sub(X, c.b, t, S * 6, .5);
+          if (s === 7) I.sub(X, c.b, tt, S * 2, .5);
+          if (s === 10) I.sub(X, c.b, t, S * (half ? 3 : 5), .5);
+          if (half && s === 14) I.sub(X, c.b + 12, t, S * 2, .5);
+        }
+        const drums = bar >= 4 && bar < 28, full = bar >= 8 && bar < 28;
+        if (drums && (s === 0 || s === 10 || (half && s === 7))) I.kick(X, t);
+        if (full) {
+          if (s === 4 || s === 12) I.clap(X, t, .32);
+          if (s % 4 === 2) I.hat(X, tt, half && s === 14, 1.05);
+          else if (s % 2 && X.rnd() < .45) I.hat(X, tt, false, .42);
+        }
+        if (bar >= 28 && s % 4 === 2) I.hat(X, tt, false, .58);
+        if ((bar >= 12 && bar < 28) || bar >= 30) for (const [ms, n] of MEL[ci]) if (ms === half * 16 + s) I.lead(X, n, tt);
+      } };
+  })(),
+  { name: "Signal", sec: "spiele", desc: "gebrochener Beat, Reibebass, Glocke", depth: .35,
+    play(X, st, t, S, lb) {
+      const bar = Math.floor(st / 16), s = st % 16, c = [K.Dm, K.C, K.Bb, K.Am][Math.floor(bar / 2) % 4], odd = bar % 2;
+      if (s === 0 && !odd) { I.pad(X, c.p, t, S * 32, .02); I.bell(X, c.p[3] + 12, t + S * 2); }
+      if (s === 0) I.grit(X, c.b, t, S * 6, { cut: 380, drive: 3.5, q: 3 });
+      if (s === 10) I.grit(X, c.b, t, S * (odd ? 3 : 5), { cut: 420, drive: 3.5, q: 3 });
+      if (odd && s === 14) I.grit(X, c.b + 12, t, S * 2, { cut: 520, drive: 3.5, q: 3, sub: 0 });
+      if (s === 0 || s === 10 || (odd && s === 7)) I.kick(X, t);
+      if (lb >= 1 && (s === 4 || s === 12)) I.clap(X, t);
+      if (lb >= 1 && s % 4 === 2) I.hat(X, t, false, .75);
+      if (lb >= 2) I.hat(X, t, false, s % 4 === 0 ? .25 : .12);
+    } },
+  { name: "Puls", sec: "systeme", desc: "gerade Bassdrum, pumpende Akkorde", depth: .08,
+    play(X, st, t, S, lb) {
+      const bar = Math.floor(st / 16), s = st % 16, c = [K.Gm, K.Dm, K.Bb, K.C][Math.floor(bar / 2) % 4], odd = bar % 2;
+      if (s === 0 && !odd) I.pump(X, c.p, t, S * 32);
+      if (s === 0) I.sub(X, c.b - 12, t, S * 16, .42);
+      if (s % 4 === 2) I.grit(X, c.b, t, S * 1.7, { cut: 560, drive: 4, q: 4, env: 2.4, sub: 0, lvl: .13 });
+      if (s % 4 === 0) I.kick(X, t);
+      if (s % 4 === 2) I.hat(X, t, true, .5);
+      if (lb >= 1 && (s === 4 || s === 12)) I.rim(X, t, .16);
+      if (lb >= 2 && bar % 4 === 3 && s === 12) I.clap(X, t, .22);
+    } },
+  { name: "Last", sec: "technik", desc: "verzerrter Reese, harte Bassdrum", depth: .3,
+    play(X, st, t, S, lb) {   // dunkelste Szene: Filter öffnet sich über acht Takte, Lücke im achten Takt
+      const bar = Math.floor(st / 16), s = st % 16, c = [K.Dm, K.Dm, K.Bb, K.C][Math.floor(bar / 2) % 4];
+      const open = .5 - .5 * Math.cos(Math.PI * 2 * (bar % 8 + s / 16) / 8), gap = bar % 8 === 7 && s >= 12;
+      if (s === 0 && bar % 2 === 0) I.pad(X, c.p.map((n) => n - 12), t, S * 32, .022);
+      if (s === 0 || s === 8) I.grit(X, c.b, t, S * 6.5, { cut: 200 + open * 700, drive: 6, q: 2.5, det: 19, env: 1.3, lvl: .13, sub: .32 });
+      if (!gap && s % 4 === 0) I.kick(X, t, { hard: true, lvl: .85 });
+      if (lb >= 1 && (s === 4 || s === 12)) { I.clap(X, t, .32); I.snare(X, t); }
+      if (lb >= 1 && !gap) I.hat(X, t, s === 14 && bar % 2 === 1, s % 2 ? .18 : .32);
+    } },
+  { name: "Nachglühen", sec: "maschinenraum", desc: "Halftime, Bass, eine Melodie", depth: .4,
+    play(X, st, t, S, lb) {
+      const bar = Math.floor(st / 16), s = st % 16, ci = Math.floor(bar / 2) % 4, c = [K.Bb, K.F, K.C, K.Dm][ci], odd = bar % 2;
+      if (s === 0 && !odd) { I.pad(X, c.p, t, S * 32, .028); I.grit(X, c.b, t, S * 32 - .05, { cut: 300, drive: 2.6, att: .3, lvl: .12, sub: .36 }); }
+      if (s === 0 || (odd && s === 10)) I.kick(X, t, { lvl: .85 });
+      if (s === 8) I.snare(X, t);
+      if (lb >= 1 && s % 2 === 0) I.hat(X, t, s === 6, s % 4 === 0 ? .3 : .2);
+      if (lb >= 2 && bar % 16 < 8) {   // seufzende Linie über acht Takte, jede zweite Runde
+        const MEL = [[0, 69, 9], [10, 67, 4], [16, 65, 13], [32, 72, 9], [42, 69, 4], [48, 67, 13], [64, 67, 9], [74, 65, 4], [80, 64, 13], [96, 65, 7], [104, 64, 3], [108, 62, 18]];
+        const pos = (bar % 8) * 16 + s;
+        for (const [p, n, d] of MEL) if (p === pos) I.voice(X, n, t, S * d);
+      }
+    } },
+];
+function makePlayer(E) {
+  const S = 60 / BPM / 4, B = S * 16, X = SCENES.map((sc) => makeScene(E, sc.depth));
+  let active = -1, pending = 0;
+  const alive = X.map(() => -1), enter = X.map(() => 0), visits = X.map(() => 0);
+  X.forEach((x, i) => { x.isActive = () => i === active; });
+  // Fahrten selbst mitführen: `param.value` kennt vorausgeplante Rampen nicht (offline gar nicht, live erst beim Abspielen)
+  const at = (p, T) => { const r = p._r; if (!r) return p.value; if (T >= r.t1) return r.v1; if (T <= r.t0) return r.v0;
+    const k = (T - r.t0) / (r.t1 - r.t0); return r.exp ? r.v0 * Math.pow(r.v1 / r.v0, k) : r.v0 + (r.v1 - r.v0) * k; };
+  const ramp = (p, v1, T, dur, exp = false) => {
+    const v0 = Math.max(at(p, T), 1e-4); p.cancelScheduledValues(T); p.setValueAtTime(v0, T);
+    if (exp) p.exponentialRampToValueAtTime(v1, T + dur); else p.linearRampToValueAtTime(v1, T + dur);
+    p._r = { v0, v1, t0: T, t1: T + dur, exp };
+  };
+  function swell(T) {   // Rauschfahne nach unten, markiert den Wechsel
+    const ac = E.ac, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = E.noise; s.loop = true; f.type = "bandpass"; f.Q.value = 1.5;
+    f.frequency.setValueAtTime(6000, T); f.frequency.exponentialRampToValueAtTime(250, T + B);
+    g.gain.setValueAtTime(.07, T); g.gain.linearRampToValueAtTime(0, T + B);
+    s.connect(f); f.connect(g); g.connect(E.out); g.connect(E.verb); s.start(T); s.stop(T + B + .1);
   }
+  function apply(i, T, st) {
+    const first = active < 0;
+    if (!first) {
+      const o = X[active];
+      for (const g of o.fades) ramp(g.gain, 0, T, 2 * B);
+      ramp(o.hp.frequency, 2400, T, 1.5 * B, true);
+      alive[active] = T + 2 * B + .05; swell(T);
+    }
+    const n = X[i];
+    for (const g of n.fades) ramp(g.gain, 1, T, (first ? 1.5 : 1) * B);
+    ramp(n.hp.frequency, 10, T, .5 * B, true);
+    if (!first) { n.lp.frequency._r = { v0: 260, v1: 260, t0: T, t1: T }; ramp(n.lp.frequency, 18000, T, 2 * B, true); }
+    if (alive[i] !== Infinity) { enter[i] = st - (visits[i]++ ? (SCENES[i].reentry || 0) * 16 : 0); }
+    alive[i] = Infinity; active = i;
+  }
+  return {
+    set target(i) { pending = i; }, get active() { return active; },
+    step(st, t) {
+      if (st % 16 === 0 && pending !== active) apply(pending, t, st);
+      X.forEach((x, i) => { if (alive[i] > t) { const sc = SCENES[i]; SCENES[i].play(x, st, t, S, Math.floor((st - enter[i]) / 16), t + (st % 2 ? S * (sc.swing || 0) : 0)); } });
+    },
+    reset(t) {
+      X.forEach((x, i) => { for (const g of x.fades) { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(0, t); g.gain._r = null; } alive[i] = -1; visits[i] = 0; });
+      active = -1;
+    },
+  };
+}
+const sectionNow = () => {   // Abschnitt, der die Bildschirmmitte hält
+  let i = 0; SCENES.forEach((sc, k) => { const el = $(sc.sec); if (el && el.getBoundingClientRect().top < innerHeight * .5) i = k; });
+  return i;
+};
+const music = (() => {
+  let E = null, P = null, on = false, timer = 0, next = 0, step = 0, auto = true, want = 0;
+  const S = 60 / BPM / 4;
   function sched() {
     const ahead = document.hidden ? 1.6 : .15;   // im Hintergrund drosselt der Browser den Takt
-    while (next < ac.currentTime + ahead) { play(step, next); next += S; step++; }
+    while (next < E.ac.currentTime + ahead) { P.step(step, next); next += S; step++; }
   }
   function start() {
-    if (!ac) init();
-    ac.resume();
-    if (!timer) { next = ac.currentTime + .1; step = 0; timer = setInterval(sched, 25); }
-    out.gain.cancelScheduledValues(ac.currentTime); out.gain.setTargetAtTime(.6, ac.currentTime, .6);
+    if (!E) { E = makeEngine(new (window.AudioContext || window.webkitAudioContext)(), true); P = makePlayer(E); }
+    E.ac.resume();
+    if (!timer) { next = E.ac.currentTime + .1; step = 0; P.reset(E.ac.currentTime); if (auto) want = sectionNow(); P.target = want; timer = setInterval(sched, 25); }
+    E.out.gain.cancelScheduledValues(E.ac.currentTime); E.out.gain.setTargetAtTime(.6, E.ac.currentTime, .4);
     on = true;
   }
   function stop() {
-    on = false; out.gain.cancelScheduledValues(ac.currentTime); out.gain.setTargetAtTime(0, ac.currentTime, .25);
-    setTimeout(() => { if (!on) { clearInterval(timer); timer = 0; ac.suspend(); } }, 1200);
+    on = false; E.out.gain.cancelScheduledValues(E.ac.currentTime); E.out.gain.setTargetAtTime(0, E.ac.currentTime, .25);
+    setTimeout(() => { if (!on) { clearInterval(timer); timer = 0; E.ac.suspend(); } }, 1200);
   }
-  return { toggle() { if (on) stop(); else start(); return on; } };
+  function render(plan) {   // Hörprobe ohne Lautsprecher: plan = [[Szene, Takte], …]
+    const bars = plan.reduce((a, p) => a + p[1], 0), sec = bars * 16 * S + 4, sr = 44100;
+    const oc = new OfflineAudioContext(2, Math.ceil(sr * sec), sr), e = makeEngine(oc, false), p = makePlayer(e);
+    let st = 0, t = .05;
+    for (const [sc, n] of plan) for (let k = 0; k < n * 16; k++, st++, t += S) { p.target = sc; p.step(st, t); }
+    return oc.startRendering();
+  }
+  return {
+    toggle() { if (on) stop(); else start(); return on; }, get on() { return on; }, render,
+    follow(i) { if (!auto) return; want = i; if (P) P.target = i; },
+    pick(i) { auto = false; want = (i + SCENES.length) % SCENES.length; if (P) P.target = want; if (!on) start(); return on; },
+    get auto() { return auto; }, set auto(v) { auto = v; if (v) this.follow(sectionNow()); },
+    get scene() { return want; },
+  };
+})();
+(() => {
+  const list = $("tracks");
+  SCENES.forEach((sc, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<button type="button" data-scene="${i}" aria-pressed="false"><span class="no">0${i + 1}</span>` +
+      `<span class="tn">${sc.name}</span><span class="td">${sc.sec === "top" ? "Start" : sc.sec[0].toUpperCase() + sc.sec.slice(1)} · ${sc.desc}</span>` +
+      `<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>`;
+    list.appendChild(li);
+  });
 })();
 const setMusic = (on) => {
+  const sc = SCENES[music.scene], i = music.scene;
+  if (on) { $("player").hidden = false; document.body.classList.add("playing"); }
+  $("pl-name").textContent = sc.name;
+  $("pl-sub").textContent = `0${i + 1} / 0${SCENES.length} · ${music.auto ? "folgt " + (sc.sec === "top" ? "Start" : sc.sec[0].toUpperCase() + sc.sec.slice(1)) : "fest"}`;
+  $("pl-play").textContent = on ? "❚❚" : "▶"; $("pl-play").setAttribute("aria-label", on ? "Pause" : "Abspielen");
+  $("pl-auto").setAttribute("aria-pressed", String(music.auto));
+  $("player").classList.toggle("on", on);
   document.querySelectorAll("[data-music]").forEach((b) => { b.setAttribute("aria-pressed", String(on)); b.classList.toggle("on", on); });
   document.querySelectorAll(".ml").forEach((e) => { e.textContent = on ? "Sound aus" : "Sound an"; });
-  $("audio").textContent = on ? "an · 118 bpm" : "aus";
+  document.querySelectorAll("[data-scene]").forEach((b) => {
+    const a = on && +b.dataset.scene === music.scene; b.classList.toggle("on", a); b.setAttribute("aria-pressed", String(a)); });
+  $("audio").textContent = on ? `${sc.name} · ${BPM} bpm` : "aus";
 };
 document.querySelectorAll("[data-music]").forEach((b) => b.addEventListener("click", () => setMusic(music.toggle())));
+document.querySelectorAll("[data-scene]").forEach((b) => b.addEventListener("click", () => setMusic(music.pick(+b.dataset.scene))));
+$("pl-play").addEventListener("click", () => setMusic(music.toggle()));
+$("pl-prev").addEventListener("click", () => setMusic(music.pick(music.scene - 1)));
+$("pl-next").addEventListener("click", () => setMusic(music.pick(music.scene + 1)));
+$("pl-auto").addEventListener("click", () => { music.auto = !music.auto; setMusic(music.on); });
+{ let last = -1, raf = 0;
+  addEventListener("scroll", () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const i = sectionNow();
+    if (i !== last) { last = i; music.follow(i); } }); }, { passive: true });
+  setInterval(() => { if (music.on) setMusic(true); }, 500); }   // Anzeige folgt dem Wechsel, der erst auf der Taktgrenze passiert
+
+/* --- Daten in Aktion: Trainingslast ---------------------------------- */
+/* Beispieldaten, echte Formeln aus metron (_load_ema_series): ATL = EMA 7 Tage (k = 2/8), CTL = EMA 42 Tage (k = 2/43),
+   TSB = CTL − ATL, Tageslast ≤ 150, 120 Tage Vorlauf wie dort. Die Wochen sind erfunden (Aufbau, Deload, Infekt), der
+   Infekt lässt sich per Klick verschieben. HRV gegen den gleitenden Median der letzten 14 Tage, Schwelle −20 % wie in
+   _ILLNESS_HRV_DROP_PCT. Keine echten Daten von KK. */
+(() => {
+  const N = 90, PRE = 120, SICK_LEN = 8, DELOAD = [21, 28];
+  const C = { atl: "#ff6b5a", ctl: "#7fe3a8", tsb: "#6de8ff" };
+  const MONO = '11px ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+  const rnd = seeded(90210), base = [], noise = [];
+  const WK = [.92, 1, 1.1, .55, 1, 1.08, 1.16, 1.22, 1.12, 1.16, 1.2, 1.22, 1.25];
+  for (let d = 0; d < PRE + N; d++) {
+    const dow = d % 7, day = d - PRE, blk = day < 0 ? 1 : WK[Math.floor(day / 7)];
+    let v;
+    if (dow === 0 || dow === 2 || dow === 4) v = 76 + rnd() * 22;        // Kraft
+    else if (dow === 1 || dow === 5) v = 42 + rnd() * 28;                // Cardio
+    else if (dow === 3) v = 10 + rnd() * 16;                             // Gehen (halb gewichtet)
+    else v = rnd() < .3 ? 18 + rnd() * 20 : 0;                           // Sonntag
+    base.push(Math.min(150, v * blk)); noise.push(rnd());
+  }
+  let sickAt = 58, sickOn = true;
+  function model(at, on) {
+    const load = base.slice();
+    if (on) for (let i = 0; i < SICK_LEN + 7; i++) {
+      const d = PRE + at + i; if (d >= load.length) break;
+      load[d] = i < SICK_LEN ? (noise[d] < .25 ? 6 : 0) : load[d] * (.45 + .08 * (i - SICK_LEN));
+    }
+    const kA = 2 / 8, kC = 2 / 43; let a = 0, c = 0;
+    const out = { load: [], atl: [], ctl: [], tsb: [], hrv: [], hb: [] };
+    for (let d = 0; d < load.length; d++) {
+      a = load[d] * kA + a * (1 - kA); c = load[d] * kC + c * (1 - kC);
+      if (d >= PRE) { out.load.push(load[d]); out.atl.push(a); out.ctl.push(c); out.tsb.push(c - a); }
+    }
+    const hr = [];
+    for (let d = 0; d < PRE + N; d++) {
+      const day = d - PRE;
+      let h = 58 + 4 * Math.sin(d / 9) + (noise[(d * 7) % noise.length] - .5) * 9 - (d > 0 ? load[d - 1] / 40 : 0);
+      if (on && day >= at - 2 && day < at + SICK_LEN) h *= day < at ? .68 : .64;
+      if (on && day >= at + SICK_LEN && day < at + SICK_LEN + 5) h *= .8 + .04 * (day - at - SICK_LEN);
+      hr.push(h);
+    }
+    for (let d = PRE; d < PRE + N; d++) {
+      const w = hr.slice(d - 14, d).sort((x, y) => x - y);
+      out.hrv.push(hr[d]); out.hb.push((w[6] + w[7]) / 2);
+    }
+    return out;
+  }
+  let cur = model(sickAt, sickOn), from = cur, to = cur, t0a = 0, hover = -1;
+  const keys = ["load", "atl", "ctl", "tsb", "hrv", "hb"];
+  const lerp = (p) => { const o = {}; for (const k of keys) o[k] = to[k].map((v, i) => from[k][i] + (v - from[k][i]) * p); return o; };
+
+  const cv = $("loadcv"), wrap = $("loadwrap"), x2 = cv.getContext("2d"), hcv = $("hrvcv"), hx = hcv.getContext("2d"), tip = $("tip");
+  let geo = null;
+  function fit(c, ctx2) {
+    const r = c.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w: r.width, h: r.height };
+  }
+  function line(ctx2, xs, ys, color, w = 1.7) {
+    ctx2.strokeStyle = color; ctx2.lineWidth = w; ctx2.lineJoin = "round"; ctx2.beginPath();
+    ys.forEach((y, i) => (i ? ctx2.lineTo(xs(i), y) : ctx2.moveTo(xs(i), y))); ctx2.stroke();
+  }
+  function band(ctx2, X, from_, to_, top, bot, fill, edge, label) {
+    const xa = X(from_) - (X(1) - X(0)) / 2, xb = X(Math.min(N - 1, to_ - 1)) + (X(1) - X(0)) / 2;
+    ctx2.fillStyle = fill; ctx2.fillRect(xa, top, xb - xa, bot - top);
+    if (edge) {
+      ctx2.strokeStyle = edge; ctx2.setLineDash([3, 4]); ctx2.lineWidth = 1;
+      ctx2.beginPath(); ctx2.moveTo(xa, top); ctx2.lineTo(xa, bot); ctx2.moveTo(xb, top); ctx2.lineTo(xb, bot); ctx2.stroke(); ctx2.setLineDash([]);
+      ctx2.fillStyle = edge; ctx2.fillRect(xa, bot - 3, xb - xa, 3);
+    }
+    ctx2.fillStyle = edge || "rgba(255,255,255,.4)"; ctx2.font = MONO; ctx2.fillText(label, xa + 6, top + 14);
+  }
+  function draw() {
+    const s = cur, { w, h } = fit(cv, x2), L = 38, R = 40, T = 10, B = 24, pw = w - L - R, ph = h - T - B;
+    const X = (i) => L + (i + .5) * pw / N, YL = (v) => T + ph - v / 170 * ph, YR = (v) => T + ph - (v + 50) / 100 * ph;
+    geo = { X, L, pw, w };
+    x2.clearRect(0, 0, w, h);
+    x2.font = MONO; x2.textBaseline = "middle";
+    for (let v = 0; v <= 150; v += 50) {
+      x2.strokeStyle = "rgba(255,255,255,.07)"; x2.lineWidth = 1; x2.beginPath(); x2.moveTo(L, YL(v)); x2.lineTo(L + pw, YL(v)); x2.stroke();
+      x2.fillStyle = "rgba(200,206,225,.45)"; x2.textAlign = "right"; x2.fillText(String(v), L - 8, YL(v));
+    }
+    x2.textAlign = "left"; x2.fillStyle = "rgba(109,232,255,.55)";
+    for (const v of [-40, -20, 0, 20]) x2.fillText((v > 0 ? "+" : "") + v, L + pw + 8, YR(v));
+    x2.setLineDash([2, 5]); x2.strokeStyle = "rgba(109,232,255,.3)"; x2.beginPath(); x2.moveTo(L, YR(0)); x2.lineTo(L + pw, YR(0)); x2.stroke(); x2.setLineDash([]);
+    x2.textAlign = "center"; x2.fillStyle = "rgba(200,206,225,.4)";
+    for (let wk = 0; wk < 13; wk++) {
+      const xx = X(wk * 7);
+      x2.strokeStyle = "rgba(255,255,255,.04)"; x2.beginPath(); x2.moveTo(xx, T); x2.lineTo(xx, T + ph); x2.stroke();
+      if (wk % 2 === 0 || w > 700) x2.fillText("W" + (wk + 1), X(wk * 7 + 3), h - 10);
+    }
+    band(x2, X, DELOAD[0], DELOAD[1], T, T + ph, "rgba(255,255,255,.035)", null, "DELOAD");
+    if (sickOn) band(x2, X, sickAt, sickAt + SICK_LEN, T, T + ph, "rgba(255,107,90,.09)", "rgba(255,107,90,.85)", "INFEKT");
+    const bw = Math.max(1, pw / N * .45);
+    x2.fillStyle = "rgba(255,255,255,.16)";
+    s.load.forEach((v, i) => { const y = YL(v); x2.fillRect(X(i) - bw / 2, y, bw, T + ph - y); });
+    const g = x2.createLinearGradient(0, T, 0, T + ph); g.addColorStop(0, "rgba(127,227,168,.2)"); g.addColorStop(1, "rgba(127,227,168,0)");
+    x2.fillStyle = g; x2.beginPath(); x2.moveTo(X(0), T + ph); s.ctl.forEach((v, i) => x2.lineTo(X(i), YL(v))); x2.lineTo(X(N - 1), T + ph); x2.fill();
+    x2.shadowBlur = 8;
+    x2.shadowColor = C.ctl; line(x2, X, s.ctl.map(YL), C.ctl, 2);
+    x2.shadowColor = C.atl; line(x2, X, s.atl.map(YL), C.atl);
+    x2.shadowColor = C.tsb; line(x2, X, s.tsb.map(YR), C.tsb);
+    x2.shadowBlur = 0;
+    if (sickOn) {   // Marker ① ② ③ an den Stellen, die die Fakten beschreiben
+      const e = Math.min(N - 1, sickAt + SICK_LEN - 1);
+      let iA = sickAt, iT = sickAt;
+      for (let i = sickAt; i <= e; i++) { if (s.atl[i] < s.atl[iA]) iA = i; if (s.tsb[i] > s.tsb[iT]) iT = i; }
+      [[iA, YL(s.atl[iA]), 1], [iT, YR(s.tsb[iT]), 2], [e, YL(s.ctl[e]), 3]].forEach(([i, y, n]) => {
+        x2.fillStyle = "#000"; x2.strokeStyle = "#fff"; x2.lineWidth = 1;
+        x2.beginPath(); x2.arc(X(i), y, 8, 0, 7); x2.fill(); x2.stroke();
+        x2.fillStyle = "#fff"; x2.font = '10px ui-monospace, Menlo, monospace'; x2.textAlign = "center"; x2.fillText(String(n), X(i), y + .5);
+      });
+    }
+    if (hover >= 0) {
+      const xx = X(hover);
+      x2.strokeStyle = "rgba(255,255,255,.5)"; x2.lineWidth = 1; x2.beginPath(); x2.moveTo(xx, T); x2.lineTo(xx, T + ph); x2.stroke();
+      [[YL(s.atl[hover]), C.atl], [YL(s.ctl[hover]), C.ctl], [YR(s.tsb[hover]), C.tsb]].forEach(([y, c]) => {
+        x2.fillStyle = c; x2.beginPath(); x2.arc(xx, y, 3.5, 0, 7); x2.fill(); });
+      const f = (v) => v.toFixed(1).replace(".", ",");
+      const dn = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][(PRE + hover) % 7];
+      tip.innerHTML = `TAG ${hover + 1} · ${dn}\nLast  ${f(s.load[hover])}\n<b style="color:${C.atl}">ATL   ${f(s.atl[hover])}</b>\n<b style="color:${C.ctl}">CTL   ${f(s.ctl[hover])}</b>\n<b style="color:${C.tsb}">TSB   ${s.tsb[hover] > 0 ? "+" : ""}${f(s.tsb[hover])}</b>`;
+      tip.classList.add("on");
+      const tw = tip.offsetWidth; tip.style.left = (xx + 14 + tw > w ? xx - 14 - tw : xx + 14) + "px";
+    } else tip.classList.remove("on");
+    drawHrv(s);
+  }
+  function drawHrv(s) {
+    const { w, h } = fit(hcv, hx), L = 30, R = 8, T = 8, B = 16, pw = w - L - R, ph = h - T - B;
+    const X = (i) => L + (i + .5) * pw / N, Y = (v) => T + ph - (v - 25) / 50 * ph;
+    hx.clearRect(0, 0, w, h); hx.font = MONO; hx.textBaseline = "middle"; hx.textAlign = "right"; hx.fillStyle = "rgba(200,206,225,.45)";
+    for (const v of [30, 50, 70]) { hx.fillText(String(v), L - 6, Y(v)); hx.strokeStyle = "rgba(255,255,255,.06)"; hx.beginPath(); hx.moveTo(L, Y(v)); hx.lineTo(L + pw, Y(v)); hx.stroke(); }
+    if (sickOn) { const xa = X(sickAt) - pw / N / 2, xb = X(Math.min(N - 1, sickAt + SICK_LEN - 1)) + pw / N / 2; hx.fillStyle = "rgba(255,107,90,.09)"; hx.fillRect(xa, T, xb - xa, ph); }
+    hx.setLineDash([4, 4]); line(hx, X, s.hb.map(Y), "rgba(255,255,255,.45)", 1);
+    line(hx, X, s.hb.map((v) => Y(v * .8)), "rgba(255,107,90,.55)", 1); hx.setLineDash([]);
+    line(hx, X, s.hrv.map(Y), "#eef0f6", 1.4);
+    hx.fillStyle = "#ff6b5a";
+    s.hrv.forEach((v, i) => { if (v < s.hb[i] * .8) { hx.beginPath(); hx.arc(X(i), Y(v), 3, 0, 7); hx.fill(); } });
+  }
+  function facts() {
+    const s = to, f = $("facts"), n = $("hrvnote");
+    if (!sickOn) {
+      f.innerHTML = `<li>Ohne Infekt steigt die <b>Fitness (CTL)</b> über die Wochen stetig.</li><li>Die Deload-Woche hebt die <b>Form (TSB)</b> kurz über null.</li><li>Klick in die Kurve, um einen <b>Infekt</b> zu setzen.</li>`;
+      n.textContent = "HRV bleibt im Band, die Frühwarnung schweigt."; return;
+    }
+    const e = Math.min(N - 1, sickAt + SICK_LEN - 1), b0 = Math.max(0, sickAt - 1);
+    let iA = sickAt, iT = sickAt; for (let i = sickAt; i <= e; i++) { if (s.atl[i] < s.atl[iA]) iA = i; if (s.tsb[i] > s.tsb[iT]) iT = i; }
+    const pct = (a, b) => Math.round((b - a) / a * 100), sg = (v) => (v > 0 ? "+" : "") + Math.round(v);
+    f.innerHTML = `<li>Akute Last <b>${pct(s.atl[b0], s.atl[iA])} %</b> in ${iA - b0} Tagen: Die Pause schlägt sofort durch.</li>` +
+      `<li>Die Form springt von <b>${sg(s.tsb[b0])}</b> auf <b>${sg(s.tsb[iT])}</b>: ausgeruht, aber nicht fitter.</li>` +
+      `<li>Die Fitness sinkt nur um <b>${Math.abs(pct(s.ctl[b0], s.ctl[e]))} %</b>, denn 42 Tage Gedächtnis puffern.</li>`;
+    let first = -1; for (let i = Math.max(0, sickAt - 6); i <= e; i++) if (s.hrv[i] < s.hb[i] * .8) { first = i; break; }
+    n.textContent = first < 0 ? "Keine Unterschreitung." : first < sickAt
+      ? `Frühwarnung: HRV unter der Schwelle schon ${sickAt - first} Tage vor dem Infekt.`
+      : "Die HRV fällt mit dem Infekt unter die Schwelle.";
+  }
+  function retarget() {
+    from = cur; to = model(sickAt, sickOn); t0a = performance.now(); facts();
+    if (reduce) { cur = to; draw(); return; }
+    const step = (now) => { const p = Math.min(1, (now - t0a) / 650), e = 1 - Math.pow(1 - p, 3); cur = lerp(e); draw(); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  const dayAt = (ev) => { if (!geo) return -1; const r = cv.getBoundingClientRect(), i = Math.floor((ev.clientX - r.left - geo.L) / geo.pw * N); return i < 0 || i >= N ? -1 : i; };
+  cv.addEventListener("pointermove", (ev) => { hover = dayAt(ev); draw(); });
+  cv.addEventListener("pointerleave", () => { hover = -1; draw(); });
+  cv.addEventListener("click", (ev) => { const i = dayAt(ev); if (i < 0) return; sickAt = Math.max(4, Math.min(N - SICK_LEN, i)); sickOn = true; sync(); retarget(); });
+  const btn = $("sickbtn");
+  const sync = () => { btn.textContent = sickOn ? "Infekt aus" : "Infekt an"; btn.setAttribute("aria-pressed", String(sickOn)); };
+  btn.addEventListener("click", () => { sickOn = !sickOn; sync(); retarget(); });
+  if ("ResizeObserver" in window) new ResizeObserver(() => draw()).observe(wrap);
+  addEventListener("resize", draw);
+  facts(); draw();
+})();
 
 /* --- Landschaft ------------------------------------------------------ */
 /* Drahtgitter über einer Höhenfunktion: weiche Wellen + verstreute Spitzen (wie die Kegel im Avatar). Die Kamera
