@@ -26,7 +26,8 @@
   (Projekte = Karten mit data-node). Neues Projekt = neue Karte; die Spiele beschreibt der Kopf ihrer eigenen index.html.
   Sichtschutz (KK 17.12.): alles unscharf bis zum Code, nur Sichtschutz, kein Zugriffsschutz (Abschnitt „Sichtschutz“ im Skript).
   Gliederung (KK 17.12.): 01 metron als Ersatz für Tracking-Apps; metron ist der Star, ALEX nur der Zugang (Chat-Nachbau mit
-  erfundenen Werten, darunter die Bauweise, metron zuerst),
+  erfundenen Werten in Szenen, dann „Wohin die Daten gehen“, darunter die Bauweise, metron zuerst). Datenschutz ist der Grund
+  für metron (KK 18.12.): Was das Haus verlässt, steht offen da; die Wege folgen ALEX' config.yaml.
   02 EvenGrow als eigenes Hardware-Projekt, 03 Spiele, 04 Technik mit dem Heimrechner, 05 Werkstatt (Logbuch und
   Musikpult; die Arbeitsweise-Karte hat KK am 18.12. gestrichen, sie las sich wie eine Rechtfertigung). Die Musik folgt den
   Abschnitten über SCENES[].sec; die Reihenfolge dort ist die der Abschnitte, ein Abschnitt ohne Szene behält die vorige.
@@ -245,6 +246,33 @@
   @keyframes typing { 50% { opacity: .25; } }
   .chat .when { align-self: center; max-width: none; padding: 4px 0 0; font: 10.5px/1 var(--mono); letter-spacing: .16em;
     text-transform: uppercase; color: var(--faint); }
+  /* Szenen-Reiter, Werkzeugzeile (welches metron-Tool arbeitet) und Sprachnachricht */
+  .chatbox { margin-top: 14px; }
+  .chatbox .chat { margin-top: 0; }
+  .chat-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+  .chat-tabs button { position: relative; overflow: hidden; padding: 7px 10px; border: 1px solid var(--line);
+    font: 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); transition: color .2s, border-color .2s; }
+  .chat-tabs button:hover { color: #fff; }
+  .chat-tabs button[aria-selected="true"] { color: #fff; border-color: var(--line-hi); background: rgba(255,255,255,.06); }
+  .chat-tabs .prog { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #6de8ff; transform-origin: left;
+    transform: scaleX(0); }
+  .chat-tabs button:not([aria-selected="true"]) .prog { display: none; }
+  .chat .tool { align-self: flex-start; max-width: none; padding: 0 2px; font: 11px/1.4 var(--mono); letter-spacing: .05em;
+    color: rgba(109, 232, 255, .78); }
+  .chat .tool::before { content: "→ "; }
+  .chat .tool.run::after { content: " ▍"; animation: typing .7s steps(1) infinite; }
+  .chat .voice { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font: 12px/1.4 var(--mono); }
+  .chat .voice small { flex-basis: 100%; font: 14.5px/1.5 var(--sans); color: #333; }
+  .chat .wave { width: 74px; height: 18px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 18'%3E%3Cg fill='%23000'%3E%3Crect x='0' y='7' width='2' height='4'/%3E%3Crect x='4' y='4' width='2' height='10'/%3E%3Crect x='8' y='1' width='2' height='16'/%3E%3Crect x='12' y='5' width='2' height='8'/%3E%3Crect x='16' y='2' width='2' height='14'/%3E%3Crect x='20' y='6' width='2' height='6'/%3E%3Crect x='24' y='3' width='2' height='12'/%3E%3Crect x='28' y='0' width='2' height='18'/%3E%3Crect x='32' y='5' width='2' height='8'/%3E%3Crect x='36' y='7' width='2' height='4'/%3E%3Crect x='40' y='3' width='2' height='12'/%3E%3Crect x='44' y='6' width='2' height='6'/%3E%3Crect x='48' y='2' width='2' height='14'/%3E%3Crect x='52' y='5' width='2' height='8'/%3E%3Crect x='56' y='7' width='2' height='4'/%3E%3Crect x='60' y='4' width='2' height='10'/%3E%3Crect x='64' y='6' width='2' height='6'/%3E%3Crect x='68' y='7' width='2' height='4'/%3E%3Crect x='72' y='8' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain; }
+  /* Wohin die Daten gehen */
+  .routes > p { max-width: 720px; color: #b7bbc6; }
+  .routes-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px; margin-top: 20px; }
+  .route { margin: 0; border-top: 1px solid var(--line); }
+  .route div { display: grid; grid-template-columns: 11.5em minmax(0, 1fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .route dt { font: 12px/1.6 var(--mono); color: #fff; }
+  .route.home dt::before { content: "● "; color: #7fe3a8; }
+  .route.out dt::before { content: "↗ "; color: #ff8f7d; }
+  .route dd { margin: 0; color: #b5b9c4; font-size: 14.5px; line-height: 1.5; }
   .vs { margin-top: 18px; border-top: 1px solid var(--line); }
   .vs > div { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 10px 0; border-bottom: 1px solid var(--line);
     font-size: 15px; line-height: 1.4; }
@@ -552,6 +580,8 @@
   @media (max-width: 860px) {
     .alex, .local-grid, .grow-grid { grid-template-columns: 1fr; }
     .demo-grid { grid-template-columns: minmax(0, 1fr); }
+    .routes-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .route div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     .grow .feat { grid-template-columns: repeat(2, 1fr); }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .feat.tech { grid-template-columns: repeat(2, 1fr); }
@@ -675,43 +705,76 @@ catch (e) { document.documentElement.classList.add("locked"); }</script>
     <div class="block-head reveal">
       <span class="idx" aria-hidden="true">01</span>
       <span class="tag"><b>METRON</b> // statt tracking-apps</span>
-      <h2 id="metron-h">Tracking ohne App</h2>
-      <p>Kalorienzähler, Trainingslog, Schlaf-App: Jede will Formulare, und keine weiß, was die anderen wissen. metron ersetzt
-        sie: ein eigener Server, der Training, Ernährung und Gesundheitsdaten an einem Ort sammelt, auswertet und daraus fertige
-        Antworten baut. Bedient wird er per Chat über ALEX, meinen Agenten in Telegram. Ich schreibe, was war, als Text,
-        Sprachnachricht oder Barcode, Uhr und iPhone liefern den Rest von selbst. Weil alles an einem Ort liegt, sieht metron
-        Zusammenhänge, die getrennte Apps nicht sehen.</p>
+      <h2 id="metron-h">Tracking ohne Tracker</h2>
+      <p>Kalorienzähler, Trainingslog, Schlaf-App: Die meisten legen Gesundheitsdaten auf die Server ihres Anbieters, und keine
+        weiß, was die anderen wissen. Deshalb nutze ich keine davon. metron ersetzt sie: ein eigener Server bei mir zu Hause,
+        der Training, Ernährung und Gesundheitsdaten an einem Ort sammelt, auswertet und daraus fertige Antworten baut. Bedient
+        wird er per Chat über ALEX, meinen Agenten in Telegram. Ich schreibe, was war, als Text, Sprachnachricht oder Barcode.
+        Uhr und iPhone liefern den Rest von selbst. Weil alles an einem Ort liegt, sieht metron Zusammenhänge, die getrennte
+        Apps nicht sehen.</p>
     </div>
 
     <div class="sys">
       <article class="card demo reveal">
         <div class="card-hud"><span>METRON // ÜBER ALEX IN TELEGRAM</span><span>Beispiel · erfundene Werte</span></div>
         <div class="demo-grid">
-          <ol class="chat" aria-label="Beispiel-Chat mit ALEX, alle Werte erfunden">
-            <li class="me">Haferflocken mit Milch und einer Banane</li>
-            <li class="ax">Frühstück gebucht.<small>Haferflocken 60 g · Milch 200 ml · Banane 120 g</small><small>≈ 430 kcal · 16 g Eiweiß</small></li>
-            <li class="me">Kniebeuge 4×6 mit 90</li>
-            <li class="ax">4 Sätze gebucht, 2,5 kg mehr als beim letzten Mal.<small>Volumen 2.160 kg · das nächste Mal steht im Plan</small></li>
-            <li class="me scan"><i class="bars" aria-hidden="true"></i>Barcode gescannt</li>
-            <li class="ax">Skyr Natur, 150-g-Becher<small>≈ 95 kcal · 17 g Eiweiß je Becher</small><span class="kb"><span>📦 Loggen</span><span>📚 Nur ins Register</span></span></li>
-            <li class="when">am nächsten Morgen · von selbst</li>
-            <li class="ax">Guten Morgen. 7:20 h geschlafen, HRV und Ruhepuls liegen im eigenen Rahmen. Heute ist Oberkörper dran,
-              der Plan liegt bereit.</li>
-          </ol>
+          <div class="chatbox">
+            <div class="chat-tabs" role="tablist" aria-label="Beispiele" hidden></div>
+            <!-- Ohne Skript steht die erste Szene fest da; das Skript „Chat-Nachbau“ spielt alle aus CHATS ab. -->
+            <ol class="chat" id="chat" role="tabpanel" aria-label="Beispiel-Chat mit ALEX, alle Werte erfunden">
+              <li class="me voice"><i class="wave" aria-hidden="true"></i>0:04<small>„Haferflocken mit Milch und einer Banane“</small></li>
+              <li class="tool">metron · log_nutrition</li>
+              <li class="ax">Frühstück gebucht.<small>Haferflocken 60 g · Milch 200 ml · Banane 120 g</small><small>≈ 430 kcal · 16 g Eiweiß</small></li>
+              <li class="me scan"><i class="bars" aria-hidden="true"></i>Barcode gescannt</li>
+              <li class="tool">metron · lookup_food · ohne Sprachmodell</li>
+              <li class="ax">Skyr Natur, 150-g-Becher<small>≈ 95 kcal · 17 g Eiweiß je Becher</small><span class="kb"><span>📦 Loggen</span><span>📚 Nur ins Register</span></span></li>
+              <li class="when">abends · von selbst</li>
+              <li class="tool">metron · day_close</li>
+              <li class="ax">Tagesabschluss: 2.240 kcal gegessen.<small>Eiweiß 158 g · Ziel erreicht</small><small>Bilanz −160 kcal gegen den Verbrauch laut Uhr</small></li>
+            </ol>
+          </div>
           <div>
             <h3>Ein Satz statt eines Formulars</h3>
-            <p>ALEX versteht den Satz und reicht ihn an metron weiter. metron findet das Lebensmittel im Register, rechnet die
-              Menge um, bucht und formuliert die Antwort, ALEX überbringt sie. Bei Kniebeugen kennt metron das letzte Training
-              und plant das nächste danach. Ein Barcode braucht nicht einmal ein Sprachmodell: metron schlägt das Produkt nach,
-              ein Knopf bucht. Morgens und abends meldet sich metron von selbst.</p>
+            <p>ALEX versteht den Satz und reicht ihn an metron weiter. metron sucht, rechnet, bucht und formuliert die Antwort,
+              ALEX überbringt sie. Die graue Zeile im Chat zeigt, welches Werkzeug von metron gerade arbeitet. Ein Barcode
+              braucht nicht einmal ein Sprachmodell: metron schlägt das Produkt nach, ein Knopf bucht. Morgens, abends und
+              montags meldet sich metron von selbst.</p>
             <div class="vs" role="table" aria-label="Tracking-App und metron im Vergleich">
               <div class="vs-h" role="row"><span role="columnheader">STATT</span><span role="columnheader">SO</span></div>
               <div role="row"><s role="cell">Lebensmittel suchen, Gramm tippen</s><span role="cell">ein Satz, eine Sprachnachricht oder ein Barcode</span></div>
               <div role="row"><s role="cell">eine App je Thema</s><span role="cell">ein Chat, eine Datenbank</span></div>
               <div role="row"><s role="cell">Dashboard selbst deuten</s><span role="cell">metron meldet, was auffällt</span></div>
               <div role="row"><s role="cell">Plan von der Stange</s><span role="cell">Plan aus dem letzten Training</span></div>
-              <div role="row"><s role="cell">Daten beim Anbieter</s><span role="cell">Daten zu Hause, Modell auf Wunsch lokal</span></div>
+              <div role="row"><s role="cell">Gesundheitsdaten beim App-Anbieter</s><span role="cell">Datenbank zu Hause, Modell auf Wunsch lokal</span></div>
             </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Wohin die Daten gehen (KK 18.12.): ehrlich, auch was das Haus verlässt. Quelle ist ALEX' config.yaml (stt, auxiliary.vision,
+           model) und der Schaltplan unten; ändert sich dort ein Weg, hier nachziehen. -->
+      <article class="card routes reveal">
+        <div class="card-hud"><span>DATENSCHUTZ // WEGE</span><span>Stand: Dezember 2026</span></div>
+        <h3>Wohin die Daten gehen</h3>
+        <p>Datenschutz ist der Grund, warum es metron gibt. Darum steht hier auch, was das Haus verlässt.</p>
+        <div class="routes-grid">
+          <div>
+            <div class="f-h">BLEIBT ZU HAUSE</div>
+            <dl class="route home">
+              <div><dt>Die Datenbank</dt><dd>Alle Werte liegen in SQLite auf meinem Rechner, ohne Cloud-Konto.</dd></div>
+              <div><dt>Uhr &amp; iPhone</dt><dd>Schlaf, Herzwerte und Aktivität gehen direkt und verschlüsselt durchs private Netz nach Hause.</dd></div>
+              <div><dt>Sprachnachrichten</dt><dd>Ein Whisper-Modell auf dem Heimrechner schreibt sie ab.</dd></div>
+              <div><dt>Bilder</dt><dd>Das selbst gehostete Modell liest sie.</dd></div>
+              <div><dt>Dashboards &amp; Mini-App</dt><dd>Nur im privaten Netz erreichbar.</dd></div>
+            </dl>
+          </div>
+          <div>
+            <div class="f-h">VERLÄSST DAS HAUS</div>
+            <dl class="route out">
+              <div><dt>Der Chat</dt><dd>Liegt bei Telegram, ohne Ende-zu-Ende-Verschlüsselung. Meine Wahl, Signal, Matrix oder SimpleX gingen auch.</dd></div>
+              <div><dt>Das Sprachmodell</dt><dd>Im Standard antwortet ein Cloud-Modell. Es sieht meine Nachricht und metrons Antwort darauf. Mit dem lokalen Modell entfällt das.</dd></div>
+              <div><dt>Barcodes</dt><dd>Nur die Nummer geht an Open Food Facts, um das Produkt nachzuschlagen.</dd></div>
+            </dl>
           </div>
         </div>
       </article>
@@ -755,7 +818,7 @@ HRV       ≥ 20 % unter Baseline         <i>Stützsignal</i></pre>
           <div class="chart small" id="hrvwrap"><canvas id="hrvcv" role="img" aria-label="Diagramm HRV mit Beispieldaten gegen den gleitenden Median der letzten 14 Tage und die Schwelle 20 Prozent darunter."></canvas></div>
           <p class="hrvnote" id="hrvnote"></p>
           <p class="small-print">Atemfrequenz und Handgelenk-Temperatur bekommen keine feste Schwelle, sondern eine aus ihrer
-            eigenen Streuung. Der MAD (mittlere absolute Abweichung vom Median) lässt sich von einzelnen Ausreißern nicht
+            eigenen Streuung. Der MAD (Median der absoluten Abweichungen vom Median) lässt sich von einzelnen Ausreißern nicht
             verbiegen, die Standardabweichung schon.</p>
         </div>
       </div>
@@ -796,8 +859,8 @@ HRV       ≥ 20 % unter Baseline         <i>Stützsignal</i></pre>
           <div><dt>QUALITÄT</dt><dd>Tests vor jedem Commit, eingefrorene Verträge für jede Tool-Antwort. Die Doku wird aus
             dem Code erzeugt.</dd></div>
         </dl>
-        <div class="privacy-note"><b>PRIVAT //</b><span>Die Daten bleiben, wo sie sind. Diese Seite zeigt nur, wie es
-          gebaut ist.</span></div>
+        <div class="privacy-note"><b>PRIVAT //</b><span>Gespeichert wird nur zu Hause. Was trotzdem rausgeht, steht oben
+          unter „Wohin die Daten gehen“.</span></div>
       </article>
 
       <article class="card alex reveal" data-node>
@@ -836,7 +899,8 @@ KANAL: TELEGRAM</figcaption>
               selbst gehosteter Hardware läuft: Qwen als Mixture-of-Experts mit 35 Milliarden Parametern, von denen pro Token
               nur rund 3 Milliarden arbeiten, quantisiert und über llama.cpp ausgeliefert. Erreichbar ist es nur durch ein
               verschlüsseltes privates Netz.</p>
-            <p>Dann landen Gespräche, Trainings- und Gesundheitsdaten bei keinem KI-Anbieter mehr. Umschalten geht je Chat,
+            <p>Dann landen Gespräche, Trainings- und Gesundheitsdaten bei keinem KI-Anbieter mehr, denn Sprache und Bilder bleiben
+              ohnehin zu Hause. Umschalten geht je Chat,
               eine Gruppe läuft schon fest lokal. Ist diese Hardware aus, springt ein Cloud-Modell ein, und der Chat sagt das an.</p>
           </div>
           <div class="switch" aria-hidden="true">
@@ -847,7 +911,7 @@ KANAL: TELEGRAM</figcaption>
               <div><dt>Quantisierung</dt><dd>IQ4_XS</dd></div>
               <div><dt>Server</dt><dd>llama.cpp · OpenAI-API</dd></div>
               <div><dt>Transport</dt><dd>WireGuard (Tailscale)</dd></div>
-              <div><dt>Daten an Anbieter</dt><dd class="hi">0</dd></div>
+              <div><dt>Daten an KI-Anbieter</dt><dd class="hi">0</dd></div>
             </dl>
           </div>
         </div>
@@ -1049,7 +1113,7 @@ Rampe ≤ 10 %/s</pre>
       <div><b>1.000+</b><span>automatische Tests</span></div>
       <div><b>29.000+</b><span>Zeilen Python</span></div>
       <div><b>1.700+</b><span>Commits</span></div>
-      <div><b>900+</b><span>Einträge im Änderungsprotokoll</span></div>
+      <div><b>1.000+</b><span>Einträge im Änderungsprotokoll</span></div>
       <div><b>0</b><span>Tracker</span></div>
     </div>
     <p class="stand">Stand: Dezember 2026</p>
@@ -1741,7 +1805,7 @@ document.querySelectorAll("[data-stem]").forEach((b) => b.addEventListener("clic
 /* Schnappschuss aus den Repos (nur Datum und Projekt je Commit), erzeugt von logbuch.py im Claude-Skill derniesner-web.
    Spalten in LOG.d: Tag seit start, dann je Projekt in der Reihenfolge von LOG.cats. Kennzahlen rechnet die Seite selbst. */
 /* LOGBUCH-DATEN */
-const LOG = {"start":"2026-01-11","stand":"2026-12-18","cats":["evengrow","metron","alex","spiele","sonst"],"d":[[0,3,0,0,0,0],[1,12,0,0,0,0],[2,6,0,0,0,0],[3,4,0,0,0,0],[4,1,0,0,0,0],[5,1,0,0,0,0],[6,1,0,0,0,0],[7,2,0,0,0,0],[8,1,0,0,0,0],[11,1,0,0,0,0],[13,5,0,0,0,0],[139,0,1,0,0,0],[140,0,9,0,0,0],[141,0,9,0,0,0],[142,0,2,9,0,0],[143,0,4,39,0,0],[144,1,7,25,0,0],[145,0,6,26,0,0],[146,0,1,6,0,0],[147,0,0,1,0,0],[148,0,1,2,0,0],[149,0,0,10,0,0],[150,0,3,5,0,0],[153,0,4,16,0,0],[154,0,2,9,0,0],[155,0,0,3,0,0],[157,0,1,5,0,0],[158,0,1,5,0,0],[159,0,1,0,0,0],[163,0,0,2,0,0],[164,0,1,3,0,0],[169,0,1,2,0,0],[170,0,0,1,0,0],[171,0,1,5,0,0],[172,0,0,11,0,0],[173,0,2,5,0,0],[174,0,8,9,0,0],[175,0,7,10,0,0],[176,0,1,6,0,0],[178,0,5,14,0,0],[180,0,6,6,0,0],[181,0,3,7,0,0],[182,0,3,3,0,0],[183,0,1,1,0,0],[184,0,6,11,0,0],[185,0,1,0,0,0],[186,0,1,6,0,0],[187,0,3,14,0,0],[189,0,1,4,0,0],[190,0,0,5,0,0],[191,0,6,15,0,0],[192,0,2,10,0,0],[193,0,0,10,0,0],[194,0,1,9,0,0],[195,0,0,5,0,0],[196,0,2,8,0,0],[197,0,0,6,0,0],[198,0,0,1,0,0],[199,0,0,17,0,0],[200,0,1,5,0,0],[201,0,0,1,0,0],[203,0,1,3,0,0],[205,0,5,11,0,0],[206,0,4,4,0,0],[207,0,1,8,0,1],[208,0,2,2,0,0],[209,0,5,12,0,0],[210,0,4,13,0,0],[218,0,3,8,0,0],[219,0,4,15,0,0],[220,0,6,22,0,0],[221,0,2,5,0,0],[222,0,0,5,0,0],[223,0,8,8,0,0],[225,0,2,4,0,0],[226,0,3,17,0,0],[227,0,2,3,0,0],[228,0,3,7,0,0],[230,0,1,5,0,0],[232,0,0,3,0,0],[233,0,1,1,0,0],[234,0,0,2,0,0],[235,0,2,4,0,0],[236,0,4,5,0,0],[237,0,1,3,0,0],[238,0,2,3,0,0],[239,0,2,3,0,0],[240,0,0,3,0,0],[241,0,1,3,0,0],[242,0,4,13,0,0],[245,0,1,1,0,0],[246,0,3,10,0,0],[247,0,4,12,0,0],[248,0,8,15,0,0],[249,0,0,10,0,0],[250,0,7,27,0,0],[251,0,4,18,0,0],[252,0,0,6,0,0],[253,0,1,11,0,0],[254,0,5,8,0,1],[255,0,4,7,0,0],[256,0,10,14,0,0],[257,0,0,3,0,0],[258,0,0,6,0,0],[259,0,3,10,0,0],[260,0,1,15,0,0],[261,0,4,5,0,0],[262,0,3,6,0,0],[263,0,0,4,0,0],[264,0,8,14,0,0],[265,0,2,6,0,0],[268,0,2,7,0,0],[269,0,0,2,0,0],[270,0,5,12,0,0],[271,0,3,4,0,0],[272,0,2,14,0,0],[273,0,1,8,0,0],[274,0,3,9,0,0],[275,0,5,17,0,0],[276,0,5,25,0,0],[277,0,0,7,0,0],[278,0,5,12,0,0],[279,0,1,8,0,0],[280,0,1,1,0,0],[281,0,2,9,0,0],[282,0,0,3,0,0],[283,0,1,3,0,0],[284,0,8,24,0,0],[285,0,1,6,0,0],[286,0,2,6,0,0],[287,0,0,2,0,0],[291,0,1,7,0,0],[292,0,1,4,0,0],[293,0,3,13,0,0],[294,0,1,12,0,0],[295,0,0,1,0,0],[296,0,4,17,0,0],[297,0,8,10,0,0],[298,0,1,11,0,0],[299,0,0,6,0,0],[302,0,1,5,0,0],[303,0,3,7,0,0],[304,0,1,6,0,0],[305,0,7,13,0,0],[306,0,1,1,0,0],[307,0,2,4,0,0],[308,0,2,3,0,0],[309,0,0,7,0,0],[310,0,0,1,0,0],[311,0,0,1,0,0],[312,0,7,7,0,0],[313,0,5,10,0,0],[314,0,0,5,0,0],[315,0,0,5,0,0],[316,0,1,2,0,0],[317,0,0,4,0,0],[318,0,5,6,0,0],[319,0,6,17,0,0],[320,0,3,10,0,0],[321,0,0,2,0,0],[322,0,1,4,0,0],[323,0,0,2,0,0],[324,0,0,6,0,0],[325,0,1,7,0,0],[327,0,1,6,0,0],[328,0,2,5,0,0],[329,0,3,15,0,0],[330,0,4,4,0,0],[331,0,4,8,0,0],[332,0,13,20,0,0],[333,0,4,7,0,0],[334,0,1,3,0,0],[335,0,0,8,0,0],[337,0,1,5,0,0],[338,0,0,8,2,0],[339,0,4,25,23,0],[340,0,3,26,0,13]]};
+const LOG = {"start":"2026-01-11","stand":"2026-12-18","cats":["evengrow","metron","alex","spiele","sonst"],"d":[[0,3,0,0,0,0],[1,12,0,0,0,0],[2,6,0,0,0,0],[3,4,0,0,0,0],[4,1,0,0,0,0],[5,1,0,0,0,0],[6,1,0,0,0,0],[7,2,0,0,0,0],[8,1,0,0,0,0],[11,1,0,0,0,0],[13,5,0,0,0,0],[139,0,1,0,0,0],[140,0,9,0,0,0],[141,0,9,0,0,0],[142,0,2,9,0,0],[143,0,4,39,0,0],[144,1,7,25,0,0],[145,0,6,26,0,0],[146,0,1,6,0,0],[147,0,0,1,0,0],[148,0,1,2,0,0],[149,0,0,10,0,0],[150,0,3,5,0,0],[153,0,4,16,0,0],[154,0,2,9,0,0],[155,0,0,3,0,0],[157,0,1,5,0,0],[158,0,1,5,0,0],[159,0,1,0,0,0],[163,0,0,2,0,0],[164,0,1,3,0,0],[169,0,1,2,0,0],[170,0,0,1,0,0],[171,0,1,5,0,0],[172,0,0,11,0,0],[173,0,2,5,0,0],[174,0,8,9,0,0],[175,0,7,10,0,0],[176,0,1,6,0,0],[178,0,5,14,0,0],[180,0,6,6,0,0],[181,0,3,7,0,0],[182,0,3,3,0,0],[183,0,1,1,0,0],[184,0,6,11,0,0],[185,0,1,0,0,0],[186,0,1,6,0,0],[187,0,3,14,0,0],[189,0,1,4,0,0],[190,0,0,5,0,0],[191,0,6,15,0,0],[192,0,2,10,0,0],[193,0,0,10,0,0],[194,0,1,9,0,0],[195,0,0,5,0,0],[196,0,2,8,0,0],[197,0,0,6,0,0],[198,0,0,1,0,0],[199,0,0,17,0,0],[200,0,1,5,0,0],[201,0,0,1,0,0],[203,0,1,3,0,0],[205,0,5,11,0,0],[206,0,4,4,0,0],[207,0,1,8,0,1],[208,0,2,2,0,0],[209,0,5,12,0,0],[210,0,4,13,0,0],[218,0,3,8,0,0],[219,0,4,15,0,0],[220,0,6,22,0,0],[221,0,2,5,0,0],[222,0,0,5,0,0],[223,0,8,8,0,0],[225,0,2,4,0,0],[226,0,3,17,0,0],[227,0,2,3,0,0],[228,0,3,7,0,0],[230,0,1,5,0,0],[232,0,0,3,0,0],[233,0,1,1,0,0],[234,0,0,2,0,0],[235,0,2,4,0,0],[236,0,4,5,0,0],[237,0,1,3,0,0],[238,0,2,3,0,0],[239,0,2,3,0,0],[240,0,0,3,0,0],[241,0,1,3,0,0],[242,0,4,13,0,0],[245,0,1,1,0,0],[246,0,3,10,0,0],[247,0,4,12,0,0],[248,0,8,15,0,0],[249,0,0,10,0,0],[250,0,7,27,0,0],[251,0,4,18,0,0],[252,0,0,6,0,0],[253,0,1,11,0,0],[254,0,5,8,0,1],[255,0,4,7,0,0],[256,0,10,14,0,0],[257,0,0,3,0,0],[258,0,0,6,0,0],[259,0,3,10,0,0],[260,0,1,15,0,0],[261,0,4,5,0,0],[262,0,3,6,0,0],[263,0,0,4,0,0],[264,0,8,14,0,0],[265,0,2,6,0,0],[268,0,2,7,0,0],[269,0,0,2,0,0],[270,0,5,12,0,0],[271,0,3,4,0,0],[272,0,2,14,0,0],[273,0,1,8,0,0],[274,0,3,9,0,0],[275,0,5,17,0,0],[276,0,5,25,0,0],[277,0,0,7,0,0],[278,0,5,12,0,0],[279,0,1,8,0,0],[280,0,1,1,0,0],[281,0,2,9,0,0],[282,0,0,3,0,0],[283,0,1,3,0,0],[284,0,8,24,0,0],[285,0,1,6,0,0],[286,0,2,6,0,0],[287,0,0,2,0,0],[291,0,1,7,0,0],[292,0,1,4,0,0],[293,0,3,13,0,0],[294,0,1,12,0,0],[295,0,0,1,0,0],[296,0,4,17,0,0],[297,0,8,10,0,0],[298,0,1,11,0,0],[299,0,0,6,0,0],[302,0,1,5,0,0],[303,0,3,7,0,0],[304,0,1,6,0,0],[305,0,7,13,0,0],[306,0,1,1,0,0],[307,0,2,4,0,0],[308,0,2,3,0,0],[309,0,0,7,0,0],[310,0,0,1,0,0],[311,0,0,1,0,0],[312,0,7,7,0,0],[313,0,5,10,0,0],[314,0,0,5,0,0],[315,0,0,5,0,0],[316,0,1,2,0,0],[317,0,0,4,0,0],[318,0,5,6,0,0],[319,0,6,17,0,0],[320,0,3,10,0,0],[321,0,0,2,0,0],[322,0,1,4,0,0],[323,0,0,2,0,0],[324,0,0,6,0,0],[325,0,1,7,0,0],[327,0,1,6,0,0],[328,0,2,5,0,0],[329,0,3,15,0,0],[330,0,4,4,0,0],[331,0,4,8,0,0],[332,0,13,20,0,0],[333,0,4,7,0,0],[334,0,1,3,0,0],[335,0,0,8,0,0],[337,0,1,5,0,0],[338,0,0,8,2,0],[339,0,4,25,23,0],[340,0,3,26,0,13],[341,0,0,3,0,1]]};
 /* /LOGBUCH-DATEN */
 (() => {
   const grid = $("lg-grid"); if (!grid) return;
@@ -2140,12 +2204,14 @@ $("pl-auto").addEventListener("click", () => { music.auto = !music.auto; setMusi
 (() => {
   const el = $("term"); if (!el) return;
   const de = (v, d = 1) => v.toFixed(d).replace(".", ",");
-  const days = LOG.d.length ? LOG.d[LOG.d.length - 1][0] : 0, total = LOG.d.reduce((a, r) => a + r.slice(1).reduce((x, y) => x + y, 0), 0);
+  // Commits von metron und ALEX zusammen (eine Gruppe wie im Logbuch), nicht die aller Projekte.
+  const ix = ["metron", "alex"].map((c) => LOG.cats.indexOf(c) + 1);
+  const days = LOG.d.length ? LOG.d[LOG.d.length - 1][0] : 0, total = LOG.d.reduce((a, r) => a + ix.reduce((x, i) => x + r[i], 0), 0);
   const berlin = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date());   // JJJJ-MM-TT
   const ago = Math.round((Date.parse(berlin) - Date.parse(LOG.start)) / 864e5) - days;
   const eg = window.egNow && window.egNow();
   const L = [
-    ["#metron", "metron", `online · ${total.toLocaleString("de-DE")} Commits`],
+    ["#metron", "metron", `online · ${total.toLocaleString("de-DE")} Commits mit ALEX`],
     ["#evengrow", "evengrow", eg ? `regelt · ${de(eg.T)} °C · VPD ${de(eg.vpd, 2)}` : "regelt"],
     ["#spiele", "spiele", `bereit · ${document.querySelectorAll("#spiele [data-node]").length} im Browser`],
     ["#werkstatt", "werkstatt", "aktiv · " + (ago <= 0 ? "zuletzt: heute" : ago === 1 ? "zuletzt: gestern" : `zuletzt: vor ${ago} Tagen`)],
@@ -2503,33 +2569,106 @@ addEventListener("scroll", solid, { passive: true }); solid();
   mark();
 })();
 
-/* --- Chat-Nachbau: Nachrichten erscheinen nacheinander, vor jeder Antwort tippt ALEX kurz ----------------------------- */
-/* Einmal, sobald der Chat ins Bild kommt. Ohne Skript, ohne IntersectionObserver oder bei reduzierter Bewegung steht
-   alles sofort da; die Texte stehen immer im DOM. */
+/* --- Chat-Nachbau: Szenen, die zeigen, was metron alles kann (KK 18.12.) ---------------------------------------------- */
+/* Fünf Szenen mit erfundenen Werten; die graue Zeile nennt das metron-Werkzeug, das die Antwort baut (echte Tool-Namen aus
+   der README von metron, Zeitpunkte aus den Cron-Jobs von ALEX). Keine Medikation, keine echten Daten. Die Szenen laufen
+   nacheinander, solange der Chat im Bild ist; ein Reiter springt zu einer Szene. Die Box hält die Höhe der höchsten Szene,
+   damit nichts springt. Ohne Skript steht die erste Szene fest im HTML, bei reduzierter Bewegung stehen die Szenen still. */
 (() => {
-  const chat = document.querySelector(".chat");
-  if (!chat || reduce || !("IntersectionObserver" in window)) return;
-  const items = [...chat.children];
-  chat.classList.add("play");
-  // Die Box behält ihre volle Höhe, solange die Nachrichten erscheinen; sonst springt sie mit jeder Tipp-Blase.
-  const hold = () => { chat.style.minHeight = ""; chat.style.minHeight = chat.offsetHeight + "px"; };
-  const free = () => { chat.style.minHeight = ""; removeEventListener("resize", hold); };
-  const at = (t, f) => setTimeout(f, t);
-  const run = () => {
-    hold(); addEventListener("resize", hold);
-    let t = 150;
-    for (const li of items) {
-      if (li.classList.contains("ax")) {
-        at(t, () => li.classList.add("on", "typing")); t += 1100;
-        at(t, () => li.classList.remove("typing"));
-        const kb = li.querySelector(".kb span");
-        if (kb) { t += 1000; at(t, () => kb.classList.add("on")); }
-        t += 800;
-      } else { at(t, () => li.classList.add("on")); t += li.classList.contains("when") ? 600 : 700; }
-    }
-    at(t, free);
+  const chat = $("chat"), tabs = document.querySelector(".chat-tabs");
+  if (!chat || !tabs) return;
+  const CHATS = [
+    ["Essen", [
+      ["voice", "0:04", "Haferflocken mit Milch und einer Banane"], ["tool", "log_nutrition"],
+      ["ax", "Frühstück gebucht.", ["Haferflocken 60 g · Milch 200 ml · Banane 120 g", "≈ 430 kcal · 16 g Eiweiß"]],
+      ["scan"], ["tool", "lookup_food · ohne Sprachmodell"],
+      ["ax", "Skyr Natur, 150-g-Becher", ["≈ 95 kcal · 17 g Eiweiß je Becher"], ["📦 Loggen", "📚 Nur ins Register"]],
+      ["when", "abends · von selbst"], ["tool", "day_close"],
+      ["ax", "Tagesabschluss: 2.240 kcal gegessen.", ["Eiweiß 158 g · Ziel erreicht", "Bilanz −160 kcal gegen den Verbrauch laut Uhr"]]]],
+    ["Training", [
+      ["me", "Kniebeuge 4×6 mit 90"], ["tool", "add_sets"],
+      ["ax", "4 Sätze gebucht, 2,5 kg mehr als beim letzten Mal.", ["Volumen 2.160 kg"]],
+      ["me", "Wie hat sich die Kniebeuge entwickelt?"], ["tool", "analyze_strength · 90 Tage"],
+      ["ax", "Geschätztes Maximum 108 kg, 7 % mehr als vor 90 Tagen.", ["heute bester Wert · 12 Einheiten im Zeitraum"]],
+      ["when", "montags · von selbst"], ["tool", "analyze_deload"],
+      ["ax", "Sechs Wochen ohne Pause, HRV und Schlaf sinken.", ["Eine Deload-Woche ist fällig."]]]],
+    ["Morgen", [
+      ["when", "morgens · von selbst"], ["tool", "query_health_metrics · Morgen-Check"],
+      ["ax", "Guten Morgen. 6:50 h geschlafen, aber zwei Werte schlagen an.", ["Ruhepuls +6/min · HRV −22 % gegen die eigene Baseline", "Frühzeichen für einen Infekt"]],
+      ["me", "Fühl mich auch schlapp. Trag mal krank ein."], ["tool", "start_illness"],
+      ["ax", "Infekt ab heute eingetragen.", ["Bis er vorbei ist, zeigt der Morgen-Check den Genesungsverlauf statt einer Ampel."]]]],
+    ["Fragen", [
+      ["me", "Schlafe ich besser, wenn ich mehr Schritte mache?"], ["tool", "analyze_correlation · 90 Tage"],
+      ["ax", "Schwach, aber messbar: r = 0,24.", ["88 Tage · 95-%-Intervall 0,03 bis 0,43", "an Tagen mit vielen Schritten etwas mehr Schlaf"]],
+      ["me", "Und das Eiweiß im letzten Monat?"], ["tool", "analyze_nutrition_goal · 30 Tage"],
+      ["ax", "Im Schnitt 1,9 g je kg, an 24 von 27 Tagen erreicht.", ["3 Tage unvollständig gebucht, nicht gewertet"]]]],
+    ["Woche", [
+      ["when", "montags · von selbst"], ["tool", "analyze_weekly_report"],
+      ["ax", "Wochenbericht", ["Training: 4 Einheiten · Volumen +6 % zur Vorwoche", "Eiweiß an 6 von 7 Tagen über dem Ziel",
+        "Schlaf Ø 7:05 h · 20 min mehr als in der Vorwoche", "Bestwert: Bankdrücken 5×5 mit 80"]],
+      ["me", "Und was war schwach?"], ["tool", "analyze_volume_by_muscle"],
+      ["ax", "Ziehen kam zu kurz: 6 Sätze gegen 14 Sätze Drücken.", ["gezählt nach Bewegungsmustern, ohne Aufwärmsätze"]]]],
+  ];
+  const li = (m) => {
+    const e = document.createElement("li"), [k] = m;
+    if (k === "me") { e.className = "me"; e.textContent = m[1]; }
+    else if (k === "voice") { e.className = "me voice"; e.innerHTML = `<i class="wave" aria-hidden="true"></i>${m[1]}<small>„${m[2]}“</small>`; }
+    else if (k === "scan") { e.className = "me scan"; e.innerHTML = `<i class="bars" aria-hidden="true"></i>Barcode gescannt`; }
+    else if (k === "tool") { e.className = "tool"; e.textContent = "metron · " + m[1]; }
+    else if (k === "when") { e.className = "when"; e.textContent = m[1]; }
+    else { e.className = "ax"; e.innerHTML = m[1] + (m[2] || []).map((t) => `<small>${t}</small>`).join("") +
+      (m[3] ? `<span class="kb">${m[3].map((t) => `<span>${t}</span>`).join("")}</span>` : ""); }
+    return e;
   };
-  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); run(); } }, { threshold: .3 });
+  const btns = CHATS.map(([name], i) => {
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "chat");
+    b.innerHTML = `${name}<span class="prog" aria-hidden="true"></span>`; b.addEventListener("click", () => play(i, true)); tabs.appendChild(b); return b;
+  });
+  tabs.hidden = false;
+  // Höhe der höchsten Szene: in einer unsichtbaren Kopie gleicher Breite messen.
+  const fit = () => {
+    const probe = chat.cloneNode(false); probe.removeAttribute("id");
+    probe.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;width:${chat.offsetWidth}px;min-height:0`;
+    chat.parentNode.appendChild(probe); let h = 0;
+    for (const [, msgs] of CHATS) { probe.replaceChildren(...msgs.map(li)); h = Math.max(h, probe.offsetHeight); }
+    probe.remove(); chat.style.minHeight = h + "px";
+  };
+  let timers = [], cur = -1, seen = false, waiting = false;
+  const at = (t, f) => timers.push(setTimeout(f, t));
+  const select = (i) => btns.forEach((b, j) => { b.setAttribute("aria-selected", String(i === j)); b.tabIndex = i === j ? 0 : -1; });
+  function play(i, byHand) {
+    timers.forEach(clearTimeout); timers = []; waiting = false; cur = (i + CHATS.length) % CHATS.length; select(cur);
+    const items = CHATS[cur][1].map(li); chat.replaceChildren(...items);
+    const bar = btns[cur].querySelector(".prog");
+    if (reduce) { items.forEach((e) => e.querySelector(".kb span")?.classList.add("on")); bar.style.transform = "scaleX(1)"; return; }
+    chat.classList.add("play");
+    let t = byHand ? 80 : 250;
+    for (const e of items) {
+      if (e.classList.contains("ax")) {
+        at(t, () => e.classList.add("on", "typing")); t += 900;
+        at(t, () => e.classList.remove("typing"));
+        const kb = e.querySelector(".kb span"); if (kb) { t += 900; at(t, () => kb.classList.add("on")); }
+        t += 900;
+      } else if (e.classList.contains("tool")) {
+        at(t, () => e.classList.add("on", "run")); t += 650; at(t, () => e.classList.remove("run")); t += 200;
+      } else { at(t, () => e.classList.add("on")); t += e.classList.contains("when") ? 650 : 800; }
+    }
+    t += 4200;   // Lesezeit, dann die nächste Szene
+    bar.style.transition = "none"; bar.style.transform = "scaleX(0)"; void bar.offsetWidth;
+    bar.style.transition = `transform ${t}ms linear`; bar.style.transform = "scaleX(1)";
+    at(t, () => { if (seen) play(cur + 1); else waiting = true; });
+  }
+  tabs.addEventListener("keydown", (e) => {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+    e.preventDefault(); play(cur + d, true); btns[cur].focus();
+  });
+  fit(); let ft; addEventListener("resize", () => { clearTimeout(ft); ft = setTimeout(fit, 150); });
+  if (reduce || !("IntersectionObserver" in window)) { seen = true; play(0); return; }
+  select(0);
+  const io = new IntersectionObserver((es) => {
+    seen = es.some((e) => e.isIntersecting);
+    if (seen && (cur < 0 || waiting)) play(cur + 1);
+  }, { threshold: .3 });
   io.observe(chat);
 })();
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 120); });
