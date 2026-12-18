@@ -94,12 +94,13 @@
     white-space: nowrap; }
   .term .row b { font-weight: 700; color: #7dff6b; }
   .term .row span { opacity: .8; overflow: hidden; text-overflow: ellipsis; }
+  .term .row .wake { font-style: normal; font-weight: 700; color: #7dff6b; }
   .term .row:focus-visible { background: var(--g); color: #000; text-shadow: none; }
   .term .row:focus-visible b { color: #000; }
   .term .row:focus-visible span { opacity: 1; }
   @media (hover: hover) {
     .term .row:hover { background: var(--g); color: #000; text-shadow: none; }
-    .term .row:hover b { color: #000; }
+    .term .row:hover b, .term .row:hover .wake { color: #000; }
     .term .row:hover span { opacity: 1; }
   }
   .term .cur { display: inline-block; width: .62em; height: 1.15em; vertical-align: -.22em; background: var(--g);
@@ -191,10 +192,7 @@
     outline: 1px solid var(--line); }
   .avatar figcaption { position: absolute; left: 10px; bottom: 8px; font: 10px/1.5 var(--mono); letter-spacing: .14em;
     color: rgba(235, 240, 255, .7); text-transform: uppercase; text-shadow: 0 0 6px #000; white-space: pre; }
-  .chips { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .card p a { color: #fff; text-decoration-color: var(--line-hi); text-underline-offset: 3px; }
-  .chips li { font: 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #cfd3dd;
-    padding: 8px 10px; border: 1px solid var(--line); background: rgba(255,255,255,.02); }
 
   .flow { list-style: none; margin: 22px 0 8px; padding: 0; display: flex; flex-wrap: wrap; align-items: stretch;
     gap: 0; counter-reset: f; }
@@ -369,8 +367,6 @@
   .mx-stems i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); transition: .2s; }
   .mx-stems button[aria-pressed="false"] { color: var(--faint); border-color: var(--line); }
   .mx-stems button[aria-pressed="false"] i { background: transparent; box-shadow: inset 0 0 0 1px var(--c); }
-  .aside { margin: 18px 0 0; padding: 14px 18px; border: 1px solid var(--line); color: #a9adb8; font-size: 14.5px; line-height: 1.55; }
-  .aside b { color: #fff; font-weight: 400; margin-right: 4px; }
 
   /* Lokales Modell */
   .local { outline-color: var(--line-hi); }
@@ -448,13 +444,14 @@
   .arch.way .wires path { opacity: .22; }
   .arch.way .wires path.lit { opacity: 1; stroke-width: 1.4; }
   .arch .nodes .lit, .arch .nodes .lit rect { stroke: #fff; }
-  .feat.tech { margin-top: 0; grid-template-columns: repeat(5, 1fr); }
+  .feat.tech { margin-top: 0; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }   /* 4 oder 5 Kacheln je Gruppe */
   /* EvenGrow */
   .grow { margin-bottom: 18px; outline-color: rgba(127,227,168,.28); }
   .grow-grid { display: block; }
   .grow-grid > div > p:last-child { max-width: 860px; }
   .grow .motto { font: 14px/1.4 var(--mono); color: var(--acc); letter-spacing: .04em; margin-top: -2px; }
   .grow .feat { grid-template-columns: repeat(3, 1fr); margin-top: 22px; }
+  .feat.six { grid-template-columns: repeat(3, 1fr); }
   .schem-wrap { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 20px; }
   .schem { display: block; width: 100%; height: auto; }
   .schem .slbl .big { font-size: 13px; fill: #fff; letter-spacing: .04em; }
@@ -598,6 +595,7 @@
     .schem .root { stroke-dasharray: 1 1; animation: 12s linear infinite both; }
     .schem .r0 { animation-name: root0; } .schem .r1 { animation-name: root1; } .schem .r2 { animation-name: root2; }
     .schem .rootdot { animation: rootdot 12s linear infinite; }
+    .term .row .wake { animation: wake 1.4s ease-in-out infinite; }
     .arch .spin { animation: spin 2.4s linear infinite; transform-box: view-box; }
     .arch .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     .game .emblem .spin { animation: spin 24s linear infinite; transform-box: fill-box; transform-origin: center; }
@@ -607,6 +605,7 @@
   @keyframes dash { to { stroke-dashoffset: -36; } }
   @keyframes play { from { transform: translateX(0); } to { transform: translateX(128px); } }
   @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes wake { 50% { opacity: .3; } }
   /* Wurzeln: Hauptwurzeln, dann Seitenwurzeln, dann Feinwurzeln; stehen, verblassen, wachsen neu */
   @keyframes root0 { 0% { stroke-dashoffset: 1; opacity: 1; } 25% { stroke-dashoffset: 0; } 88% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
   @keyframes root1 { 0%, 18% { stroke-dashoffset: 1; opacity: 1; } 42% { stroke-dashoffset: 0; } 88% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
@@ -622,7 +621,7 @@
     .demo-grid { grid-template-columns: minmax(0, 1fr); }
     .routes-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
     .route div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-    .grow .feat { grid-template-columns: repeat(2, 1fr); }
+    .grow .feat, .feat.six { grid-template-columns: repeat(2, 1fr); }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .feat.tech { grid-template-columns: repeat(2, 1fr); }
     .lab-grid { grid-template-columns: 1fr; }
@@ -653,7 +652,7 @@
   }
   @media (max-width: 560px) {
     .top nav a { display: none; }
-    .grow .feat, .feat.tech { grid-template-columns: 1fr; }
+    .grow .feat, .feat.tech, .feat.six { grid-template-columns: 1fr; }
     .arch-hint { display: block; }
     .top nav { gap: 14px; }
     .top { flex-wrap: wrap; row-gap: 0; }
@@ -777,8 +776,7 @@ catch (e) { document.documentElement.classList.add("locked"); }</script>
             <h3>Ein Satz statt eines Formulars</h3>
             <p>ALEX versteht den Satz und reicht ihn an metron weiter. metron sucht, rechnet, bucht und formuliert die Antwort,
               ALEX überbringt sie. Die graue Zeile im Chat zeigt, welches Werkzeug von metron gerade arbeitet. Ein Barcode
-              braucht nicht einmal ein Sprachmodell: metron schlägt das Produkt nach, ein Knopf bucht. Morgens, abends und
-              montags meldet sich metron von selbst.</p>
+              braucht nicht einmal ein Sprachmodell: metron schlägt das Produkt nach, ein Knopf bucht.</p>
             <div class="vs" role="table" aria-label="Tracking-App und metron im Vergleich">
               <div class="vs-h" role="row"><span role="columnheader">STATT</span><span role="columnheader">SO</span></div>
               <div role="row"><s role="cell">Lebensmittel suchen, Gramm tippen</s><span role="cell">ein Satz, eine Sprachnachricht oder ein Barcode</span></div>
@@ -886,7 +884,7 @@ HRV       ≥ 20 % unter Baseline         <i>Stützsignal</i></pre>
           <li><small>Agent</small>ALEX</li>
         </ol>
         <p class="flow-side">↳ Grafana liest mit und zeichnet Dashboards, schreibt aber nie.</p>
-        <dl class="feat">
+        <dl class="feat six">
           <div><dt>TRAINING</dt><dd>Sätze, Progression und Bestwerte. Die Trainingslast vergleicht akute mit chronischer
             Belastung.</dd></div>
           <div><dt>ERNÄHRUNG</dt><dd>Lebensmittel-Register mit Aliasen und <span class="nw">Barcode-Suche</span>, Rezepte mit Portionen, eine
@@ -895,8 +893,10 @@ HRV       ≥ 20 % unter Baseline         <i>Stützsignal</i></pre>
             Infekt anbahnt.</dd></div>
           <div><dt>ANTWORTEN</dt><dd>Der Server formuliert die Nachricht selbst, ALEX überbringt sie. So bleiben Zahlen und
             Form verlässlich, egal welches Sprachmodell gerade antwortet.</dd></div>
-          <div><dt>QUALITÄT</dt><dd>Tests vor jedem Commit, eingefrorene Verträge für jede Tool-Antwort. Die Doku wird aus
-            dem Code erzeugt.</dd></div>
+          <div><dt>MELDET SICH SELBST</dt><dd>Morgens Erholung und die Bilanz von gestern, abends der Tagesabschluss, montags
+            der Wochenbericht und, wenn sie fällig ist, die Entlastungswoche.</dd></div>
+          <div><dt>QUALITÄT</dt><dd>Jedes Werkzeug hat einen festen Vertrag, über tausend Tests halten ihn. Wie, steht unter
+            Technik.</dd></div>
         </dl>
         <div class="privacy-note"><b>PRIVAT //</b><span>Gespeichert wird nur zu Hause. Was trotzdem rausgeht, steht oben
           unter „Wohin die Daten gehen“.</span></div>
@@ -915,16 +915,10 @@ KANAL: TELEGRAM</figcaption>
           <p>ALEX ist mein Agent in Telegram und der Weg zu metron. Er versteht Text und Sprache, ruft die passenden Werkzeuge
             auf und überbringt, was metron antwortet. Dazu ist er Coach und Assistent in einem, analytisch und direkt, kein
             Ja-Sager.</p>
-          <p>Telegram ist dabei nur meine Wahl. Hermes spricht auch Signal, Matrix oder SimpleX, und die verschlüsseln Ende zu
-            Ende. Chats mit einem Telegram-Bot sind das nicht, sie liegen auf den Servern von Telegram.</p>
           <p>Das Fundament ist <a href="https://github.com/NousResearch/hermes-agent" rel="noopener noreferrer">Hermes Agent</a>,
             ein Open-Source-Agent von Nous Research. Den Kern lasse ich unangetastet, damit Updates sauber durchlaufen.
             Alles Eigene hängt daneben: Plugins, die jede Antwort und jede Gruppenaktion prüfen, eigene Skills, Zeitpläne
             und eine Persona.</p>
-          <ul class="chips" aria-label="Fähigkeiten">
-            <li>Sprachnachrichten</li><li>Barcode-Scan</li><li>Trainingspläne</li><li>Check-ins</li>
-            <li>Wochenbericht</li><li>Mini-App in Telegram</li><li>Hermes Agent + eigene Plugins</li>
-          </ul>
         </div>
       </article>
 
@@ -1149,11 +1143,11 @@ Rampe ≤ 10 %/s</pre>
     </div>
 
     <div class="stats reveal" aria-label="Kennzahlen, Stand Dezember 2026">
+      <div><b>62</b><span>Werkzeuge in metron</span></div>
       <div><b>1.000+</b><span>automatische Tests</span></div>
       <div><b>29.000+</b><span>Zeilen Python</span></div>
       <div><b>1.800+</b><span>Commits</span></div>
       <div><b>1.000+</b><span>Einträge im Änderungsprotokoll</span></div>
-      <div><b>0</b><span>Tracker</span></div>
     </div>
     <p class="stand">Stand: Dezember 2026</p>
 
@@ -1281,21 +1275,18 @@ Rampe ≤ 10 %/s</pre>
       <h3>Worauf es läuft</h3>
       <p>metron, ALEX und die Mini-App laufen auf einem Rechner bei mir zu Hause, nicht in einem Rechenzentrum: <span class="nw">Windows 11</span> als
         Wirt, Linux in WSL2, jeder Dienst als eigene systemd-Einheit. Prometheus und Grafana in Docker behalten alles im Blick.</p>
-      <p>Aus dem Internet ist keiner dieser Dienste erreichbar. Was von außen kommt, läuft durch ein verschlüsseltes privates
-        Tailnet: die Gesundheitsdaten vom iPhone, die Mini-App, die Dashboards und das lokale Modell. Nur die Chats selbst
-        gehen über Telegram (meine Wahl, siehe ALEX). ALEX holt sie dort selbst ab, dafür muss kein Port offen stehen. Und
-        das Sprachmodell kommt standardmäßig aus der Cloud. Was öffentlich ist, liegt woanders: die
-        Spiele und diese Seite bei GitHub Pages, Koop und Rangliste bei Cloudflare.</p>
+      <p>Aus dem Internet ist keiner dieser Dienste erreichbar, kein Port steht offen. Welche Wege trotzdem nach draußen
+        führen, zeigt der Schaltplan oben. Öffentlich ist nur, was woanders liegt: die Spiele und diese Seite bei GitHub
+        Pages, Koop und Rangliste bei Cloudflare.</p>
     </article>
 
     <p class="f-h grp reveal">METRON &amp; ALEX</p>
     <dl class="feat tech reveal">
       <div><dt>VERTRÄGE STATT HOFFNUNG</dt><dd>Jede Tool-Antwort von metron hat einen eingefrorenen Vertrag. Ändert sich ein
         Feld, schlagen die Tests an. Die Doku entsteht aus dem Code, ein Hook blockt jede Abweichung.</dd></div>
-      <div><dt>SCAN OHNE KI</dt><dd>Barcode rein, Open Food Facts abfragen, fertige Nachricht mit Knöpfen raus. Das geht schneller
-        und billiger als jeder Modellaufruf.</dd></div>
-      <div><dt>HERMES, ERWEITERT</dt><dd>ALEX läuft auf Hermes Agent, der Kern bleibt original. Eigene Plugins prüfen jede
-        Antwort vor dem Versand und jede Aktion aus Gruppenchats, Riskantes geht erst nach einem Knopfdruck durch.</dd></div>
+      <div><dt>BETRIEB</dt><dd>Nachts sichert ein Job die Datenbank. Ein Totmannschalter meldet sich jede Minute nach draußen;
+        verstummt der Rechner, schlägt ein externer Dienst Alarm. Springt ALEX still auf ein Ersatzmodell, kommt eine
+        Nachricht, und sonntags läuft die ganze Testsuite noch einmal.</dd></div>
       <div><dt>SIGNIERT &amp; PRIVAT</dt><dd>Die Mini-App prüft die HMAC-Signatur von Telegram, ist nur im privaten Netz erreichbar
         und kann nur lesen.</dd></div>
       <div><dt>HYGIENE</dt><dd>Ein Secret-Scan läuft vor jedem Commit, ein Doku-Audit jeden Sonntag per Cron. Jede Änderung
@@ -1380,8 +1371,6 @@ Rampe ≤ 10 %/s</pre>
       </div>
     </article>
 
-    <p class="aside reveal" data-node><b>Außerdem</b> ein Musicbot für Discord, in Python geschrieben, als Ersatz für einen
-      alten Java-Bot: Slash-Befehle, Warteschlange, Abstimmung zum Überspringen, Suche auf YouTube und SoundCloud.</p>
   </section>
 </main>
 
@@ -1894,7 +1883,7 @@ document.querySelectorAll("[data-stem]").forEach((b) => b.addEventListener("clic
 /* Schnappschuss aus den Repos (nur Datum und Projekt je Commit), erzeugt von logbuch.py im Claude-Skill derniesner-web.
    Spalten in LOG.d: Tag seit start, dann je Projekt in der Reihenfolge von LOG.cats. Kennzahlen rechnet die Seite selbst. */
 /* LOGBUCH-DATEN */
-const LOG = {"start":"2026-01-11","stand":"2026-12-18","cats":["evengrow","metron","alex","spiele","sonst"],"d":[[0,3,0,0,0,0],[1,12,0,0,0,0],[2,6,0,0,0,0],[3,4,0,0,0,0],[4,1,0,0,0,0],[5,1,0,0,0,0],[6,1,0,0,0,0],[7,2,0,0,0,0],[8,1,0,0,0,0],[11,1,0,0,0,0],[13,5,0,0,0,0],[139,0,1,0,0,0],[140,0,9,0,0,0],[141,0,9,0,0,0],[142,0,2,9,0,0],[143,0,4,39,0,0],[144,1,7,25,0,0],[145,0,6,26,0,0],[146,0,1,6,0,0],[147,0,0,1,0,0],[148,0,1,2,0,0],[149,0,0,10,0,0],[150,0,3,5,0,0],[153,0,4,16,0,0],[154,0,2,9,0,0],[155,0,0,3,0,0],[157,0,1,5,0,0],[158,0,1,5,0,0],[159,0,1,0,0,0],[163,0,0,2,0,0],[164,0,1,3,0,0],[169,0,1,2,0,0],[170,0,0,1,0,0],[171,0,1,5,0,0],[172,0,0,11,0,0],[173,0,2,5,0,0],[174,0,8,9,0,0],[175,0,7,10,0,0],[176,0,1,6,0,0],[178,0,5,14,0,0],[180,0,6,6,0,0],[181,0,3,7,0,0],[182,0,3,3,0,0],[183,0,1,1,0,0],[184,0,6,11,0,0],[185,0,1,0,0,0],[186,0,1,6,0,0],[187,0,3,14,0,0],[189,0,1,4,0,0],[190,0,0,5,0,0],[191,0,6,15,0,0],[192,0,2,10,0,0],[193,0,0,10,0,0],[194,0,1,9,0,0],[195,0,0,5,0,0],[196,0,2,8,0,0],[197,0,0,6,0,0],[198,0,0,1,0,0],[199,0,0,17,0,0],[200,0,1,5,0,0],[201,0,0,1,0,0],[203,0,1,3,0,0],[205,0,5,11,0,0],[206,0,4,4,0,0],[207,0,1,8,0,1],[208,0,2,2,0,0],[209,0,5,12,0,0],[210,0,4,13,0,0],[218,0,3,8,0,0],[219,0,4,15,0,0],[220,0,6,22,0,0],[221,0,2,5,0,0],[222,0,0,5,0,0],[223,0,8,8,0,0],[225,0,2,4,0,0],[226,0,3,17,0,0],[227,0,2,3,0,0],[228,0,3,7,0,0],[230,0,1,5,0,0],[232,0,0,3,0,0],[233,0,1,1,0,0],[234,0,0,2,0,0],[235,0,2,4,0,0],[236,0,4,5,0,0],[237,0,1,3,0,0],[238,0,2,3,0,0],[239,0,2,3,0,0],[240,0,0,3,0,0],[241,0,1,3,0,0],[242,0,4,13,0,0],[245,0,1,1,0,0],[246,0,3,10,0,0],[247,0,4,12,0,0],[248,0,8,15,0,0],[249,0,0,10,0,0],[250,0,7,27,0,0],[251,0,4,18,0,0],[252,0,0,6,0,0],[253,0,1,11,0,0],[254,0,5,8,0,1],[255,0,4,7,0,0],[256,0,10,14,0,0],[257,0,0,3,0,0],[258,0,0,6,0,0],[259,0,3,10,0,0],[260,0,1,15,0,0],[261,0,4,5,0,0],[262,0,3,6,0,0],[263,0,0,4,0,0],[264,0,8,14,0,0],[265,0,2,6,0,0],[268,0,2,7,0,0],[269,0,0,2,0,0],[270,0,5,12,0,0],[271,0,3,4,0,0],[272,0,2,14,0,0],[273,0,1,8,0,0],[274,0,3,9,0,0],[275,0,5,17,0,0],[276,0,5,25,0,0],[277,0,0,7,0,0],[278,0,5,12,0,0],[279,0,1,8,0,0],[280,0,1,1,0,0],[281,0,2,9,0,0],[282,0,0,3,0,0],[283,0,1,3,0,0],[284,0,8,24,0,0],[285,0,1,6,0,0],[286,0,2,6,0,0],[287,0,0,2,0,0],[291,0,1,7,0,0],[292,0,1,4,0,0],[293,0,3,13,0,0],[294,0,1,12,0,0],[295,0,0,1,0,0],[296,0,4,17,0,0],[297,0,8,10,0,0],[298,0,1,11,0,0],[299,0,0,6,0,0],[302,0,1,5,0,0],[303,0,3,7,0,0],[304,0,1,6,0,0],[305,0,7,13,0,0],[306,0,1,1,0,0],[307,0,2,4,0,0],[308,0,2,3,0,0],[309,0,0,7,0,0],[310,0,0,1,0,0],[311,0,0,1,0,0],[312,0,7,7,0,0],[313,0,5,10,0,0],[314,0,0,5,0,0],[315,0,0,5,0,0],[316,0,1,2,0,0],[317,0,0,4,0,0],[318,0,5,6,0,0],[319,0,6,17,0,0],[320,0,3,10,0,0],[321,0,0,2,0,0],[322,0,1,4,0,0],[323,0,0,2,0,0],[324,0,0,6,0,0],[325,0,1,7,0,0],[327,0,1,6,0,0],[328,0,2,5,0,0],[329,0,3,15,0,0],[330,0,4,4,0,0],[331,0,4,8,0,0],[332,0,13,20,0,0],[333,0,4,7,0,0],[334,0,1,3,0,0],[335,0,0,8,0,0],[337,0,1,5,0,0],[338,0,0,8,2,0],[339,0,4,25,23,0],[340,0,3,26,0,13],[341,0,0,6,0,4]]};
+const LOG = {"start":"2026-01-11","stand":"2026-12-18","cats":["evengrow","metron","alex","spiele","sonst"],"d":[[0,3,0,0,0,0],[1,12,0,0,0,0],[2,6,0,0,0,0],[3,4,0,0,0,0],[4,1,0,0,0,0],[5,1,0,0,0,0],[6,1,0,0,0,0],[7,2,0,0,0,0],[8,1,0,0,0,0],[11,1,0,0,0,0],[13,5,0,0,0,0],[139,0,1,0,0,0],[140,0,9,0,0,0],[141,0,9,0,0,0],[142,0,2,9,0,0],[143,0,4,39,0,0],[144,1,7,25,0,0],[145,0,6,26,0,0],[146,0,1,6,0,0],[147,0,0,1,0,0],[148,0,1,2,0,0],[149,0,0,10,0,0],[150,0,3,5,0,0],[153,0,4,16,0,0],[154,0,2,9,0,0],[155,0,0,3,0,0],[157,0,1,5,0,0],[158,0,1,5,0,0],[159,0,1,0,0,0],[163,0,0,2,0,0],[164,0,1,3,0,0],[169,0,1,2,0,0],[170,0,0,1,0,0],[171,0,1,5,0,0],[172,0,0,11,0,0],[173,0,2,5,0,0],[174,0,8,9,0,0],[175,0,7,10,0,0],[176,0,1,6,0,0],[178,0,5,14,0,0],[180,0,6,6,0,0],[181,0,3,7,0,0],[182,0,3,3,0,0],[183,0,1,1,0,0],[184,0,6,11,0,0],[185,0,1,0,0,0],[186,0,1,6,0,0],[187,0,3,14,0,0],[189,0,1,4,0,0],[190,0,0,5,0,0],[191,0,6,15,0,0],[192,0,2,10,0,0],[193,0,0,10,0,0],[194,0,1,9,0,0],[195,0,0,5,0,0],[196,0,2,8,0,0],[197,0,0,6,0,0],[198,0,0,1,0,0],[199,0,0,17,0,0],[200,0,1,5,0,0],[201,0,0,1,0,0],[203,0,1,3,0,0],[205,0,5,11,0,0],[206,0,4,4,0,0],[207,0,1,8,0,1],[208,0,2,2,0,0],[209,0,5,12,0,0],[210,0,4,13,0,0],[218,0,3,8,0,0],[219,0,4,15,0,0],[220,0,6,22,0,0],[221,0,2,5,0,0],[222,0,0,5,0,0],[223,0,8,8,0,0],[225,0,2,4,0,0],[226,0,3,17,0,0],[227,0,2,3,0,0],[228,0,3,7,0,0],[230,0,1,5,0,0],[232,0,0,3,0,0],[233,0,1,1,0,0],[234,0,0,2,0,0],[235,0,2,4,0,0],[236,0,4,5,0,0],[237,0,1,3,0,0],[238,0,2,3,0,0],[239,0,2,3,0,0],[240,0,0,3,0,0],[241,0,1,3,0,0],[242,0,4,13,0,0],[245,0,1,1,0,0],[246,0,3,10,0,0],[247,0,4,12,0,0],[248,0,8,15,0,0],[249,0,0,10,0,0],[250,0,7,27,0,0],[251,0,4,18,0,0],[252,0,0,6,0,0],[253,0,1,11,0,0],[254,0,5,8,0,1],[255,0,4,7,0,0],[256,0,10,14,0,0],[257,0,0,3,0,0],[258,0,0,6,0,0],[259,0,3,10,0,0],[260,0,1,15,0,0],[261,0,4,5,0,0],[262,0,3,6,0,0],[263,0,0,4,0,0],[264,0,8,14,0,0],[265,0,2,6,0,0],[268,0,2,7,0,0],[269,0,0,2,0,0],[270,0,5,12,0,0],[271,0,3,4,0,0],[272,0,2,14,0,0],[273,0,1,8,0,0],[274,0,3,9,0,0],[275,0,5,17,0,0],[276,0,5,25,0,0],[277,0,0,7,0,0],[278,0,5,12,0,0],[279,0,1,8,0,0],[280,0,1,1,0,0],[281,0,2,9,0,0],[282,0,0,3,0,0],[283,0,1,3,0,0],[284,0,8,24,0,0],[285,0,1,6,0,0],[286,0,2,6,0,0],[287,0,0,2,0,0],[291,0,1,7,0,0],[292,0,1,4,0,0],[293,0,3,13,0,0],[294,0,1,12,0,0],[295,0,0,1,0,0],[296,0,4,17,0,0],[297,0,8,10,0,0],[298,0,1,11,0,0],[299,0,0,6,0,0],[302,0,1,5,0,0],[303,0,3,7,0,0],[304,0,1,6,0,0],[305,0,7,13,0,0],[306,0,1,1,0,0],[307,0,2,4,0,0],[308,0,2,3,0,0],[309,0,0,7,0,0],[310,0,0,1,0,0],[311,0,0,1,0,0],[312,0,7,7,0,0],[313,0,5,10,0,0],[314,0,0,5,0,0],[315,0,0,5,0,0],[316,0,1,2,0,0],[317,0,0,4,0,0],[318,0,5,6,0,0],[319,0,6,17,0,0],[320,0,3,10,0,0],[321,0,0,2,0,0],[322,0,1,4,0,0],[323,0,0,2,0,0],[324,0,0,6,0,0],[325,0,1,7,0,0],[327,0,1,6,0,0],[328,0,2,5,0,0],[329,0,3,15,0,0],[330,0,4,4,0,0],[331,0,4,8,0,0],[332,0,13,20,0,0],[333,0,4,7,0,0],[334,0,1,3,0,0],[335,0,0,8,0,0],[337,0,1,5,0,0],[338,0,0,8,2,0],[339,0,4,25,23,0],[340,0,3,26,0,13],[341,0,0,7,0,5]]};
 /* /LOGBUCH-DATEN */
 (() => {
   const grid = $("lg-grid"); if (!grid) return;
@@ -2290,23 +2279,30 @@ $("pl-auto").addEventListener("click", () => { music.auto = !music.auto; setMusi
     ["#evengrow", "evengrow", eg ? `regelt · ${de(eg.T)} °C · VPD ${de(eg.vpd, 2)}` : "regelt"],
     ["#spiele", "spiele", `bereit · ${document.querySelectorAll("#spiele [data-node]").length} im Browser`],
     ["#werkstatt", "werkstatt", "aktiv · " + (ago <= 0 ? "zuletzt: heute" : ago === 1 ? "zuletzt: gestern" : `zuletzt: vor ${ago} Tagen`)],
-    [null, "niko", "schläft"],
+    [null, "niko", "schläft", "weck mich!"],
   ];
   const cmd = "status --all", PS = "gast@derniesner ~ %";
   el.innerHTML = `<div class="bar" aria-hidden="true">derniesner.de — -zsh — 80×24</div><div class="body">` +
     `<div class="cmd">${PS} <span id="t-cmd"></span><span class="cur" id="t-cur"></span></div></div>`;
   const body = el.querySelector(".body");
-  const rows = L.map(([href, name, txt]) => {
+  const rows = L.map(([href, name, txt, hint]) => {
     const a = document.createElement(href ? "a" : "button"); a.className = "row"; a.style.visibility = "hidden";
     if (href) a.href = href; else { a.type = "button"; a.dataset.niko = ""; a.setAttribute("aria-label", "Niko wecken"); }
-    a.innerHTML = `<b>${name}</b><span></span>`; a.dataset.t = txt; body.appendChild(a); return a;
+    a.innerHTML = `<b>${name}</b><span></span>`; a.dataset.t = txt; if (hint) a.dataset.h = hint; body.appendChild(a); return a;
   });
   const end = document.createElement("div"); end.className = "cmd"; end.textContent = PS + " "; end.style.visibility = "hidden"; body.appendChild(end);
   const nrow = rows[rows.length - 1];
-  window.termNiko = (txt) => { nrow.dataset.t = txt; if (nrow.dataset.done) nrow.querySelector("span").textContent = txt; };
+  // Zustand plus Hinweis, der pulsiert (KK 18.12.: „weck mich!“ in Grün); wach heißt der Hinweis, dass Niko apportiert
+  const fill = (a) => { const sp = a.querySelector("span"); sp.textContent = a.dataset.t;
+    if (a.dataset.h) { sp.append(" · "); const i = document.createElement("i"); i.className = "wake"; i.textContent = a.dataset.h; sp.append(i); } };
+  window.termNiko = (txt, hint) => {
+    nrow.dataset.t = txt; if (hint) nrow.dataset.h = hint; else delete nrow.dataset.h;
+    nrow.setAttribute("aria-label", txt === "schläft" ? "Niko wecken" : "Niko schlafen schicken");
+    if (nrow.dataset.done) fill(nrow);
+  };
   nrow.addEventListener("click", () => (niko.awake ? nikoSleep() : nikoPoke()));
   const show = (a) => { a.style.visibility = ""; };
-  const done = (a) => { a.dataset.done = 1; a.querySelector("span").textContent = a.dataset.t; };
+  const done = (a) => { a.dataset.done = 1; fill(a); };
   if (reduce) { $("t-cmd").textContent = cmd; rows.forEach((a) => { show(a); done(a); }); show(end); end.appendChild($("t-cur")); return; }
   let i = 0; const cur = $("t-cur");
   const typeCmd = () => { $("t-cmd").textContent = cmd.slice(0, ++i); if (i < cmd.length) setTimeout(typeCmd, 55 + Math.random() * 60); else setTimeout(lines, 380); };
@@ -2508,17 +2504,24 @@ function drawHisto(t) {
 /* KKs Hund liegt auf der Landschaft selbst: feste Tiefe vor der Kamera, Höhe aus height() wie die Gitterpunkte. Schwarzer
    Labrador-Schäferhund-Mix, ein Steh- und ein Schlappohr, braunes Halsband. Er schläft, bis man ihn weckt (Zeile „niko“
    im Terminal, die ihn auch wieder schlafen schickt, oder ihn antippen). Wach folgt er dem Zeiger und klettert auf dessen Buckel, ohne Zeiger streunt er; nach
-   NAP Sekunden ohne Zuwendung legt er sich wieder schlafen. Nur im oberen Teil der Seite sichtbar. */
+   NAP Sekunden ohne Zuwendung legt er sich wieder schlafen. Nur im oberen Teil der Seite sichtbar.
+   Knochen (KK-Idee 18.12.): Ein Tipp aufs Gitter wirft einen Knochen an die Stelle. Niko wacht auf, rennt hin, schnüffelt,
+   trägt ihn dahin zurück, wo er beim Wurf stand, und legt ihn dort ab; der abgelegte Knochen verblasst. Die Terminal-
+   Zeile sagt dazu, was man tun kann. Bei reduzierter Bewegung gibt es keinen Knochen. */
 const NAP = 45;
-const niko = { x: null, tx: 0, dir: 1, st: "lie", awake: false, since: 0, next: 0, jump: -9, heart: -9, poked: -99, zN: 12, k: 4, sx: 0, sy: 0 };
+const niko = { x: null, tx: 0, dir: 1, st: "lie", awake: false, since: 0, next: 0, jump: -9, heart: -9, poked: -99, zN: 12, k: 4, sx: 0, sy: 0,
+  carry: false, carryT: 0, home: 0 };
+let bone = null;   // { sx, sy, x, from, t0, st: "fly" | "lie", pick, dropped, since }
+const nikoHint = () => (W < 700 ? "tipp aufs Gitter!" : "tipp aufs Gitter, ich hol's!");   // Handy: Zeile ist schmal
 function nikoSleep() {
-  niko.awake = false; niko.st = "lie"; niko.tx = niko.x; window.termNiko && window.termNiko("schläft");
+  if (niko.carry) { niko.carry = false; bone = { x: niko.x, st: "lie", dropped: true, since: (performance.now() - t0) / 1000 }; }
+  niko.awake = false; niko.st = "lie"; niko.tx = niko.x; window.termNiko && window.termNiko("schläft", "weck mich!");
   if (reduce) render(performance.now());
 }
 function nikoPoke() {   // wecken; ist er schon wach: Sprung und Herz
   const t = reduce ? -5 : (performance.now() - t0) / 1000;   // Standbild: wach, ohne Sprung
   niko.jump = t; niko.heart = t; niko.poked = t; niko.st = "stand"; niko.since = t; niko.next = t + 1.2;
-  if (!niko.awake) { niko.awake = true; window.termNiko && window.termNiko("wach"); }
+  if (!niko.awake) { niko.awake = true; window.termNiko && window.termNiko("wach", reduce ? "" : nikoHint()); }
   if (reduce) render(performance.now());
 }
 const nsp = document.createElement("canvas"); nsp.width = 28; nsp.height = 20;
@@ -2544,7 +2547,9 @@ function nikoSprite(t) {
     p(18, hy + 1, 1, 1, C.eye); p(16, hy - 2, 2, 2, C.dog); p(16, hy - 3, 1, 1, C.L); p(17, hy - 2, 1, 1, C.L);
     const fe = move && !ph ? 1 : 0; p(17, hy + 1 + fe, 2, 3, C.ear); p(17, hy + 1 + fe, 1, 3, C.L);
     p(15, 4 + (niko.st === "sniff" ? 1 : 0), 2, 1, C.col);
-    if (move) p(21, hy + 4, 1, 2, C.tng);
+    if (move && !niko.carry) p(21, hy + 4, 1, 2, C.tng);   // mit Knochen im Maul keine Zunge
+    if (niko.carry) { const by = hy + 4, B = "#e9e3d3";
+      p(19, by, 1, 1, B); p(24, by, 1, 1, B); p(19, by + 1, 6, 1, B); p(19, by + 2, 1, 1, B); p(24, by + 2, 1, 1, B); }
   };
   g.save(); for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1]]) { g.translate(dx, dy); draw(C.rim); g.translate(-dx, -dy); } g.restore();
   draw(null);
@@ -2559,25 +2564,58 @@ function drawNiko(t, dt) {
   const yWant = Math.min(H - 12, cb + 16 * k + (W < 700 ? 8 : 18)), lo = 50, hi = W - 50;
   if (niko.x === null) niko.x = niko.tx = W < 700 ? W * .3 : W / 2 - Math.min(340, W * .26);
   if (niko.awake && t - niko.poked > NAP) nikoSleep();
+  const chase = niko.awake && bone && !bone.dropped;
   if (!niko.awake) niko.tx = niko.x;
+  else if (chase) niko.tx = bone.x;
+  else if (niko.carry) niko.tx = niko.home;
   else if (bump.user) niko.tx = bump.sx;
   else if (t > niko.next) { niko.tx = W / 2 + (Math.random() * 2 - 1) * (W / 2 - lo) * .85; niko.next = t + 4 + Math.random() * 5; }
   niko.tx = Math.max(lo, Math.min(hi, niko.tx)); niko.x = Math.max(lo, Math.min(hi, niko.x));
-  const dx = niko.tx - niko.x, v = W < 700 ? 110 : 170;   // Pixel je Sekunde
+  const dx = niko.tx - niko.x, v = (W < 700 ? 110 : 170) * (chase || niko.carry ? 1.9 : 1);   // Pixel je Sekunde
   if (Math.abs(dx) > 14) { niko.x += Math.sign(dx) * Math.min(Math.abs(dx), v * dt); niko.dir = Math.sign(dx); if (niko.st !== "trot") { niko.st = "trot"; niko.since = t; } }
   else if (!niko.awake) niko.st = "lie";
   else if (niko.st === "trot") { niko.st = Math.random() < .4 ? "sniff" : "stand"; niko.since = t; }
   else if (niko.st === "sniff" && t - niko.since > 1.6) { niko.st = "stand"; niko.since = t; }
-  let z = CAM_H * F / Math.max(20, yWant - HOR), hgt = 0;
-  for (let it = 0; it < 5; it++) {
-    hgt = height(camX + (niko.x - W / 2) * z / F, camZ + z, t);
-    z = Math.min(zFar * .7, Math.max(zNear * .6, (CAM_H - hgt) * F / Math.max(20, yWant - HOR)));
+  // Knochen: landen, aufheben, zurückbringen, ablegen
+  if (bone && bone.st === "fly" && t - bone.t0 >= .7) { bone.st = "lie"; bone.since = t; if (!niko.awake) nikoPoke(); }
+  if (chase && bone.st === "lie" && Math.abs(bone.x - niko.x) <= 16) {
+    if (!bone.pick) { bone.pick = t; niko.st = "sniff"; niko.since = t; }
+    else if (t - bone.pick > .45) {
+      niko.home = Math.abs(bone.from - niko.x) > 150 ? bone.from : niko.x + (niko.x < W / 2 ? 260 : -260);
+      bone = null; niko.carry = true; niko.carryT = t; niko.poked = t; niko.st = "stand"; niko.since = t;
+      window.termNiko && window.termNiko("bringt den Knochen");
+    }
+  } else if (niko.carry && Math.abs(dx) <= 14 && t - niko.carryT > .8) {
+    niko.carry = false; niko.poked = t; niko.heart = t; niko.jump = t;
+    bone = { x: niko.x + niko.dir * 16 * k, st: "lie", dropped: true, since: t };
+    window.termNiko && window.termNiko("wach", nikoHint());
   }
-  const X = niko.x, base = Math.max(cb + 16 * k, Math.min(H - 4, HOR + (CAM_H - hgt) * F / z));
+  if (bone && bone.dropped && t - bone.since > 6) bone = null;
+  // Boden an einer Bildschirm-x: die Tiefe, an der die Oberfläche dort knapp unter den Knöpfen im Bild liegt
+  const groundAt = (gx) => {
+    let z = CAM_H * F / Math.max(20, yWant - HOR), hgt = 0;
+    for (let it = 0; it < 5; it++) {
+      hgt = height(camX + (gx - W / 2) * z / F, camZ + z, t);
+      z = Math.min(zFar * .7, Math.max(zNear * .6, (CAM_H - hgt) * F / Math.max(20, yWant - HOR)));
+    }
+    return Math.max(cb + 16 * k, Math.min(H - 4, HOR + (CAM_H - hgt) * F / z));
+  };
+  const X = niko.x, base = groundAt(X);
   let Y = base;
   const jt = t - niko.jump; if (jt < .45) Y -= Math.sin(jt / .45 * Math.PI) * 9 * k;
   niko.sx = X; niko.sy = Y;
   nikoSprite(t);
+  if (bone) {
+    const gy = groundAt(bone.x); let bx = bone.x, by = gy - 1.5 * k, rot = 0, a = fadeOut;
+    if (bone.st === "fly") { const q = Math.min(1, (t - bone.t0) / .7);
+      bx = bone.sx + (bone.x - bone.sx) * q; by = bone.sy + (gy - 1.5 * k - bone.sy) * q * q - Math.sin(q * Math.PI) * 40; rot = q * Math.PI * 3; }
+    else if (bone.dropped) a *= Math.min(1, Math.max(0, (6 - (t - bone.since)) / 1.5));
+    ctx.save(); ctx.globalAlpha = a;
+    if (bone.st === "lie") { ctx.fillStyle = "rgba(0,0,0,.5)"; ctx.beginPath(); ctx.ellipse(bx, gy + k * .5, 5 * k, 1.2 * k, 0, 0, 7); ctx.fill(); }
+    ctx.translate(Math.round(bx), Math.round(by)); ctx.rotate(rot); ctx.fillStyle = "#e9e3d3";
+    [[0, 0, 2], [6, 0, 2], [1, 1, 6], [0, 2, 2], [6, 2, 2]].forEach(([c, r, w]) => ctx.fillRect((c - 4) * k, (r - 1.5) * k, w * k, k));
+    ctx.restore();
+  }
   ctx.save(); ctx.globalAlpha = fadeOut;
   ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.beginPath(); ctx.ellipse(X, base + k, 11 * k, 2.2 * k, 0, 0, 7); ctx.fill();
   ctx.imageSmoothingEnabled = false; ctx.translate(Math.round(X), Math.round(Y));
@@ -2601,6 +2639,20 @@ addEventListener("pointerdown", (e) => {
   if (e.target.closest("a, button, input, .card, .term")) return;
   const k = niko.k; if (Math.abs(e.clientX - niko.sx) < 14 * k && e.clientY > niko.sy - 20 * k && e.clientY < niko.sy + 4 * k) nikoPoke();
 }, { passive: true });
+// Werfen per Tipp: kurzer Druck ohne Bewegung. Kein click, denn iOS schickt click auf nicht klickbaren Flächen nicht bis
+// zum window; beim Scrollen kommt statt pointerup ein pointercancel, dann fliegt nichts.
+let tapAt = null;
+addEventListener("pointerdown", (e) => { tapAt = { x: e.clientX, y: e.clientY, t: performance.now() }; }, { passive: true });
+addEventListener("pointercancel", () => { tapAt = null; }, { passive: true });
+addEventListener("pointerup", (e) => {
+  const d = tapAt; tapAt = null;
+  if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10 || performance.now() - d.t > 600) return;
+  if (reduce || scrollY > H * .35 || e.target.closest("a, button, input, label, select, .card, .term, .top")) return;
+  const k = niko.k; if (Math.abs(e.clientX - niko.sx) < 14 * k && e.clientY > niko.sy - 20 * k && e.clientY < niko.sy + 4 * k) return;
+  const t = (performance.now() - t0) / 1000;
+  bone = { sx: e.clientX, sy: e.clientY, x: Math.max(50, Math.min(W - 50, e.clientX)), from: niko.x, t0: t, st: "fly" };
+  if (niko.carry) { niko.carry = false; }
+});
 // Taktung: misst die Zeichenzeit und vergröbert das Gitter, wenn ein Gerät nicht hinterherkommt
 let last = performance.now(), cost = 0, costN = 0, running = true;
 function loop(now) {
