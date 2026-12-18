@@ -278,6 +278,7 @@
     font-size: 15px; line-height: 1.4; }
   .vs s { color: var(--faint); text-decoration-color: rgba(255,255,255,.28); }
   .vs span { color: #fff; }
+  .vs s span { color: inherit; }
   .vs .vs-h span { font: 10.5px/1 var(--mono); letter-spacing: .2em; color: var(--dim); }
   .subhead { position: relative; margin: 70px 0 26px; }
   .subhead::before { content: ""; position: absolute; inset: -24px -40px -16px -40px; z-index: -1; pointer-events: none;
@@ -285,7 +286,14 @@
   .subhead h3 { margin: 8px 0 6px; font-weight: 300; font-size: clamp(24px, 3vw, 32px); letter-spacing: -.015em; }
   .subhead p { margin: 0; max-width: 640px; color: #b7bbc6; }
   .host { margin-bottom: 30px; }
-  .host p { max-width: 900px; }
+  .host p { max-width: 76ch; }
+  /* Umbrüche (KK 18.12.): kein einzelnes Wort in der letzten Zeile, Überschriften ausgewogen, breite Karten mit
+     lesbarer Zeilenlänge; .nw hält Wörter mit Bindestrich oder Zahl zusammen („Windows 11“, „PWM-Lüfter“). */
+  p, dd, .chat li, .route dd, .vs [role="cell"] { text-wrap: pretty; }
+  h2, h3 { text-wrap: balance; }
+  .card > p, .mx-head p { max-width: 76ch; }
+  .nw { white-space: nowrap; }
+  .lg-miles + .small-print { margin-top: 14px; }
   .f-h.grp { margin: 0 0 10px; }
   .feat.tech + .f-h.grp { margin-top: 26px; }
 
@@ -386,25 +394,59 @@
     text-shadow: 0 0 22px rgba(210,222,255,.3); }
   .stats span { display: block; margin-top: 10px; font: 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
   .stand { margin: 8px 0 22px; font: 10.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); text-align: right; }
-  .arch { margin-bottom: 18px; }
+  .arch { margin-bottom: 18px; --out: rgba(255,143,125,.85); --tn: rgba(127,227,168,.85); --in: rgba(235,240,255,.6); }
+  .arch-head { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin-top: 16px; }
+  .arch-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .arch-btns .btn { padding: 9px 14px; font-size: 13px; }
+  .arch-btns .btn[aria-pressed="true"] { color: #000; background: #fff; border-color: #fff; }
+  .arch-sw { display: inline-flex; align-items: center; gap: 12px; font: 11px/1 var(--mono); letter-spacing: .2em; color: var(--faint); }
+  .arch-sw .lv { min-width: 6ch; color: var(--out); }
+  .arch-sw[aria-pressed="true"] .lv { color: var(--tn); }
+  .arch-sw .sw b { right: auto; left: 3px; transition: left .25s; }
+  .arch-sw[aria-pressed="true"] .sw b { left: 31px; }
   .arch-scroll { overflow-x: auto; margin-top: 12px; }
   .arch-hint { display: none; margin: 10px 0 0; font: 10.5px/1 var(--mono); letter-spacing: .16em; color: var(--faint); text-transform: uppercase; }
   .arch svg { display: block; width: 100%; min-width: 760px; height: auto; }
+  .arch-step { min-height: 3.2em; margin: 10px 0 0; font: 13px/1.6 var(--mono); color: #dfe2ea; }
+  .arch-step b { font-weight: 400; color: var(--out); }
+  .arch-step b.ok { color: var(--tn); }
   .arch .zones rect { stroke-dasharray: 4 5; stroke-width: 1.2; }
   .arch .zones .tn { fill: rgba(127,227,168,.035); stroke: rgba(127,227,168,.5); }
-  .arch .zones .home { fill: rgba(255,255,255,.012); stroke: rgba(235,240,255,.32); }
-  .arch .wires .tn { stroke: rgba(127,227,168,.8); }
-  .arch .wires .tgw { stroke: rgba(255,143,125,.75); }
-  .arch .nodes rect.tg { stroke: rgba(255,143,125,.7); fill: rgba(255,107,90,.05); }
-  .arch .lbl text.z { font-size: 10.5px; letter-spacing: .2em; fill: var(--faint); }
-  .arch .lbl text.z.tn { fill: rgba(127,227,168,.75); }
-  .arch .nodes rect { fill: rgba(255,255,255,.025); stroke: rgba(235,240,255,.3); }
-  .arch .nodes rect.big { stroke: rgba(235,240,255,.55); }
-  .arch .nodes rect.hot { stroke: #fff; fill: rgba(255,255,255,.07); }
-  .arch .wires .hot { stroke: #fff; stroke-width: 1.8; }
+  .arch .dev rect, .arch .case rect, .arch .case path, .arch .fans circle, .arch .fans path { fill: none; stroke: rgba(235,240,255,.5); stroke-width: 1.2; }
+  .arch .dev .scr { fill: rgba(255,255,255,.03); stroke: rgba(235,240,255,.22); }
+  .arch .dev .band { stroke: rgba(235,240,255,.25); }
+  .arch .case > rect:first-child { stroke: rgba(235,240,255,.4); fill: rgba(255,255,255,.012); }
+  .arch .case .vent { stroke: rgba(235,240,255,.25); }
+  .arch .fill, .arch .fans .fill { fill: rgba(235,240,255,.6); stroke: none; }
+  .arch .case .led { fill: var(--tn); stroke: none; }
+  .arch .wires path { stroke-width: 1.3; transition: stroke-width .2s, opacity .3s; }
+  .arch .wires .out { marker-end: url(#ar-out); } .arch .wires .tn { marker-end: url(#ar-tn); }
+  .arch .wires .in, .arch .wires .rd { marker-end: url(#ar-in); }
+  .arch .out { stroke: var(--out); }
+  .arch .tn { stroke: var(--tn); }
+  .arch .in { stroke: var(--in); }
+  .arch .rd { stroke: var(--in); stroke-dasharray: 2 3; }
+  .arch .nodes rect, .arch .nodes path { fill: rgba(255,255,255,.025); stroke: rgba(235,240,255,.3); stroke-width: 1.2; transition: stroke .25s, fill .25s; }
+  .arch .nodes .big { stroke: rgba(235,240,255,.55); }
+  .arch .nodes .out { stroke: var(--out); fill: rgba(255,107,90,.05); }
+  .arch .nodes .tn, .arch .nodes #n-local rect { stroke: var(--tn); fill: rgba(127,227,168,.04); }
+  .arch .nodes .ico, .arch .nodes .slots { fill: none; stroke: rgba(235,240,255,.55); }
+  .arch .nodes .slots { stroke: rgba(127,227,168,.5); }
   .arch .lbl text { font: 13px var(--mono); fill: #dfe2ea; }
   .arch .lbl text.t { fill: #fff; letter-spacing: .14em; font-size: 12.5px; }
   .arch .lbl text.s { fill: var(--dim); font-size: 11px; letter-spacing: .06em; }
+  .arch .lbl text.s.red { fill: var(--out); }
+  .arch .lbl text.app { font-size: 11px; fill: #cfd3dc; }
+  .arch .lbl text.z { font-size: 10.5px; letter-spacing: .2em; fill: var(--faint); }
+  .arch .lbl text.z.tn { fill: rgba(127,227,168,.75); stroke: none; }
+  .arch .legend path { stroke-width: 1.6; }
+  .arch .legend text { font: 11px var(--mono); fill: var(--dim); letter-spacing: .06em; }
+  .arch .dot { fill: #fff; filter: drop-shadow(0 0 6px #fff); opacity: 0; }
+  .arch .dot.on { opacity: 1; }
+  /* Ein Weg läuft: die übrigen Leitungen treten zurück, die benutzten leuchten */
+  .arch.way .wires path { opacity: .22; }
+  .arch.way .wires path.lit { opacity: 1; stroke-width: 2.2; }
+  .arch .nodes .lit, .arch .nodes .lit rect { stroke: #fff; fill: rgba(255,255,255,.07); }
   .feat.tech { margin-top: 0; grid-template-columns: repeat(5, 1fr); }
   /* EvenGrow */
   .grow { margin-bottom: 18px; outline-color: rgba(127,227,168,.28); }
@@ -560,6 +602,8 @@
     .schem .root { stroke-dasharray: 1 1; animation: 12s linear infinite both; }
     .schem .r0 { animation-name: root0; } .schem .r1 { animation-name: root1; } .schem .r2 { animation-name: root2; }
     .schem .rootdot { animation: rootdot 12s linear infinite; }
+    .arch .spin { animation: spin 2.4s linear infinite; transform-box: view-box; }
+    .arch .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     .game .emblem .spin { animation: spin 24s linear infinite; transform-box: fill-box; transform-origin: center; }
     .game .emblem .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   }
@@ -745,7 +789,7 @@ catch (e) { document.documentElement.classList.add("locked"); }</script>
               <div role="row"><s role="cell">eine App je Thema</s><span role="cell">ein Chat, eine Datenbank</span></div>
               <div role="row"><s role="cell">Dashboard selbst deuten</s><span role="cell">metron meldet, was auffällt</span></div>
               <div role="row"><s role="cell">Plan von der Stange</s><span role="cell">Plan aus dem letzten Training</span></div>
-              <div role="row"><s role="cell">Gesundheitsdaten beim App-Anbieter</s><span role="cell">Datenbank zu Hause, Modell auf Wunsch lokal</span></div>
+              <div role="row"><s role="cell">Gesundheitsdaten beim <span class="nw">App-Anbieter</span></s><span role="cell">Datenbank zu Hause, Modell auf Wunsch lokal</span></div>
             </div>
           </div>
         </div>
@@ -850,7 +894,7 @@ HRV       ≥ 20 % unter Baseline         <i>Stützsignal</i></pre>
         <dl class="feat">
           <div><dt>TRAINING</dt><dd>Sätze, Progression und Bestwerte. Die Trainingslast vergleicht akute mit chronischer
             Belastung.</dd></div>
-          <div><dt>ERNÄHRUNG</dt><dd>Lebensmittel-Register mit Aliasen und Barcode-Suche, Rezepte mit Portionen, eine
+          <div><dt>ERNÄHRUNG</dt><dd>Lebensmittel-Register mit Aliasen und <span class="nw">Barcode-Suche</span>, Rezepte mit Portionen, eine
             Tagesbilanz.</dd></div>
           <div><dt>ERHOLUNG</dt><dd>HRV, Ruhepuls und Schlaf gegen die eigene Baseline, dazu Frühzeichen, wenn sich ein
             Infekt anbahnt.</dd></div>
@@ -949,7 +993,7 @@ KANAL: TELEGRAM</figcaption>
               richtigen Zustand selbst wieder her, Licht zur falschen Zeit löst Alarm aus.</dd></div>
             <div><dt>ÜBERWACHUNG</dt><dd>Drehzahl jedes Lüfters, Wasserstand im Tank und Alarme bei Ausfall. Die Werte kommen
               live per Server-Sent Events.</dd></div>
-            <div><dt>LEISTUNG</dt><dd>EC-Abluft über einen 0–10-V-Wandler, PWM-Lüfter mit Tacho. 230 V schaltet nur ein Relais,
+            <div><dt>LEISTUNG</dt><dd>EC-Abluft über einen <span class="nw">0–10-V-Wandler</span>, <span class="nw">PWM-Lüfter</span> mit Tacho. 230 V schaltet nur ein Relais,
               sauber getrennt von der Kleinspannung.</dd></div>
             <div><dt>GEDÄCHTNIS</dt><dd>Zähler, Zustände und Einstellungen liegen im Flash und überstehen jeden Neustart.</dd></div>
           </dl>
@@ -1112,85 +1156,134 @@ Rampe ≤ 10 %/s</pre>
     <div class="stats reveal" aria-label="Kennzahlen, Stand Dezember 2026">
       <div><b>1.000+</b><span>automatische Tests</span></div>
       <div><b>29.000+</b><span>Zeilen Python</span></div>
-      <div><b>1.700+</b><span>Commits</span></div>
+      <div><b>1.800+</b><span>Commits</span></div>
       <div><b>1.000+</b><span>Einträge im Änderungsprotokoll</span></div>
       <div><b>0</b><span>Tracker</span></div>
     </div>
     <p class="stand">Stand: Dezember 2026</p>
 
+    <!-- Schaltplan metron & ALEX (KK 18.12.: im Stil des EvenGrow-Schaltbilds): Geräte statt Kästen, Linienfarben wie in
+         „Wohin die Daten gehen“ (rot verlässt das Haus, grün Tailnet, weiß Heimrechner), dazu Wege zum Ausprobieren (Skript
+         „Schaltplan-Wege“). Die Wege folgen ALEX' config.yaml und den Diensten; ändert sich dort einer, hier nachziehen. -->
     <article class="card arch reveal">
       <div class="card-hud"><span>SCHALTPLAN // METRON &amp; ALEX</span><span>Datenfluss · Netzgrenzen</span></div>
+      <div class="arch-head">
+        <div class="arch-btns" role="group" aria-label="Wege" hidden>
+          <button type="button" class="btn ghost" data-way="voice" aria-pressed="false">Sprachnachricht</button>
+          <button type="button" class="btn ghost" data-way="scan" aria-pressed="false">Barcode</button>
+          <button type="button" class="btn ghost" data-way="sync" aria-pressed="false">Uhr-Sync</button>
+          <button type="button" class="btn ghost" data-way="morning" aria-pressed="false">Morgen-Check</button>
+          <button type="button" class="btn ghost" data-way="photo" aria-pressed="false">Foto</button>
+          <button type="button" class="btn ghost" data-way="dash" aria-pressed="false">Dashboard</button>
+        </div>
+        <button type="button" class="arch-sw" id="ar-sw" aria-pressed="false" hidden><span>MODELL</span><i class="sw"><b></b></i><span class="lv">CLOUD</span></button>
+      </div>
       <p class="arch-hint" aria-hidden="true">← zur Seite wischen →</p>
       <div class="arch-scroll">
-        <svg viewBox="0 0 1000 530" role="img" aria-label="Schaltplan: Chats gehen über die Server von Telegram, ALEX holt sie dort selbst ab. Scan, Mini-App, Gesundheitsdaten und Dashboards kommen durch das Tailnet auf den Heimrechner, auf dem Hermes Agent, metron, SQLite und Grafana laufen. Hermes nutzt ein Cloud-Modell oder ein lokales Modell im Tailnet, metron fragt Produktdaten bei Open Food Facts ab.">
-          <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#eef0f6"/></marker></defs>
+        <svg viewBox="0 0 1000 600" role="img" aria-labelledby="ar-t">
+          <title id="ar-t">Schaltplan von metron und ALEX: links iPhone und Uhr, in der Mitte das verschlüsselte Tailnet, rechts der Heimrechner mit Hermes Agent, Whisper, metron, SQLite und Grafana. Chats laufen über die Server von Telegram, das Sprachmodell kommt im Standard aus der Cloud oder wahlweise lokal aus dem Tailnet, Barcodes fragt metron bei Open Food Facts nach.</title>
+          <defs><marker id="ar-out" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8z" fill="#ff8f7d"/></marker><marker id="ar-tn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8z" fill="#7fe3a8"/></marker><marker id="ar-in" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8z" fill="#c9cdd6"/></marker></defs>
           <g class="zones">
-            <rect class="tn" x="246" y="116" width="160" height="404" rx="6"/>
-            <rect class="home" x="428" y="20" width="314" height="500" rx="6"/>
+            <rect class="tn" x="226" y="118" width="196" height="404" rx="6"/>
           </g>
-          <g class="wires" fill="none" stroke="rgba(235,240,255,.55)" stroke-width="1.2" marker-end="url(#ar)">
-            <path d="M210 62H252"/>
-            <path class="tgw" d="M450 62H378"/>
-            <path class="tn flow-dash" d="M210 152H340V262H448"/>
-            <path class="tn" d="M210 240H310V290H448"/>
-            <path class="tn" d="M210 318H448"/>
-            <path class="tn" d="M210 400H380V460H448"/>
-            <path d="M585 202V238"/>
-            <path d="M585 342V368"/>
-            <path d="M585 438V414"/>
-            <path d="M720 68H768"/>
-            <path class="hot" d="M720 150H768"/>
-            <path d="M720 292H768"/>
+          <!-- Geräte -->
+          <g class="dev">
+            <rect x="30" y="48" width="120" height="264" rx="18"/>
+            <rect class="scr" x="38" y="62" width="104" height="236" rx="10"/>
+            <rect class="fill" x="72" y="54" width="36" height="5" rx="2.5"/>
+            <rect x="70" y="342" width="40" height="26" rx="4" class="band"/><rect x="70" y="446" width="40" height="26" rx="4" class="band"/>
+            <rect x="58" y="366" width="64" height="82" rx="17"/>
+            <rect class="scr" x="65" y="373" width="50" height="68" rx="11"/>
+            <rect x="122" y="392" width="4" height="14" rx="2" class="fill"/>
+          </g>
+          <g class="case">
+            <rect x="450" y="34" width="310" height="496" rx="10"/>
+            <path class="vent" d="M712 52h32M712 60h32M712 68h32M712 76h32"/>
+            <rect x="714" y="186" width="30" height="8" rx="2"/><rect x="714" y="200" width="30" height="8" rx="2"/>
+            <circle class="led pulse" cx="729" cy="508" r="3"/>
+          </g>
+          <g class="fans"><circle cx="729" cy="406" r="15"/><g class="spin" style="transform-origin:729px 406px"><path d="M729 406q2.7 -13.5 2.7 -5.7"/><path d="M729 406q10.8 8.1 -0.3 14.2"/><path d="M729 406q-13.5 5.4 -2.4 -8.5"/></g><circle cx="729" cy="406" r="2.2" class="fill"/><circle cx="729" cy="452" r="15"/><g class="spin" style="transform-origin:729px 452px"><path d="M729 452q2.7 -13.5 2.7 -5.7"/><path d="M729 452q10.8 8.1 -0.3 14.2"/><path d="M729 452q-13.5 5.4 -2.4 -8.5"/></g><circle cx="729" cy="452" r="2.2" class="fill"/></g>
+          <!-- Leitungen: rot verlässt das Haus, grün durchs Tailnet, weiß auf dem Heimrechner, gepunktet nur lesen -->
+          <g class="wires" fill="none">
+            <path id="w-tg" class="out" d="M150 100H262V68H276"/>
+            <path id="w-pull" class="out" d="M418 72H468"/>
+            <path id="w-scan" class="tn" d="M150 150H384V272H468"/>
+            <path id="w-mini" class="tn" d="M150 200H364V300H468"/>
+            <path id="w-hae" class="tn" d="M150 250H344V328H468"/>
+            <path id="w-dash" class="tn" d="M150 288H300V478H468"/>
+            <path id="w-watch" class="rd" d="M90 342V312"/>
+            <path id="w-h2w" class="in" d="M540 170V194"/>
+            <path id="w-h2m" class="in" d="M684 170V256"/>
+            <path id="w-m2s" class="in" d="M540 348V374"/>
+            <path id="w-g2s" class="rd" d="M540 452V428"/>
+            <path id="w-cloud" class="out" d="M700 84H806"/>
+            <path id="w-off" class="out" d="M700 300H800"/>
+            <path id="w-local" class="tn" d="M700 140H780V436H800"/>
           </g>
           <g class="nodes">
-            <rect x="20" y="40" width="190" height="44"/><rect x="20" y="130" width="190" height="44"/>
-            <rect x="20" y="210" width="190" height="60"/><rect x="20" y="296" width="190" height="44"/>
-            <rect x="20" y="378" width="190" height="44"/>
-            <rect class="tg" x="254" y="36" width="122" height="52"/>
-            <rect class="big" x="450" y="40" width="270" height="162"/><rect class="big" x="450" y="240" width="270" height="102"/>
-            <rect x="450" y="370" width="270" height="44"/><rect x="450" y="440" width="270" height="44"/>
-            <rect x="770" y="40" width="210" height="56"/><rect class="hot" x="770" y="120" width="210" height="66"/>
-            <rect x="770" y="266" width="210" height="52"/>
+            <path id="n-tg" class="out" d="M295 98H394A22 22 0 0 0 400 56A30 30 0 0 0 353 35A26 26 0 0 0 301 62A18 18 0 0 0 295 98Z"/>
+            <rect id="n-hermes" class="big" x="468" y="58" width="232" height="112"/>
+            <rect id="n-whisper" x="468" y="194" width="188" height="40"/>
+            <rect id="n-metron" class="big" x="468" y="256" width="232" height="92"/>
+            <g id="n-sqlite"><rect x="468" y="374" width="232" height="54"/><path class="ico" d="M484 391v20c0 3 7 5 14 5s14-2 14-5v-20M484 391c0 3 7 5 14 5s14-2 14-5-7-5-14-5-14 2-14 5M484 401c0 3 7 5 14 5s14-2 14-5"/></g>
+            <g id="n-grafana"><rect x="468" y="452" width="232" height="52"/><path class="ico" d="M484 492v-8M491 492v-14M498 492v-6M505 492v-18M512 492v-11"/></g>
+            <path id="n-cloud" class="out" d="M832 120H956A24 24 0 0 0 962 74A34 34 0 0 0 903 50A29 29 0 0 0 841 80A20 20 0 0 0 832 120Z"/>
+            <rect id="n-off" class="out" x="800" y="276" width="180" height="50"/>
+            <g id="n-local"><rect class="tn" x="800" y="404" width="180" height="70"/><path class="slots" d="M812 458h156M812 464h156"/></g>
           </g>
           <g class="lbl">
-            <text class="z" x="20" y="22">IPHONE · UHR · BROWSER</text>
-            <text class="z" x="770" y="22">AUSSER HAUS</text>
-            <text x="34" y="67">Telegram · Chat</text>
-            <text x="34" y="157">Kurzbefehl · Scan</text>
-            <text x="34" y="236">Mini-App</text><text class="s" x="34" y="256">öffnet in Telegram</text>
-            <text x="34" y="323">Health Auto Export</text>
-            <text x="34" y="405">Dashboards</text>
-            <text class="t" x="268" y="58">TELEGRAM</text><text class="s" x="268" y="78">kein E2E</text>
-            <text class="s" x="402" y="52" text-anchor="middle">holt ab</text>
-            <text class="t" x="468" y="68">HERMES AGENT</text><text class="s" x="608" y="68">+ Plugins</text>
-            <text x="468" y="96">› Wächter-Plugins</text>
-            <text x="468" y="118">› Skills · Gedächtnis</text>
-            <text x="468" y="140">› Zeitpläne (Cron)</text>
-            <text x="468" y="162">› Freigaben per Knopf</text>
-            <text x="468" y="184">› Sprache → Text</text>
-            <text class="s" x="594" y="225">MCP</text>
-            <text class="t" x="468" y="268">METRON · MCP</text>
-            <text x="468" y="296">› Werkzeuge mit Vertrag</text>
-            <text x="468" y="318">› fertige Nachrichten</text>
-            <text x="468" y="397">SQLite · WAL</text>
-            <text x="468" y="467">Grafana · Prometheus</text>
-            <text class="s" x="594" y="430">liest</text>
-            <text class="s" x="354" y="207" text-anchor="middle" transform="rotate(90 354 207)">ohne Modell</text>
-            <text x="784" y="66">Cloud-Modell</text><text class="s" x="784" y="85">Standard, mit Ersatz</text>
-            <text class="t" x="784" y="146">LOKALES MODELL</text><text class="s" x="784" y="168">selbst gehostet · Tailnet</text>
-            <text class="s" x="744" y="112">oder</text>
-            <text x="784" y="290">Open Food Facts</text><text class="s" x="784" y="308">Produktdaten</text>
-            <text class="z tn" x="260" y="500">TAILNET · WIREGUARD</text>
-            <text class="z" x="442" y="508">HEIMRECHNER · KEIN PORT NACH AUSSEN</text>
+            <text class="z" x="30" y="22">UNTERWEGS</text>
+            <text class="z" x="806" y="22">AUSSER HAUS</text>
+            <text class="app" x="48" y="104">Telegram</text>
+            <text class="app" x="48" y="154">Kurzbefehl</text>
+            <text class="app" x="48" y="204">Mini-App</text>
+            <text class="app" x="48" y="254">Health-Export</text>
+            <text class="app" x="48" y="292">Browser</text>
+            <text class="s" x="98" y="331">Health</text>
+            <text class="s" x="90" y="415" text-anchor="middle">♥</text>
+            <text class="s" x="160" y="94">Chat · Sprache</text>
+            <text class="s" x="160" y="144">Barcode</text>
+            <text class="s" x="160" y="194">nur lesen</text>
+            <text class="s" x="160" y="244">Schlaf · Herz · Schritte</text>
+            <text class="s" x="160" y="282">Dashboards</text>
+            <text class="t" x="346" y="64" text-anchor="middle">TELEGRAM</text><text class="s red" x="346" y="84" text-anchor="middle">kein E2E</text>
+            <text class="s" x="438" y="62" text-anchor="middle">holt ab</text>
+            <text class="t" x="484" y="84">HERMES AGENT</text><text class="s" x="624" y="84">+ Plugins</text>
+            <text x="484" y="110">› prüft jede Antwort</text>
+            <text x="484" y="132">› Zeitpläne · Gedächtnis</text>
+            <text x="484" y="154">› Freigaben per Knopf</text>
+            <text class="t" x="484" y="219">WHISPER</text><text class="s" x="560" y="219">Sprache → Text</text>
+            <text class="s" x="690" y="250">MCP</text>
+            <text class="t" x="484" y="282">METRON · MCP</text>
+            <text x="484" y="308">› Werkzeuge mit Vertrag</text>
+            <text x="484" y="330">› fertige Nachrichten</text>
+            <text x="526" y="406">SQLite · WAL</text>
+            <text x="526" y="483">Grafana · Prometheus</text>
+            <text class="s" x="548" y="444">liest</text>
+            <text class="t" x="893" y="80" text-anchor="middle">CLOUD-MODELL</text><text class="s" x="893" y="100" text-anchor="middle">Standard, mit Ersatz</text>
+            <text x="814" y="298">Open Food Facts</text><text class="s" x="814" y="316">nur die Barcode-Nummer</text>
+            <text class="t" x="814" y="428">LOKALES MODELL</text><text class="s" x="814" y="446">selbst gehostet</text>
+            <text class="s" x="740" y="132" text-anchor="middle">oder</text>
+            <text class="z tn" x="790" y="370" transform="rotate(90 790 370)" text-anchor="middle">TAILNET</text>
+            <text class="z tn" x="324" y="512" text-anchor="middle">TAILNET · WIREGUARD</text>
+            <text class="z" x="605" y="550" text-anchor="middle">HEIMRECHNER · KEIN PORT NACH AUSSEN</text>
+          </g>
+          <circle class="dot" id="ar-dot" r="5" cx="-20" cy="-20"/>
+          <g class="legend">
+            <path class="out" d="M30 586h26"/><text x="64" y="590">verlässt das Haus</text>
+            <path class="tn" d="M220 586h26"/><text x="254" y="590">verschlüsselt im Tailnet</text>
+            <path class="in" d="M470 586h26"/><text x="504" y="590">auf dem Heimrechner</text>
+            <path class="rd" d="M690 586h26"/><text x="724" y="590">nur lesen</text>
           </g>
         </svg>
       </div>
+      <p class="arch-step" id="ar-step" aria-live="polite">Rot verlässt das Haus, grün läuft verschlüsselt durchs Tailnet, weiß bleibt auf dem Heimrechner.</p>
     </article>
 
     <article class="card host reveal" data-node>
       <div class="card-hud"><span>HOST // HEIMRECHNER</span><span>rund um die Uhr</span></div>
       <h3>Worauf es läuft</h3>
-      <p>metron, ALEX und die Mini-App laufen auf einem Rechner bei mir zu Hause, nicht in einem Rechenzentrum: Windows 11 als
+      <p>metron, ALEX und die Mini-App laufen auf einem Rechner bei mir zu Hause, nicht in einem Rechenzentrum: <span class="nw">Windows 11</span> als
         Wirt, Linux in WSL2, jeder Dienst als eigene systemd-Einheit. Prometheus und Grafana in Docker behalten alles im Blick.</p>
       <p>Aus dem Internet ist keiner dieser Dienste erreichbar. Was von außen kommt, läuft durch ein verschlüsseltes privates
         Tailnet: die Gesundheitsdaten vom iPhone, die Mini-App, die Dashboards und das lokale Modell. Nur die Chats selbst
@@ -1805,7 +1898,7 @@ document.querySelectorAll("[data-stem]").forEach((b) => b.addEventListener("clic
 /* Schnappschuss aus den Repos (nur Datum und Projekt je Commit), erzeugt von logbuch.py im Claude-Skill derniesner-web.
    Spalten in LOG.d: Tag seit start, dann je Projekt in der Reihenfolge von LOG.cats. Kennzahlen rechnet die Seite selbst. */
 /* LOGBUCH-DATEN */
-const LOG = {"start":"2026-01-11","stand":"2026-12-18","cats":["evengrow","metron","alex","spiele","sonst"],"d":[[0,3,0,0,0,0],[1,12,0,0,0,0],[2,6,0,0,0,0],[3,4,0,0,0,0],[4,1,0,0,0,0],[5,1,0,0,0,0],[6,1,0,0,0,0],[7,2,0,0,0,0],[8,1,0,0,0,0],[11,1,0,0,0,0],[13,5,0,0,0,0],[139,0,1,0,0,0],[140,0,9,0,0,0],[141,0,9,0,0,0],[142,0,2,9,0,0],[143,0,4,39,0,0],[144,1,7,25,0,0],[145,0,6,26,0,0],[146,0,1,6,0,0],[147,0,0,1,0,0],[148,0,1,2,0,0],[149,0,0,10,0,0],[150,0,3,5,0,0],[153,0,4,16,0,0],[154,0,2,9,0,0],[155,0,0,3,0,0],[157,0,1,5,0,0],[158,0,1,5,0,0],[159,0,1,0,0,0],[163,0,0,2,0,0],[164,0,1,3,0,0],[169,0,1,2,0,0],[170,0,0,1,0,0],[171,0,1,5,0,0],[172,0,0,11,0,0],[173,0,2,5,0,0],[174,0,8,9,0,0],[175,0,7,10,0,0],[176,0,1,6,0,0],[178,0,5,14,0,0],[180,0,6,6,0,0],[181,0,3,7,0,0],[182,0,3,3,0,0],[183,0,1,1,0,0],[184,0,6,11,0,0],[185,0,1,0,0,0],[186,0,1,6,0,0],[187,0,3,14,0,0],[189,0,1,4,0,0],[190,0,0,5,0,0],[191,0,6,15,0,0],[192,0,2,10,0,0],[193,0,0,10,0,0],[194,0,1,9,0,0],[195,0,0,5,0,0],[196,0,2,8,0,0],[197,0,0,6,0,0],[198,0,0,1,0,0],[199,0,0,17,0,0],[200,0,1,5,0,0],[201,0,0,1,0,0],[203,0,1,3,0,0],[205,0,5,11,0,0],[206,0,4,4,0,0],[207,0,1,8,0,1],[208,0,2,2,0,0],[209,0,5,12,0,0],[210,0,4,13,0,0],[218,0,3,8,0,0],[219,0,4,15,0,0],[220,0,6,22,0,0],[221,0,2,5,0,0],[222,0,0,5,0,0],[223,0,8,8,0,0],[225,0,2,4,0,0],[226,0,3,17,0,0],[227,0,2,3,0,0],[228,0,3,7,0,0],[230,0,1,5,0,0],[232,0,0,3,0,0],[233,0,1,1,0,0],[234,0,0,2,0,0],[235,0,2,4,0,0],[236,0,4,5,0,0],[237,0,1,3,0,0],[238,0,2,3,0,0],[239,0,2,3,0,0],[240,0,0,3,0,0],[241,0,1,3,0,0],[242,0,4,13,0,0],[245,0,1,1,0,0],[246,0,3,10,0,0],[247,0,4,12,0,0],[248,0,8,15,0,0],[249,0,0,10,0,0],[250,0,7,27,0,0],[251,0,4,18,0,0],[252,0,0,6,0,0],[253,0,1,11,0,0],[254,0,5,8,0,1],[255,0,4,7,0,0],[256,0,10,14,0,0],[257,0,0,3,0,0],[258,0,0,6,0,0],[259,0,3,10,0,0],[260,0,1,15,0,0],[261,0,4,5,0,0],[262,0,3,6,0,0],[263,0,0,4,0,0],[264,0,8,14,0,0],[265,0,2,6,0,0],[268,0,2,7,0,0],[269,0,0,2,0,0],[270,0,5,12,0,0],[271,0,3,4,0,0],[272,0,2,14,0,0],[273,0,1,8,0,0],[274,0,3,9,0,0],[275,0,5,17,0,0],[276,0,5,25,0,0],[277,0,0,7,0,0],[278,0,5,12,0,0],[279,0,1,8,0,0],[280,0,1,1,0,0],[281,0,2,9,0,0],[282,0,0,3,0,0],[283,0,1,3,0,0],[284,0,8,24,0,0],[285,0,1,6,0,0],[286,0,2,6,0,0],[287,0,0,2,0,0],[291,0,1,7,0,0],[292,0,1,4,0,0],[293,0,3,13,0,0],[294,0,1,12,0,0],[295,0,0,1,0,0],[296,0,4,17,0,0],[297,0,8,10,0,0],[298,0,1,11,0,0],[299,0,0,6,0,0],[302,0,1,5,0,0],[303,0,3,7,0,0],[304,0,1,6,0,0],[305,0,7,13,0,0],[306,0,1,1,0,0],[307,0,2,4,0,0],[308,0,2,3,0,0],[309,0,0,7,0,0],[310,0,0,1,0,0],[311,0,0,1,0,0],[312,0,7,7,0,0],[313,0,5,10,0,0],[314,0,0,5,0,0],[315,0,0,5,0,0],[316,0,1,2,0,0],[317,0,0,4,0,0],[318,0,5,6,0,0],[319,0,6,17,0,0],[320,0,3,10,0,0],[321,0,0,2,0,0],[322,0,1,4,0,0],[323,0,0,2,0,0],[324,0,0,6,0,0],[325,0,1,7,0,0],[327,0,1,6,0,0],[328,0,2,5,0,0],[329,0,3,15,0,0],[330,0,4,4,0,0],[331,0,4,8,0,0],[332,0,13,20,0,0],[333,0,4,7,0,0],[334,0,1,3,0,0],[335,0,0,8,0,0],[337,0,1,5,0,0],[338,0,0,8,2,0],[339,0,4,25,23,0],[340,0,3,26,0,13],[341,0,0,3,0,1]]};
+const LOG = {"start":"2026-01-11","stand":"2026-12-18","cats":["evengrow","metron","alex","spiele","sonst"],"d":[[0,3,0,0,0,0],[1,12,0,0,0,0],[2,6,0,0,0,0],[3,4,0,0,0,0],[4,1,0,0,0,0],[5,1,0,0,0,0],[6,1,0,0,0,0],[7,2,0,0,0,0],[8,1,0,0,0,0],[11,1,0,0,0,0],[13,5,0,0,0,0],[139,0,1,0,0,0],[140,0,9,0,0,0],[141,0,9,0,0,0],[142,0,2,9,0,0],[143,0,4,39,0,0],[144,1,7,25,0,0],[145,0,6,26,0,0],[146,0,1,6,0,0],[147,0,0,1,0,0],[148,0,1,2,0,0],[149,0,0,10,0,0],[150,0,3,5,0,0],[153,0,4,16,0,0],[154,0,2,9,0,0],[155,0,0,3,0,0],[157,0,1,5,0,0],[158,0,1,5,0,0],[159,0,1,0,0,0],[163,0,0,2,0,0],[164,0,1,3,0,0],[169,0,1,2,0,0],[170,0,0,1,0,0],[171,0,1,5,0,0],[172,0,0,11,0,0],[173,0,2,5,0,0],[174,0,8,9,0,0],[175,0,7,10,0,0],[176,0,1,6,0,0],[178,0,5,14,0,0],[180,0,6,6,0,0],[181,0,3,7,0,0],[182,0,3,3,0,0],[183,0,1,1,0,0],[184,0,6,11,0,0],[185,0,1,0,0,0],[186,0,1,6,0,0],[187,0,3,14,0,0],[189,0,1,4,0,0],[190,0,0,5,0,0],[191,0,6,15,0,0],[192,0,2,10,0,0],[193,0,0,10,0,0],[194,0,1,9,0,0],[195,0,0,5,0,0],[196,0,2,8,0,0],[197,0,0,6,0,0],[198,0,0,1,0,0],[199,0,0,17,0,0],[200,0,1,5,0,0],[201,0,0,1,0,0],[203,0,1,3,0,0],[205,0,5,11,0,0],[206,0,4,4,0,0],[207,0,1,8,0,1],[208,0,2,2,0,0],[209,0,5,12,0,0],[210,0,4,13,0,0],[218,0,3,8,0,0],[219,0,4,15,0,0],[220,0,6,22,0,0],[221,0,2,5,0,0],[222,0,0,5,0,0],[223,0,8,8,0,0],[225,0,2,4,0,0],[226,0,3,17,0,0],[227,0,2,3,0,0],[228,0,3,7,0,0],[230,0,1,5,0,0],[232,0,0,3,0,0],[233,0,1,1,0,0],[234,0,0,2,0,0],[235,0,2,4,0,0],[236,0,4,5,0,0],[237,0,1,3,0,0],[238,0,2,3,0,0],[239,0,2,3,0,0],[240,0,0,3,0,0],[241,0,1,3,0,0],[242,0,4,13,0,0],[245,0,1,1,0,0],[246,0,3,10,0,0],[247,0,4,12,0,0],[248,0,8,15,0,0],[249,0,0,10,0,0],[250,0,7,27,0,0],[251,0,4,18,0,0],[252,0,0,6,0,0],[253,0,1,11,0,0],[254,0,5,8,0,1],[255,0,4,7,0,0],[256,0,10,14,0,0],[257,0,0,3,0,0],[258,0,0,6,0,0],[259,0,3,10,0,0],[260,0,1,15,0,0],[261,0,4,5,0,0],[262,0,3,6,0,0],[263,0,0,4,0,0],[264,0,8,14,0,0],[265,0,2,6,0,0],[268,0,2,7,0,0],[269,0,0,2,0,0],[270,0,5,12,0,0],[271,0,3,4,0,0],[272,0,2,14,0,0],[273,0,1,8,0,0],[274,0,3,9,0,0],[275,0,5,17,0,0],[276,0,5,25,0,0],[277,0,0,7,0,0],[278,0,5,12,0,0],[279,0,1,8,0,0],[280,0,1,1,0,0],[281,0,2,9,0,0],[282,0,0,3,0,0],[283,0,1,3,0,0],[284,0,8,24,0,0],[285,0,1,6,0,0],[286,0,2,6,0,0],[287,0,0,2,0,0],[291,0,1,7,0,0],[292,0,1,4,0,0],[293,0,3,13,0,0],[294,0,1,12,0,0],[295,0,0,1,0,0],[296,0,4,17,0,0],[297,0,8,10,0,0],[298,0,1,11,0,0],[299,0,0,6,0,0],[302,0,1,5,0,0],[303,0,3,7,0,0],[304,0,1,6,0,0],[305,0,7,13,0,0],[306,0,1,1,0,0],[307,0,2,4,0,0],[308,0,2,3,0,0],[309,0,0,7,0,0],[310,0,0,1,0,0],[311,0,0,1,0,0],[312,0,7,7,0,0],[313,0,5,10,0,0],[314,0,0,5,0,0],[315,0,0,5,0,0],[316,0,1,2,0,0],[317,0,0,4,0,0],[318,0,5,6,0,0],[319,0,6,17,0,0],[320,0,3,10,0,0],[321,0,0,2,0,0],[322,0,1,4,0,0],[323,0,0,2,0,0],[324,0,0,6,0,0],[325,0,1,7,0,0],[327,0,1,6,0,0],[328,0,2,5,0,0],[329,0,3,15,0,0],[330,0,4,4,0,0],[331,0,4,8,0,0],[332,0,13,20,0,0],[333,0,4,7,0,0],[334,0,1,3,0,0],[335,0,0,8,0,0],[337,0,1,5,0,0],[338,0,0,8,2,0],[339,0,4,25,23,0],[340,0,3,26,0,13],[341,0,0,4,0,2]]};
 /* /LOGBUCH-DATEN */
 (() => {
   const grid = $("lg-grid"); if (!grid) return;
@@ -2569,6 +2662,95 @@ addEventListener("scroll", solid, { passive: true }); solid();
   mark();
 })();
 
+/* --- Schaltplan-Wege: ein Lichtpunkt läuft den echten Weg einer Nachricht ab ------------------------------------------ */
+/* Je Weg eine Liste von Sprüngen [Leitung, Richtung, Text]; „M“ ist das Sprachmodell und folgt dem Schalter (Cloud oder
+   lokal). Bilder liest immer das lokale Modell (KK 18.12.). Am Ende zählt der Plan, welche roten Leitungen der Weg benutzt
+   hat. Die Wege laufen nacheinander, solange der Plan im Bild ist, bis jemand selbst einen wählt. Bei reduzierter
+   Bewegung leuchtet der ganze Weg sofort, ohne Lichtpunkt. */
+(() => {
+  const card = document.querySelector(".arch"), svg = card && card.querySelector("svg");
+  if (!svg) return;
+  const step = $("ar-step"), dot = $("ar-dot"), sw = $("ar-sw"), btnBox = card.querySelector(".arch-btns");
+  const btns = [...btnBox.querySelectorAll("[data-way]")];
+  const WAYS = {
+    voice: [["w-tg", 1, "Die Sprachnachricht geht an Telegram."], ["w-pull", 1, "Hermes holt sie dort ab, ohne offenen Port."],
+      ["w-h2w", 1, "Whisper schreibt sie auf dem Heimrechner ab."], ["w-h2w", -1, "Der Text geht an Hermes."],
+      ["M", 1, "Das Sprachmodell versteht den Satz …"], ["M", -1, "… und ruft ein Werkzeug von metron auf."],
+      ["w-h2m", 1, "metron bucht über MCP …"], ["w-m2s", 1, "… und speichert in SQLite."],
+      ["w-h2m", -1, "metron baut die fertige Antwort."], ["M", 1, "Das Modell bekommt sie …"],
+      ["M", -1, "… und gibt sie unverändert weiter."], ["w-pull", -1, "Hermes schickt sie an Telegram."],
+      ["w-tg", -1, "Die Antwort kommt auf dem iPhone an."]],
+    scan: [["w-scan", 1, "Der Kurzbefehl schickt nur die Nummer, durchs Tailnet."],
+      ["w-off", 1, "metron fragt Open Food Facts nach dem Produkt."], ["w-off", -1, "Zurück kommen Name und Nährwerte."],
+      ["w-h2m", -1, "metron baut die Nachricht mit Knöpfen, ganz ohne Sprachmodell."],
+      ["w-pull", -1, "Hermes schickt sie an Telegram."], ["w-tg", -1, "Ein Knopf bucht."]],
+    sync: [["w-watch", 1, "Die Uhr gibt Schlaf, Herzwerte und Schritte ans iPhone."],
+      ["w-hae", 1, "Health Auto Export schickt sie durchs Tailnet an metron."], ["w-m2s", 1, "metron speichert sie in SQLite."]],
+    morning: [["w-h2m", 1, "Morgens ruft der Zeitplan in Hermes metron auf."], ["w-m2s", -1, "metron liest die Nacht aus SQLite …"],
+      ["w-h2m", -1, "… und baut die fertige Nachricht."], ["M", 1, "Das Modell bekommt sie …"],
+      ["M", -1, "… und gibt sie unverändert weiter."], ["w-pull", -1, "Hermes schickt sie an Telegram."],
+      ["w-tg", -1, "Guten Morgen auf dem iPhone."]],
+    photo: [["w-tg", 1, "Das Foto geht an Telegram."], ["w-pull", 1, "Hermes holt es ab."],
+      ["w-local", 1, "Das lokale Modell liest das Bild, im Tailnet."], ["w-local", -1, "Zurück kommt eine Beschreibung."],
+      ["M", 1, "Das Sprachmodell antwortet darauf …"], ["M", -1, "… und Hermes bekommt die Antwort."],
+      ["w-pull", -1, "Hermes schickt sie an Telegram."], ["w-tg", -1, "Die Antwort kommt auf dem iPhone an."]],
+    dash: [["w-dash", 1, "Der Browser öffnet Grafana, nur im Tailnet."], ["w-g2s", 1, "Grafana liest aus SQLite und schreibt nie."],
+      ["w-dash", -1, "Das Dashboard kommt zurück aufs iPhone."]],
+  };
+  const ENDS = { "w-tg": [null, "n-tg"], "w-pull": ["n-tg", "n-hermes"], "w-scan": [null, "n-metron"], "w-mini": [null, "n-metron"],
+    "w-hae": [null, "n-metron"], "w-dash": [null, "n-grafana"], "w-watch": [null, null], "w-h2w": ["n-hermes", "n-whisper"],
+    "w-h2m": ["n-hermes", "n-metron"], "w-m2s": ["n-metron", "n-sqlite"], "w-g2s": ["n-grafana", "n-sqlite"],
+    "w-cloud": ["n-hermes", "n-cloud"], "w-off": ["n-metron", "n-off"], "w-local": ["n-hermes", "n-local"] };
+  const OUT = { "w-tg": "Telegram", "w-pull": "Telegram", "w-cloud": "Cloud-Modell", "w-off": "Open Food Facts (nur die Nummer)" };
+  let local = false, auto = true, seen = false, run = 0, cur = -1, pending = false;
+  const ids = Object.keys(WAYS);
+  const hops = (k) => WAYS[k].map(([w, d, t]) => [w === "M" ? (local ? "w-local" : "w-cloud") : w, d, t]);
+  const clear = () => { card.classList.remove("way"); svg.querySelectorAll(".lit").forEach((e) => e.classList.remove("lit")); dot.classList.remove("on"); };
+  const light = (id) => { const e = id && $(id); if (e) e.classList.add("lit"); };
+  const summary = (list) => {
+    const out = [...new Set(list.map(([w]) => OUT[w]).filter(Boolean))];
+    return out.length ? `Verlässt das Haus: <b>${out.join(", ")}</b>.` : `<b class="ok">Nichts verlässt das Haus.</b>`;
+  };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const move = (path, dir, my) => new Promise((done) => {
+    const len = path.getTotalLength(), dur = Math.min(900, Math.max(380, len * 2.4)), t0 = performance.now();
+    const f = (now) => {
+      if (my !== run) return done(false);
+      const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+      const pt = path.getPointAtLength(len * (dir > 0 ? e : 1 - e)); dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
+      if (k < 1) requestAnimationFrame(f); else done(true);
+    };
+    requestAnimationFrame(f);
+  });
+  async function play(k, byHand) {
+    const my = ++run; cur = ids.indexOf(k); pending = false; if (byHand) auto = false;
+    btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.way === k)));
+    clear(); card.classList.add("way");
+    const list = hops(k);
+    if (reduce) { list.forEach(([w]) => { light(w); ENDS[w].forEach(light); }); step.innerHTML = summary(list); return; }
+    dot.classList.add("on");
+    for (let i = 0; i < list.length; i++) {
+      const [w, d, t] = list[i], path = $(w);
+      step.textContent = `${i + 1}/${list.length} · ${t}`; light(w); light(ENDS[w][d > 0 ? 0 : 1]);
+      if (!(await move(path, d, my))) return;
+      light(ENDS[w][d > 0 ? 1 : 0]); await wait(260); if (my !== run) return;
+    }
+    dot.classList.remove("on"); step.innerHTML = summary(list);
+    await wait(3800); if (my !== run) return;
+    if (auto && seen) play(ids[(cur + 1) % ids.length]); else pending = auto;
+  }
+  btns.forEach((b) => b.addEventListener("click", () => play(b.dataset.way, true)));
+  sw.addEventListener("click", () => {
+    local = !local; sw.setAttribute("aria-pressed", String(local)); sw.querySelector(".lv").textContent = local ? "LOKAL" : "CLOUD";
+    if (cur >= 0) play(ids[cur], true);
+  });
+  btnBox.hidden = false; sw.hidden = false;
+  if (reduce || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver((es) => {
+    const was = seen; seen = es.some((e) => e.isIntersecting);
+    if (seen && !was && auto && (run === 0 || pending)) play(ids[(cur + 1) % ids.length]);
+  }, { threshold: .35 }).observe(svg);
+})();
 /* --- Chat-Nachbau: Szenen, die zeigen, was metron alles kann (KK 18.12.) ---------------------------------------------- */
 /* Fünf Szenen mit erfundenen Werten; die graue Zeile nennt das metron-Werkzeug, das die Antwort baut (echte Tool-Namen aus
    der README von metron, Zeitpunkte aus den Cron-Jobs von ALEX). Keine Medikation, keine echten Daten. Die Szenen laufen
