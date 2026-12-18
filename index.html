@@ -413,9 +413,9 @@
   .arch .zones rect { stroke-dasharray: 4 5; stroke-width: 1.2; }
   .arch .zones .tn { fill: rgba(127,227,168,.035); stroke: rgba(127,227,168,.5); }
   .arch .dev rect, .arch .case rect, .arch .case path, .arch .fans circle, .arch .fans path { fill: none; stroke: rgba(235,240,255,.55); stroke-width: 1; }
-  .arch .dev .scr { fill: rgba(255,255,255,.03); stroke: rgba(235,240,255,.22); }
+  .arch .dev .scr { stroke: rgba(235,240,255,.22); }
   .arch .dev .band { stroke: rgba(235,240,255,.25); }
-  .arch .case > rect:first-child { stroke: rgba(235,240,255,.4); fill: rgba(255,255,255,.012); }
+  .arch .case > rect:first-child { stroke: rgba(235,240,255,.4); }
   .arch .case .vent { stroke: rgba(235,240,255,.25); }
   .arch .fill, .arch .fans .fill { fill: rgba(235,240,255,.6); stroke: none; }
   .arch .case .led { fill: var(--tn); stroke: none; }
@@ -428,8 +428,8 @@
   .arch .rd { stroke: var(--in); stroke-dasharray: 2 3; }
   .arch .nodes rect, .arch .nodes path { fill: none; stroke: rgba(235,240,255,.55); stroke-width: 1; transition: stroke .25s, fill .25s; }
   .arch .nodes .big { stroke: rgba(235,240,255,.75); }
-  .arch .nodes .out { stroke: var(--out); fill: rgba(255,107,90,.05); }
-  .arch .nodes .tn, .arch .nodes #n-local rect { stroke: var(--tn); fill: rgba(127,227,168,.04); }
+  .arch .nodes .out { stroke: var(--out); }
+  .arch .nodes .tn, .arch .nodes #n-local rect { stroke: var(--tn); }
   .arch .nodes .ico, .arch .nodes .slots { fill: none; stroke: rgba(235,240,255,.55); }
   .arch .nodes .slots { stroke: rgba(127,227,168,.5); }
   /* Schrift wie im EvenGrow-Schaltbild (.schem): 9,5 px gedimmt, Namen weiß und gesperrt (KK 18.12.) */
@@ -442,12 +442,12 @@
   .arch .lbl text.z.tn { fill: rgba(127,227,168,.75); stroke: none; }
   .arch .legend path { stroke-width: 1; }
   .arch .legend text { font: 9.5px var(--mono); fill: var(--dim); letter-spacing: .06em; }
-  .arch .dot { fill: #fff; filter: drop-shadow(0 0 6px #fff); opacity: 0; }
+  .arch .dot { fill: #fff; filter: drop-shadow(0 0 4px #fff); opacity: 0; }
   .arch .dot.on { opacity: 1; }
   /* Ein Weg läuft: die übrigen Leitungen treten zurück, die benutzten leuchten */
   .arch.way .wires path { opacity: .22; }
-  .arch.way .wires path.lit { opacity: 1; stroke-width: 1.6; }
-  .arch .nodes .lit, .arch .nodes .lit rect { stroke: #fff; fill: rgba(255,255,255,.07); }
+  .arch.way .wires path.lit { opacity: 1; stroke-width: 1.4; }
+  .arch .nodes .lit, .arch .nodes .lit rect { stroke: #fff; }
   .feat.tech { margin-top: 0; grid-template-columns: repeat(5, 1fr); }
   /* EvenGrow */
   .grow { margin-bottom: 18px; outline-color: rgba(127,227,168,.28); }
@@ -1177,99 +1177,99 @@ Rampe ≤ 10 %/s</pre>
       </div>
       <p class="arch-hint" aria-hidden="true">← zur Seite wischen →</p>
       <div class="arch-scroll">
-        <svg viewBox="0 0 1000 600" role="img" aria-label="Schaltplan von metron und ALEX: links iPhone und Uhr, in der Mitte das verschlüsselte Tailnet, rechts der Heimrechner mit Hermes Agent, Whisper, metron, SQLite und Grafana. Chats laufen über die Server von Telegram, das Sprachmodell kommt im Standard aus der Cloud oder wahlweise lokal aus dem Tailnet, Barcodes fragt metron bei Open Food Facts nach.">
-          <defs><marker id="ar-out" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8z" fill="#ff8f7d"/></marker><marker id="ar-tn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8z" fill="#7fe3a8"/></marker><marker id="ar-in" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8z" fill="#c9cdd6"/></marker></defs>
+        <svg viewBox="0 0 1000 440" role="img" aria-label="Schaltplan von metron und ALEX: links iPhone und Uhr, in der Mitte das verschlüsselte Tailnet, rechts der Heimrechner mit Hermes Agent, Whisper, metron, SQLite und Grafana. Chats laufen über die Server von Telegram, das Sprachmodell kommt im Standard aus der Cloud oder wahlweise lokal aus dem Tailnet, Barcodes fragt metron bei Open Food Facts nach.">
+          <defs><marker id="ar-out" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 1 7.5 4 2 7" fill="none" stroke="#ff8f7d" stroke-width="1"/></marker><marker id="ar-tn" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 1 7.5 4 2 7" fill="none" stroke="#7fe3a8" stroke-width="1"/></marker><marker id="ar-in" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 1 7.5 4 2 7" fill="none" stroke="#c9cdd6" stroke-width="1"/></marker></defs>
           <g class="zones">
-            <rect class="tn" x="226" y="118" width="196" height="404" rx="6"/>
+            <rect class="tn" x="200" y="86" width="200" height="306" rx="6"/>
           </g>
           <!-- Geräte -->
           <g class="dev">
-            <rect x="30" y="48" width="120" height="264" rx="18"/>
-            <rect class="scr" x="38" y="62" width="104" height="236" rx="10"/>
-            <rect class="fill" x="72" y="54" width="36" height="5" rx="2.5"/>
-            <rect x="70" y="342" width="40" height="26" rx="4" class="band"/><rect x="70" y="446" width="40" height="26" rx="4" class="band"/>
-            <rect x="58" y="366" width="64" height="82" rx="17"/>
-            <rect class="scr" x="65" y="373" width="50" height="68" rx="11"/>
-            <rect x="122" y="392" width="4" height="14" rx="2" class="fill"/>
+            <rect x="20" y="30" width="110" height="200" rx="16"/>
+            <rect class="scr" x="27" y="42" width="96" height="180" rx="9"/>
+            <rect class="fill" x="61" y="35" width="28" height="4" rx="2"/>
+            <rect x="50" y="250" width="40" height="18" rx="3" class="band"/><rect x="50" y="326" width="40" height="18" rx="3" class="band"/>
+            <rect x="40" y="266" width="60" height="62" rx="14"/>
+            <rect class="scr" x="46" y="272" width="48" height="50" rx="9"/>
+            <rect x="100" y="288" width="4" height="12" rx="2" class="fill"/>
           </g>
           <g class="case">
-            <rect x="450" y="34" width="310" height="496" rx="10"/>
-            <path class="vent" d="M712 52h32M712 60h32M712 68h32M712 76h32"/>
-            <rect x="714" y="186" width="30" height="8" rx="2"/><rect x="714" y="200" width="30" height="8" rx="2"/>
-            <circle class="led pulse" cx="729" cy="508" r="3"/>
+            <rect x="430" y="12" width="292" height="376" rx="8"/>
+            <path class="vent" d="M688 26h24M688 32h24M688 38h24M688 44h24"/>
+            <rect x="687" y="120" width="26" height="7" rx="2"/><rect x="687" y="132" width="26" height="7" rx="2"/>
+            <circle class="led pulse" cx="700" cy="372" r="2.5"/>
           </g>
-          <g class="fans"><circle cx="729" cy="406" r="15"/><g class="spin" style="transform-origin:729px 406px"><path d="M729 406q2.7 -13.5 2.7 -5.7"/><path d="M729 406q10.8 8.1 -0.3 14.2"/><path d="M729 406q-13.5 5.4 -2.4 -8.5"/></g><circle cx="729" cy="406" r="2.2" class="fill"/><circle cx="729" cy="452" r="15"/><g class="spin" style="transform-origin:729px 452px"><path d="M729 452q2.7 -13.5 2.7 -5.7"/><path d="M729 452q10.8 8.1 -0.3 14.2"/><path d="M729 452q-13.5 5.4 -2.4 -8.5"/></g><circle cx="729" cy="452" r="2.2" class="fill"/></g>
+          <g class="fans"><circle cx="700" cy="276" r="12"/><g class="spin" style="transform-origin:700px 276px"><path d="M700 276q2.2 -10.8 2.2 -4.6"/><path d="M700 276q8.6 6.5 -0.2 11.4"/><path d="M700 276q-10.8 4.3 -1.9 -6.8"/></g><circle cx="700" cy="276" r="2" class="fill"/><circle cx="700" cy="312" r="12"/><g class="spin" style="transform-origin:700px 312px"><path d="M700 312q2.2 -10.8 2.2 -4.6"/><path d="M700 312q8.6 6.5 -0.2 11.4"/><path d="M700 312q-10.8 4.3 -1.9 -6.8"/></g><circle cx="700" cy="312" r="2" class="fill"/></g>
           <!-- Leitungen: rot verlässt das Haus, grün durchs Tailnet, weiß auf dem Heimrechner, gepunktet nur lesen -->
           <g class="wires" fill="none">
-            <path id="w-tg" class="out" d="M150 100H262V68H276"/>
-            <path id="w-pull" class="out" d="M418 72H468"/>
-            <path id="w-scan" class="tn" d="M150 150H384V272H468"/>
-            <path id="w-mini" class="tn" d="M150 200H364V300H468"/>
-            <path id="w-hae" class="tn" d="M150 250H344V328H468"/>
-            <path id="w-dash" class="tn" d="M150 288H300V478H468"/>
-            <path id="w-watch" class="rd" d="M90 342V312"/>
-            <path id="w-h2w" class="in" d="M540 170V194"/>
-            <path id="w-h2m" class="in" d="M684 170V256"/>
-            <path id="w-m2s" class="in" d="M540 348V374"/>
-            <path id="w-g2s" class="rd" d="M540 452V428"/>
-            <path id="w-cloud" class="out" d="M700 84H806"/>
-            <path id="w-off" class="out" d="M700 300H800"/>
-            <path id="w-local" class="tn" d="M700 140H780V436H800"/>
+            <path id="w-tg" class="out" d="M130 64H236V46H252"/>
+            <path id="w-pull" class="out" d="M390 50H448"/>
+            <path id="w-scan" class="tn" d="M130 100H380V182H448"/>
+            <path id="w-mini" class="tn" d="M130 136H350V196H448"/>
+            <path id="w-hae" class="tn" d="M130 172H320V210H448"/>
+            <path id="w-dash" class="tn" d="M130 208H280V336H448"/>
+            <path id="w-watch" class="rd" d="M70 250V232"/>
+            <path id="w-h2w" class="in" d="M480 104V118"/>
+            <path id="w-h2m" class="in" d="M660 104V166"/>
+            <path id="w-m2s" class="in" d="M480 230V250"/>
+            <path id="w-g2s" class="rd" d="M480 316V294"/>
+            <path id="w-cloud" class="out" d="M680 68H808"/>
+            <path id="w-off" class="out" d="M680 199H788"/>
+            <path id="w-local" class="tn" d="M680 92H750V306H788"/>
           </g>
           <g class="nodes">
-            <path id="n-tg" class="out" d="M295 98H394A22 22 0 0 0 400 56A30 30 0 0 0 353 35A26 26 0 0 0 301 62A18 18 0 0 0 295 98Z"/>
-            <rect id="n-hermes" class="big" x="468" y="58" width="232" height="112"/>
-            <rect id="n-whisper" x="468" y="194" width="188" height="40"/>
-            <rect id="n-metron" class="big" x="468" y="256" width="232" height="92"/>
-            <g id="n-sqlite"><rect x="468" y="374" width="232" height="54"/><path class="ico" d="M484 391v20c0 3 7 5 14 5s14-2 14-5v-20M484 391c0 3 7 5 14 5s14-2 14-5-7-5-14-5-14 2-14 5M484 401c0 3 7 5 14 5s14-2 14-5"/></g>
-            <g id="n-grafana"><rect x="468" y="452" width="232" height="52"/><path class="ico" d="M484 492v-8M491 492v-14M498 492v-6M505 492v-18M512 492v-11"/></g>
-            <path id="n-cloud" class="out" d="M832 120H956A24 24 0 0 0 962 74A34 34 0 0 0 903 50A29 29 0 0 0 841 80A20 20 0 0 0 832 120Z"/>
-            <rect id="n-off" class="out" x="800" y="276" width="180" height="50"/>
-            <g id="n-local"><rect class="tn" x="800" y="404" width="180" height="70"/><path class="slots" d="M812 458h156M812 464h156"/></g>
+            <path id="n-tg" class="out" d="M275 72H370A18 18 0 0 0 375 37A25 25 0 0 0 330 19A22 22 0 0 0 282 42A15 15 0 0 0 275 72Z"/>
+            <rect id="n-hermes" class="big" x="450" y="28" width="230" height="76"/>
+            <rect id="n-whisper" x="450" y="120" width="176" height="26"/>
+            <rect id="n-metron" class="big" x="450" y="168" width="230" height="62"/>
+            <g id="n-sqlite"><rect x="450" y="252" width="230" height="40"/><path class="ico" d="M464 265v14c0 2 5 4 10 4s10-2 10-4v-14M464 265c0 2 5 4 10 4s10-2 10-4-5-4-10-4-10 2-10 4M464 272c0 2 5 4 10 4s10-2 10-4"/></g>
+            <g id="n-grafana"><rect x="450" y="316" width="230" height="40"/><path class="ico" d="M464 344v-6M470 344v-12M476 344v-5M482 344v-15M488 344v-9"/></g>
+            <path id="n-cloud" class="out" d="M831 92H955A17 17 0 0 0 959 58A24 24 0 0 0 902 41A21 21 0 0 0 844 63A14 14 0 0 0 831 92Z"/>
+            <rect id="n-off" class="out" x="790" y="180" width="190" height="38"/>
+            <g id="n-local"><rect class="tn" x="790" y="280" width="190" height="52"/><path class="slots" d="M800 320h170M800 325h170"/></g>
           </g>
           <g class="lbl">
-            <text class="z" x="30" y="22">UNTERWEGS</text>
-            <text class="z" x="806" y="22">AUSSER HAUS</text>
-            <text class="app" x="48" y="104">Telegram</text>
-            <text class="app" x="48" y="154">Kurzbefehl</text>
-            <text class="app" x="48" y="204">Mini-App</text>
-            <text class="app" x="48" y="254">Health-Export</text>
-            <text class="app" x="48" y="292">Browser</text>
-            <text class="s" x="98" y="331">Health</text>
-            <text class="s" x="90" y="415" text-anchor="middle">♥</text>
-            <text class="s" x="160" y="94">Chat · Sprache</text>
-            <text class="s" x="160" y="144">Barcode</text>
-            <text class="s" x="160" y="194">nur lesen</text>
-            <text class="s" x="160" y="244">Schlaf · Herz · Schritte</text>
-            <text class="s" x="160" y="282">Dashboards</text>
-            <text class="t" x="346" y="64" text-anchor="middle">TELEGRAM</text><text class="s red" x="346" y="84" text-anchor="middle">kein E2E</text>
-            <text class="s" x="438" y="62" text-anchor="middle">holt ab</text>
-            <text class="t" x="484" y="84">HERMES AGENT</text><text class="s" x="624" y="84">+ Plugins</text>
-            <text x="484" y="110">› prüft jede Antwort</text>
-            <text x="484" y="132">› Zeitpläne · Gedächtnis</text>
-            <text x="484" y="154">› Freigaben per Knopf</text>
-            <text class="t" x="484" y="219">WHISPER</text><text class="s" x="560" y="219">Sprache → Text</text>
-            <text class="s" x="690" y="250">MCP</text>
-            <text class="t" x="484" y="282">METRON · MCP</text>
-            <text x="484" y="308">› Werkzeuge mit Vertrag</text>
-            <text x="484" y="330">› fertige Nachrichten</text>
-            <text x="526" y="406">SQLite · WAL</text>
-            <text x="526" y="483">Grafana · Prometheus</text>
-            <text class="s" x="548" y="444">liest</text>
-            <text class="t" x="893" y="80" text-anchor="middle">CLOUD-MODELL</text><text class="s" x="893" y="100" text-anchor="middle">Standard, mit Ersatz</text>
-            <text x="814" y="298">Open Food Facts</text><text class="s" x="814" y="316">nur die Barcode-Nummer</text>
-            <text class="t" x="814" y="428">LOKALES MODELL</text><text class="s" x="814" y="446">selbst gehostet</text>
-            <text class="s" x="740" y="132" text-anchor="middle">oder</text>
-            <text class="z tn" x="790" y="370" transform="rotate(90 790 370)" text-anchor="middle">TAILNET</text>
-            <text class="z tn" x="324" y="512" text-anchor="middle">TAILNET · WIREGUARD</text>
-            <text class="z" x="605" y="550" text-anchor="middle">HEIMRECHNER · KEIN PORT NACH AUSSEN</text>
+            <text class="z" x="20" y="16">UNTERWEGS</text>
+            <text class="z" x="790" y="16">AUSSER HAUS</text>
+            <text class="app" x="36" y="67">Telegram</text>
+            <text class="app" x="36" y="103">Kurzbefehl</text>
+            <text class="app" x="36" y="139">Mini-App</text>
+            <text class="app" x="36" y="175">Health-Export</text>
+            <text class="app" x="36" y="211">Browser</text>
+            <text class="s" x="78" y="245">Health</text>
+            <text class="s" x="70" y="301" text-anchor="middle">♥</text>
+            <text class="s" x="140" y="58">Chat · Sprache</text>
+            <text class="s" x="140" y="94">Barcode</text>
+            <text class="s" x="140" y="130">nur lesen</text>
+            <text class="s" x="140" y="166">Schlaf · Herz · Schritte</text>
+            <text class="s" x="140" y="202">Dashboards</text>
+            <text class="t" x="323" y="45" text-anchor="middle">TELEGRAM</text><text class="s red" x="323" y="60" text-anchor="middle">kein E2E</text>
+            <text class="s" x="419" y="44" text-anchor="middle">holt ab</text>
+            <text class="t" x="464" y="46">HERMES AGENT</text><text class="s" x="666" y="46" text-anchor="end">+ Plugins</text>
+            <text x="464" y="64">› prüft jede Antwort</text>
+            <text x="464" y="79">› Zeitpläne · Gedächtnis</text>
+            <text x="464" y="94">› Freigaben per Knopf</text>
+            <text class="t" x="464" y="136">WHISPER</text><text class="s" x="524" y="136">Sprache → Text</text>
+            <text class="s" x="666" y="160">MCP</text>
+            <text class="t" x="464" y="186">METRON · MCP</text>
+            <text x="464" y="204">› Werkzeuge mit Vertrag</text>
+            <text x="464" y="219">› fertige Nachrichten</text>
+            <text x="496" y="275">SQLite · WAL</text>
+            <text x="500" y="339">Grafana · Prometheus</text>
+            <text class="s" x="488" y="308">liest</text>
+            <text class="t" x="894" y="66" text-anchor="middle">CLOUD-MODELL</text><text class="s" x="894" y="80" text-anchor="middle">Standard, mit Ersatz</text>
+            <text x="802" y="196">Open Food Facts</text><text class="s" x="802" y="210">nur die Barcode-Nummer</text>
+            <text class="t" x="802" y="298">LOKALES MODELL</text><text class="s" x="802" y="312">selbst gehostet</text>
+            <text class="s" x="716" y="85" text-anchor="middle">oder</text>
+            <text class="z tn" x="762" y="246" transform="rotate(90 762 246)" text-anchor="middle">TAILNET</text>
+            <text class="z tn" x="300" y="382" text-anchor="middle">TAILNET · WIREGUARD</text>
+            <text class="z" x="576" y="404" text-anchor="middle">HEIMRECHNER · KEIN PORT NACH AUSSEN</text>
           </g>
-          <circle class="dot" id="ar-dot" r="5" cx="-20" cy="-20"/>
+          <circle class="dot" id="ar-dot" r="3" cx="-20" cy="-20"/>
           <g class="legend">
-            <path class="out" d="M30 586h26"/><text x="64" y="590">verlässt das Haus</text>
-            <path class="tn" d="M220 586h26"/><text x="254" y="590">verschlüsselt im Tailnet</text>
-            <path class="in" d="M470 586h26"/><text x="504" y="590">auf dem Heimrechner</text>
-            <path class="rd" d="M690 586h26"/><text x="724" y="590">nur lesen</text>
+            <path class="out" d="M20 426h22"/><text x="50" y="429">verlässt das Haus</text>
+            <path class="tn" d="M200 426h22"/><text x="230" y="429">verschlüsselt im Tailnet</text>
+            <path class="in" d="M420 426h22"/><text x="450" y="429">auf dem Heimrechner</text>
+            <path class="rd" d="M620 426h22"/><text x="650" y="429">nur lesen</text>
           </g>
         </svg>
       </div>
@@ -1894,7 +1894,7 @@ document.querySelectorAll("[data-stem]").forEach((b) => b.addEventListener("clic
 /* Schnappschuss aus den Repos (nur Datum und Projekt je Commit), erzeugt von logbuch.py im Claude-Skill derniesner-web.
    Spalten in LOG.d: Tag seit start, dann je Projekt in der Reihenfolge von LOG.cats. Kennzahlen rechnet die Seite selbst. */
 /* LOGBUCH-DATEN */
-const LOG = {"start":"2026-01-11","stand":"2026-12-18","cats":["evengrow","metron","alex","spiele","sonst"],"d":[[0,3,0,0,0,0],[1,12,0,0,0,0],[2,6,0,0,0,0],[3,4,0,0,0,0],[4,1,0,0,0,0],[5,1,0,0,0,0],[6,1,0,0,0,0],[7,2,0,0,0,0],[8,1,0,0,0,0],[11,1,0,0,0,0],[13,5,0,0,0,0],[139,0,1,0,0,0],[140,0,9,0,0,0],[141,0,9,0,0,0],[142,0,2,9,0,0],[143,0,4,39,0,0],[144,1,7,25,0,0],[145,0,6,26,0,0],[146,0,1,6,0,0],[147,0,0,1,0,0],[148,0,1,2,0,0],[149,0,0,10,0,0],[150,0,3,5,0,0],[153,0,4,16,0,0],[154,0,2,9,0,0],[155,0,0,3,0,0],[157,0,1,5,0,0],[158,0,1,5,0,0],[159,0,1,0,0,0],[163,0,0,2,0,0],[164,0,1,3,0,0],[169,0,1,2,0,0],[170,0,0,1,0,0],[171,0,1,5,0,0],[172,0,0,11,0,0],[173,0,2,5,0,0],[174,0,8,9,0,0],[175,0,7,10,0,0],[176,0,1,6,0,0],[178,0,5,14,0,0],[180,0,6,6,0,0],[181,0,3,7,0,0],[182,0,3,3,0,0],[183,0,1,1,0,0],[184,0,6,11,0,0],[185,0,1,0,0,0],[186,0,1,6,0,0],[187,0,3,14,0,0],[189,0,1,4,0,0],[190,0,0,5,0,0],[191,0,6,15,0,0],[192,0,2,10,0,0],[193,0,0,10,0,0],[194,0,1,9,0,0],[195,0,0,5,0,0],[196,0,2,8,0,0],[197,0,0,6,0,0],[198,0,0,1,0,0],[199,0,0,17,0,0],[200,0,1,5,0,0],[201,0,0,1,0,0],[203,0,1,3,0,0],[205,0,5,11,0,0],[206,0,4,4,0,0],[207,0,1,8,0,1],[208,0,2,2,0,0],[209,0,5,12,0,0],[210,0,4,13,0,0],[218,0,3,8,0,0],[219,0,4,15,0,0],[220,0,6,22,0,0],[221,0,2,5,0,0],[222,0,0,5,0,0],[223,0,8,8,0,0],[225,0,2,4,0,0],[226,0,3,17,0,0],[227,0,2,3,0,0],[228,0,3,7,0,0],[230,0,1,5,0,0],[232,0,0,3,0,0],[233,0,1,1,0,0],[234,0,0,2,0,0],[235,0,2,4,0,0],[236,0,4,5,0,0],[237,0,1,3,0,0],[238,0,2,3,0,0],[239,0,2,3,0,0],[240,0,0,3,0,0],[241,0,1,3,0,0],[242,0,4,13,0,0],[245,0,1,1,0,0],[246,0,3,10,0,0],[247,0,4,12,0,0],[248,0,8,15,0,0],[249,0,0,10,0,0],[250,0,7,27,0,0],[251,0,4,18,0,0],[252,0,0,6,0,0],[253,0,1,11,0,0],[254,0,5,8,0,1],[255,0,4,7,0,0],[256,0,10,14,0,0],[257,0,0,3,0,0],[258,0,0,6,0,0],[259,0,3,10,0,0],[260,0,1,15,0,0],[261,0,4,5,0,0],[262,0,3,6,0,0],[263,0,0,4,0,0],[264,0,8,14,0,0],[265,0,2,6,0,0],[268,0,2,7,0,0],[269,0,0,2,0,0],[270,0,5,12,0,0],[271,0,3,4,0,0],[272,0,2,14,0,0],[273,0,1,8,0,0],[274,0,3,9,0,0],[275,0,5,17,0,0],[276,0,5,25,0,0],[277,0,0,7,0,0],[278,0,5,12,0,0],[279,0,1,8,0,0],[280,0,1,1,0,0],[281,0,2,9,0,0],[282,0,0,3,0,0],[283,0,1,3,0,0],[284,0,8,24,0,0],[285,0,1,6,0,0],[286,0,2,6,0,0],[287,0,0,2,0,0],[291,0,1,7,0,0],[292,0,1,4,0,0],[293,0,3,13,0,0],[294,0,1,12,0,0],[295,0,0,1,0,0],[296,0,4,17,0,0],[297,0,8,10,0,0],[298,0,1,11,0,0],[299,0,0,6,0,0],[302,0,1,5,0,0],[303,0,3,7,0,0],[304,0,1,6,0,0],[305,0,7,13,0,0],[306,0,1,1,0,0],[307,0,2,4,0,0],[308,0,2,3,0,0],[309,0,0,7,0,0],[310,0,0,1,0,0],[311,0,0,1,0,0],[312,0,7,7,0,0],[313,0,5,10,0,0],[314,0,0,5,0,0],[315,0,0,5,0,0],[316,0,1,2,0,0],[317,0,0,4,0,0],[318,0,5,6,0,0],[319,0,6,17,0,0],[320,0,3,10,0,0],[321,0,0,2,0,0],[322,0,1,4,0,0],[323,0,0,2,0,0],[324,0,0,6,0,0],[325,0,1,7,0,0],[327,0,1,6,0,0],[328,0,2,5,0,0],[329,0,3,15,0,0],[330,0,4,4,0,0],[331,0,4,8,0,0],[332,0,13,20,0,0],[333,0,4,7,0,0],[334,0,1,3,0,0],[335,0,0,8,0,0],[337,0,1,5,0,0],[338,0,0,8,2,0],[339,0,4,25,23,0],[340,0,3,26,0,13],[341,0,0,5,0,3]]};
+const LOG = {"start":"2026-01-11","stand":"2026-12-18","cats":["evengrow","metron","alex","spiele","sonst"],"d":[[0,3,0,0,0,0],[1,12,0,0,0,0],[2,6,0,0,0,0],[3,4,0,0,0,0],[4,1,0,0,0,0],[5,1,0,0,0,0],[6,1,0,0,0,0],[7,2,0,0,0,0],[8,1,0,0,0,0],[11,1,0,0,0,0],[13,5,0,0,0,0],[139,0,1,0,0,0],[140,0,9,0,0,0],[141,0,9,0,0,0],[142,0,2,9,0,0],[143,0,4,39,0,0],[144,1,7,25,0,0],[145,0,6,26,0,0],[146,0,1,6,0,0],[147,0,0,1,0,0],[148,0,1,2,0,0],[149,0,0,10,0,0],[150,0,3,5,0,0],[153,0,4,16,0,0],[154,0,2,9,0,0],[155,0,0,3,0,0],[157,0,1,5,0,0],[158,0,1,5,0,0],[159,0,1,0,0,0],[163,0,0,2,0,0],[164,0,1,3,0,0],[169,0,1,2,0,0],[170,0,0,1,0,0],[171,0,1,5,0,0],[172,0,0,11,0,0],[173,0,2,5,0,0],[174,0,8,9,0,0],[175,0,7,10,0,0],[176,0,1,6,0,0],[178,0,5,14,0,0],[180,0,6,6,0,0],[181,0,3,7,0,0],[182,0,3,3,0,0],[183,0,1,1,0,0],[184,0,6,11,0,0],[185,0,1,0,0,0],[186,0,1,6,0,0],[187,0,3,14,0,0],[189,0,1,4,0,0],[190,0,0,5,0,0],[191,0,6,15,0,0],[192,0,2,10,0,0],[193,0,0,10,0,0],[194,0,1,9,0,0],[195,0,0,5,0,0],[196,0,2,8,0,0],[197,0,0,6,0,0],[198,0,0,1,0,0],[199,0,0,17,0,0],[200,0,1,5,0,0],[201,0,0,1,0,0],[203,0,1,3,0,0],[205,0,5,11,0,0],[206,0,4,4,0,0],[207,0,1,8,0,1],[208,0,2,2,0,0],[209,0,5,12,0,0],[210,0,4,13,0,0],[218,0,3,8,0,0],[219,0,4,15,0,0],[220,0,6,22,0,0],[221,0,2,5,0,0],[222,0,0,5,0,0],[223,0,8,8,0,0],[225,0,2,4,0,0],[226,0,3,17,0,0],[227,0,2,3,0,0],[228,0,3,7,0,0],[230,0,1,5,0,0],[232,0,0,3,0,0],[233,0,1,1,0,0],[234,0,0,2,0,0],[235,0,2,4,0,0],[236,0,4,5,0,0],[237,0,1,3,0,0],[238,0,2,3,0,0],[239,0,2,3,0,0],[240,0,0,3,0,0],[241,0,1,3,0,0],[242,0,4,13,0,0],[245,0,1,1,0,0],[246,0,3,10,0,0],[247,0,4,12,0,0],[248,0,8,15,0,0],[249,0,0,10,0,0],[250,0,7,27,0,0],[251,0,4,18,0,0],[252,0,0,6,0,0],[253,0,1,11,0,0],[254,0,5,8,0,1],[255,0,4,7,0,0],[256,0,10,14,0,0],[257,0,0,3,0,0],[258,0,0,6,0,0],[259,0,3,10,0,0],[260,0,1,15,0,0],[261,0,4,5,0,0],[262,0,3,6,0,0],[263,0,0,4,0,0],[264,0,8,14,0,0],[265,0,2,6,0,0],[268,0,2,7,0,0],[269,0,0,2,0,0],[270,0,5,12,0,0],[271,0,3,4,0,0],[272,0,2,14,0,0],[273,0,1,8,0,0],[274,0,3,9,0,0],[275,0,5,17,0,0],[276,0,5,25,0,0],[277,0,0,7,0,0],[278,0,5,12,0,0],[279,0,1,8,0,0],[280,0,1,1,0,0],[281,0,2,9,0,0],[282,0,0,3,0,0],[283,0,1,3,0,0],[284,0,8,24,0,0],[285,0,1,6,0,0],[286,0,2,6,0,0],[287,0,0,2,0,0],[291,0,1,7,0,0],[292,0,1,4,0,0],[293,0,3,13,0,0],[294,0,1,12,0,0],[295,0,0,1,0,0],[296,0,4,17,0,0],[297,0,8,10,0,0],[298,0,1,11,0,0],[299,0,0,6,0,0],[302,0,1,5,0,0],[303,0,3,7,0,0],[304,0,1,6,0,0],[305,0,7,13,0,0],[306,0,1,1,0,0],[307,0,2,4,0,0],[308,0,2,3,0,0],[309,0,0,7,0,0],[310,0,0,1,0,0],[311,0,0,1,0,0],[312,0,7,7,0,0],[313,0,5,10,0,0],[314,0,0,5,0,0],[315,0,0,5,0,0],[316,0,1,2,0,0],[317,0,0,4,0,0],[318,0,5,6,0,0],[319,0,6,17,0,0],[320,0,3,10,0,0],[321,0,0,2,0,0],[322,0,1,4,0,0],[323,0,0,2,0,0],[324,0,0,6,0,0],[325,0,1,7,0,0],[327,0,1,6,0,0],[328,0,2,5,0,0],[329,0,3,15,0,0],[330,0,4,4,0,0],[331,0,4,8,0,0],[332,0,13,20,0,0],[333,0,4,7,0,0],[334,0,1,3,0,0],[335,0,0,8,0,0],[337,0,1,5,0,0],[338,0,0,8,2,0],[339,0,4,25,23,0],[340,0,3,26,0,13],[341,0,0,6,0,4]]};
 /* /LOGBUCH-DATEN */
 (() => {
   const grid = $("lg-grid"); if (!grid) return;
